@@ -4,6 +4,2141 @@ Everyone is welcome, just add an item to the pad if you want something raised.
 
 ***
 
+
+### Meeting 2015-01-14
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2834 - amercader
+* #2831 - 404 on package controller only instead
+* #2830 - wardi
+* #2829
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2832 - wardi
+
+General questions:
+- Broken extensions when used with master aka new_authz in extensions.
+
+    add a sepaate Python package ckantoolkit
+
+- Close message: https://gist.github.com/rossjones/4e441f65e9bac78b1eca is ok i.e. not too harsh?
+- Announcements: dropping Python 2.6, min Postgres 9.1
+- Release support policy:
+    Version  | Release Date
+---------+-------------
+CKAN 2.5 | December 2015 
+CKAN 2.4 | July 2015 
+CKAN 2.3 | March 2015
+CKAN 2.2 | February 2014 
+CKAN 2.1 | August 2013
+CKAN 2.0 | May 2013
+
+
+Potential approaches to support date limits:
+
+1. Date based: each release is supported for X months or Y years after the its release date
+2. Number of supported releases: we support the last stable release plus the previous Z ones
+
+Other projects:
+
+https://www.djangoproject.com/download/#supported-versions
+https://docs.djangoproject.com/en/dev/internals/release-process/#supported-versions
+
+
+
+
+
+### Meeting 2015-01-12
+
+Chair: rossjones
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2829 - WIP
+* #2828 - WIP
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2827 - amercader
+
+General questions:
+- Ticket Gardening (ross)
+     - Close old tickets.
+     - Use easy/hard labels on Good-for-contribution. 
+
+### Meeting 2015-01-07
+
+Chair: amercader
+Notes: wardi
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2825, #2824 - wardi
+* #2821 - wardi
+* #2801, #2817 - amercader
+* #2818 - rossjones
+* #2815 - rossjones
+* #1926 - amercader
+* #2610 - brook
+* #2800, #2798 - amercader
+* #2796 - merged
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2826 - amercader
+* #2822 - rossjones
+* #2807 ... 2813 - bugs related to demo site. good for contribution?
+* #2806 - good for contribution
+* #2805 - rossjones
+* #2804 - rossjones
+* #2803 - amercader
+* #2799 - amercader
+* #2797 - good for contribution
+* #2794 - vitor (good for contribution)
+* #2793 - amercader
+* #2792 - good for contribution
+* #2790 - move to ideas?
+
+General questions:
+- docker and data.gov (wardi)
+
+
+### Meeting 2015-12-15
+
+Chair: Ross
+Notes: Tom
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+
+* #2788 - Ross merged
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+* #2787 - wardi
+* #2786 - ross
+* #2784 - placeholder for ross PR
+
+General questions:
+    * (dread) Release Thursday. Outstanding issues?
+
+        https://github.com/ckan/ckan/issues/2758
+
+    * (wardi) https://gitlab.com/ckan/ckan-security/merge_requests/2
+
+    * docs? 
+
+    * test? - wardi to do
+
+    * patch releases
+
+    * test debian packages(ross)
+
+    http://packaging.ckan.org.s3-eu-west-1.amazonaws.com//build/python-ckan_2.5.0-trustybeta1_amd64.deb
+
+    http://packaging.ckan.org.s3-eu-west-1.amazonaws.com//build/python-ckan_2.5.0-precisebeta1_amd64.deb
+
+    BETA Packages are fine on trusty and precise (ross).
+
+
+    * general testing of beta.ckan.org
+
+    * (ross) The member table, db relations in general (i.e. owner_org).
+      * Also split up orgs and groups? (no, just wishful thinking)
+    * (dread) Florian has requested we allow bavarian translation. I'm concerned it could open the floodgates to other obscure ones, filling up the language drop-down with, when they are added more for politics rather than necessarily helping understanding. His arguments:
+        
+
+    Re Bavarian - I'm serious about offering a translation to further CKAN's multilingual diversity, and there are serious movements in Bavaria to preserve this language and our rich culture. However, this is an offer, not an agenda.
+
+
+    Arguments against:
+
+    - CKAN will still be usable to Bavarian users without a Bavarian translation, as all of them speak German (although with a funny accent). The same however goes for Catalan and Basque - most Catalan/Basque speakers will understand Spanish, although I recognize due to historical/political tensions, Catalan and Basque speakers will be offended by Spanish-only translations more than Bavarian speakers by High German.
+
+
+    Arguments pro:
+
+    - Bavarian is in the list of languages supported by Transifex, it's a legitimate language/locale.
+
+    - Bavarian, Austrian and some Swiss-german dialects have Bajuvarian as their linguistic root and form their own language group - all other German dialects come from Middle German and are actual dialects.
+
+    - Other languages (en, pt, es) have their own CKAN Transifex localisations too.
+
+    - I'm happy to contribute the translation
+
+
+    I'll leave the decision up to you - would be great if you could pitch this to the tech meeting, and I'd be glad tocontribute another bit of linguistic diversity to CKAN if there's no perceived risk involved.
+
+
+   * (amercader) flask update
+
+### Meeting 2015-12-10
+
+Chair: amercader
+Notes: wardi
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2783 - brook
+* #2465 - wardi
+* #2779 - amercader
+* #2777 - amercader
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2781 - wardi
+* #2780 - good for contribution
+* #
+
+General questions:
+- https://gitlab.com/ckan/ckan-security/issues/5
+- Migrations in extensions 
+- flask proposal:
+
+    - https://gist.github.com/amercader/0a497ab81fa30bfeadea
+
+    - https://github.com/ckan/ckan/wiki/Pylons-imports#detailed-occurrences
+
+
+
+
+### Meeting 2015-12-08
+
+Chair: David
+Notes: Tom
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+
+#2774 - Ross to investigate
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+#2773 - Have asked reporter for more info
+#2772 - Adria to write note
+#2771 - Have asked reporter for PR
+
+General questions:
+- (amercader) OK Resources for next year: Flask
+
+    - yes / no
+
+    - if yes: rough plan
+
+
+    Open Knowledge have funding for development on CKAN from a European project. What should the money be spent on? Roughly 50 days worth of work available.
+
+
+    - Moving to flask is probably too large a goal for 50 days but can do parts of it
+
+    - controllers
+
+    - routing
+
+    - middleware
+
+    - g & c
+
+    - want emphasis on ckan backwards compatibility rather than flask conventions
+
+    https://github.com/ckan/ckan/compare/flask-poc
+
+    - try deleting pylons, write a shim pylons to provide everything
+
+    - put config into plugins.toolkit
+
+    - minimize breakages as possible, but some extensions / extension points will break
+
+    - therefore this will be ckan 2.x, but it can be discussed
+
+
+
+### Meeting 2015-12-03
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1234 - Resolution
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1234 - Resolution
+
+General questions:
+- Python 2.6 support - can it be dropped?  Python 2.7 can be installed on CENTOS/RHEL. (Ross).
+
+    Drop it on CKAN 2.6, announce when 2.5 is out
+
+- sec issues
+- org changes at OKF
+   - sebastian moleski new at OKF
+   - okf is splitting off services (incl ckan) from okf. recruiting 2 full time ckan devs in berlin. will be announced monday. more ckan developers & support of core ckan. continue to contribute openly - open source company. 
+   - will be owned by OKF
+   - sebastian will be ceo - viderum
+- 2.5 release
+   - outstanding PRs: https://github.com/ckan/ckan/milestones/CKAN%202.5
+   - deb packages
+   https://github.com/ckan/ckan-packaging
+   http://packaging.ckan.org/build/python-ckan_2.5.0-trustybeta1_amd64.deb
+   
+
+### Meeting 2015-12-01
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2764 - merged
+* #2757 - amercader
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1234 - Resolution
+
+General questions:
+- https://github.com/ckan/ckan/issues/2602#issuecomment-159856318 
+ - #2762
+ - https://github.com/ckan/ckan/pull/1641#issuecomment-160893234
+
+
+
+### Meeting 2015-11-26
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1234 - Resolution
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* none
+
+General questions:
+- Item (name)
+
+
+### Meeting 2015-11-24
+
+Chair:  amercader
+Notes: wardi
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2752 - dread
+* #2753 - merge?  might need to change to a safer encoding if this fails on utf-8 in the future
+* #2751 - wardi
+* #2750 - remove noise instead
+* #2749 - amercader
+* #2748 - wardi
+* #2747 - merged
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2754 - amercader
+* #2745 - amercader
+* #2744 - wardi
+
+General questions:
+- moving ckanext-scheming & fluent to ckan org in github - adria +1 dread +1 wardi +1
+- archiver & qa merge (dread)
+
+    https://github.com/ckan/ckanext-archiver
+
+    https://github.com/ckan/ckanext-qa
+
+    dread to write blog post
+
+- release branch? (dread)
+
+    https://github.com/ckan/ckan/milestones/CKAN%202.5
+
+    adria happy
+
+
+
+### Meeting 2015-11-19
+
+Chair: dread
+Notes: wardi
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2743 - dread
+* #2742 - amercader
+* #2739 - wardi
+* #
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1234 - Resolution
+
+General questions:
+- Can we backport https://github.com/ckan/ckan/issues/2494 (ross) - answer no, it's a feature
+- Should we integrate ckanext-scheming into core ckan? (ross) Ian says it is not as flexible as IDatasetForm, so not yet. Will work on it. Worth moving it to the ckan github organization
+- Adding info to the package_dict (dread)
+  Options:
+    - IDatasetForm after_show - a la harvester https://github.com/ckan/ckanext-harvest/blob/master/ckanext/harvest/plugin.py#L79  -> Work on this
+    - IDatasetForm show_package_schema/update_package_schema
+       - but what if your site extension also has IDatasetForm too? use is_fallback()
+       - how can multiple extensions add this info - harvester, archiver, qa, packagezip
+    - new extension point that adds to schema
+- release branch? (dread)
+
+    https://github.com/ckan/ckan/milestones/CKAN%202.5
+
+    - decided to branch tomororw - dread
+
+### Meeting 2015-11-17
+
+Chair: dread
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1651 - trusty support:
+
+    python-ckan_2.3_amd64.deb >> python-ckan_2.3-precise_amd64.deb
+
+    python-ckan_2.3-trusty_amd64.deb
+
+
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1234 - Resolution
+
+General questions:
+- Euro portal http://www.europeandataportal.eu/data/
+  - not open sourcing extensions
+  - Lang fields: http://www.europeandataportal.eu/data/api/action/package_show?id=2493faf7-2a38-428d-9c19-ba35028900f1
+
+
+### Meeting 2015-11-12
+
+Chair:  dread
+Notes:
+    
+[Pull Requests (53 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2729 - wardi
+
+[Issues (284 open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2728 - joet
+
+General questions:
+- Item (name)
+
+
+### Meeting 2015-11-10
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1234 - Resolution
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1234 - Resolution
+
+General questions:
+- Merge DGU forks of archiver and QA (dread)
+    - https://github.com/ckan/ckanext-archiver/pull/15
+    - https://github.com/ckan/ckanext-qa/pull/24
+    - adria v happy with the merge, just tag before the merge.
+- release branch? (dread)
+
+    https://github.com/ckan/ckan/milestones/CKAN%202.5
+
+- harvester (dread)
+
+    adria says: not this week
+
+
+### Meeting 2015-11-05
+
+Chair: amercader
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* none
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2724 amercader
+* #2723 amercader
+* #2722 amercader
+* #2721 amercader
+
+General questions:
+- harvest fail emails (dread)
+    - https://github.com/ckan/ckanext-harvest/issues/185
+    - generally useful. optional.
+- release branch? (dread)
+
+    https://github.com/ckan/ckan/milestones/CKAN%202.5
+
+
+
+
+### Meeting 2015-11-03
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* no new PRs
+#2570 (fixes #2564 and #2562)
+* RQ discussion
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1234 - Resolution
+https://github.com/ckan/ckan/issues/2678
+
+General questions:
+- Harvester improvements (dread)
+
+    - https://github.com/ckan/ckanext-harvest/pulls
+
+- datapackages metadata (wardi)
+
+     https://github.com/ckan/ideas-and-roadmap/pull/160
+
+- DAT?
+   ross to ask joel if he's bringing the team member along
+   Joel says "It's with RGRP and Waldo". 
+
+
+### Meeting 2015-10-29
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1234 - Resolution
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1234 - Resolution
+
+General questions:
+- harvest (dread)
+- Datastorer (dread) - deprecate? https://github.com/ckan/ckanext-datastorer I got confused between this and datapusher
+   - only useful for ckan 2.1 since 2.2 brings in datapusher
+   - amercader to add deprecation notice and move to github.com/okfn
+- CKAN + DataPackages spec (amercader):
+      https://github.com/ckan/ideas-and-roadmap/pull/160
+
+    https://github.com/ckan/ideas-and-roadmap/blob/datapackages-spec/specs/datapackages/README.md
+
+    https://test.data.gov.uk/dataset/driving-licence-data
+
+    http://datapackager.okfn.org/package/sean-s-test-dataset
+
+- release branch? (dread)
+https://github.com/ckan/ckan/milestones/CKAN%202.5
+
+
+
+
+### Meeting 2015-10-27
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2711 - dread
+* #2710 - wardi
+* #2708 - merged
+* #2707 - wardi
+* #2705 - amercader
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* no new issues
+
+General questions:
+- Multidistro packaging: 
+    https://github.com/ckan/ckan-packaging/pull/6
+    https://github.com/ckan/ckan-packaging/blob/trusty/README.rst
+
+
+### Meeting 2015-10-22
+
+Chair: amercader
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2703 - CircleCI merged
+* #2696 - amercader
+* #2234 - wardi
+
+wardi to make 2.5 milestone
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2702 - 
+* #2697 - wardi to comment
+* #2693 - closed
+
+General questions:
+- Item (name)
+
+Dcat harvester tests: https://github.com/ckan/ckanext-dcat/blob/master/ckanext/dcat/tests/test_harvester.py
+
+### Meeting 2015-10-20
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1234 - Resolution
+
+#2234
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1234 - Resolution
+
+General questions:
+- Dat+CKAN doc (wardi)
+- Release (dread)
+    - Ubuntu 14.04 https://github.com/ckan/ckan/issues/1651 (dread) - just a doc change so not important for actual release
+    - Postgres upgrade https://github.com/ckan/ckan/pull/2670 (dread) - will aim to do it for next week
+
+### Meeting 2015-10-15
+
+Chair: amercader
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2589 - merged
+* #2685 - ross
+* #2684 - amercader
+* #2682 - joet
+* #2561 - amercader
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2668 - dread
+* #2667 - dread
+* #2686 - ross
+* #2683 - amercader
+
+
+General questions:
+- Anyone using Sentry on CKAN? (amercader)
+- Travis (ross)
+- (joel) New Jersey went with CKAN - launched this week. Pittsburgh will be CKAN too.
+- Dat/CKAN (joel)
+    - Dat now funded by US Open Data
+    - Joel chatting with Karissa McKelvey - a core dev at Dat
+    - Dat:
+        - designed for big datasets
+        - allows different versions of a dataset
+            - distributed / not one is canonical
+            - collaboration on data
+        - and download via diffs
+    - Karissa has high level design (Google) doc for a ckan extension (https://docs.google.com/document/d/1bYUpQZ_DC7gfr5_DHXv6JK-DvhfFqNP5FKNyl3caIUg/edit#heading=h.fogh5512yqun )
+
+            Can't open, says to ask for permission :( Have emailed Joel.  here too, have requested access
+
+        - register a ckan dataset
+        - possibility of funding from USOD
+- DGU datastore (dread/ross)
+  - written a separate datastore, with API web interface and wrapper around postgres
+
+      - not per-resource
+
+      - not inside CKAN executable
+
+      - no private datasets
+
+  - also working on improved ETL
+       - hand-curated 'manifest' for each dataset, describing the ETL and schema
+       - open source
+   Demo: http://apiserver-dev.cloudapp.net/
+   * needs a name
+- Q about funding work across several orgs
+   
+### Meeting 2015-10-13
+
+Chair: amercader
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1234 - Resolution
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2679 - joet
+
+General questions:
+- Item (name)
+
+
+### Meeting 2015-10-08
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2675 - rossjones
+* #2672 - merged
+* #2671 - wardi
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2678 - amercader
+* #2676 - 
+
+General questions:
+- Joel will be here Tue/Thu next week to discuss the dat integration
+
+### Meeting 2015-10-06
+
+Chair: dread
+Notes: ross
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2668 - required for i18n of data on edit form. Currently possible before_view, want before_edit too. Ian to update PR with comments.
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2664 dread to dig out DGU hack for resource id changes.
+* #2660 rating to be removed 
+
+General questions:
+- Dat - resource view (dread/joel)
+- DGU datastore (ross)
+
+    http://apiserver-dev.cloudapp.net/
+
+    https://github.com/datagovuk/api_etl/blob/master/manifests/health.yml 
+
+- Joe suggested he creates some beta .deb packages for 14.04
+- dread mentioned forking for ckan 2.5 but will wait until end of okf con.
+
+
+### Meeting 2015-10-01
+
+Chair: 
+Notes: wardi
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2668 - bring up at next next meeting
+* #2663 - joet
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2667 - joet
+* #2664 - wardi
+* #2657 - joet
+
+General questions:
+- Item (name)
+
+
+### Meeting 2015-09-29
+
+Chair: amercader
+Notes: wardi
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1234 - Resolution
+
+* #2647 - export password hashes (wardi)
+  - set api key as separate PR? (no, still going to include in this PR) (changed mind again, will make separate PR)
+  - include_apikey, include_email as separate PR
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2655 - amercader
+
+General questions:
+- Ubuntu 14.04 (amercader)
+
+    - tests CI - explore circleci
+
+    - packages
+
+- Upgrade postgres/postgis (dread)
+
+
+### Meeting 2015-09-24
+
+Chair: dread
+Notes: wardi
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2654 - dread
+* #2653 - dread
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2652 - dread
+
+General questions:
+- https://github.com/ckan/ckanext-harvest/pull/158 (ross) - raise it next week when amercader is here
+- old issues - happy to close ones saying "closed due to inactivity after 12 months. Reopen if people are still keen to have this fixed." - could add this to http://docs.ckan.org/en/latest/contributing/issues.html
+- postgres keep original version installed and swap the ports. pg_upgrade script?
+
+
+
+### Meeting 2015-09-22
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2647 export password hash - joet (to be reviewed by another dev too)
+* #2639 - wardi
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2649 - wardi
+* #2650 - wardi
+* #2651 - wardi
+
+General questions:
+- 
+
+
+### Meeting 2015-09-17 - Thursday
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 2647 - wip, and more discussion needed
+* 2646 - brook
+* 2644 - merged
+* 2638 - ian
+* 2613 - joet
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* no new
+
+General questions:
+- 
+
+
+
+
+
+
+### Meeting 2015-09-15
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2638 -
+* #2461 -
+* #2643 -
+* #2641 -
+* #2640 -
+* #2639 -
+* #2624 -
+* #2635 -
+* #2629 -
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2636
+* #2632 
+
+General questions:
+- solr schema api (wardi)
+- 2.5 release date estimate (starl3n)
+  * branch early October
+  * want to get ubuntu 2.4
+  * dread to do this release
+- Interface with Asia-Pac folks (join any time here: http://www.meetup.com/Asia-Pacific-CKAN-Meetup/)
+- questions asked
+
+    https://botbot.me/freeode/ckan/
+
+    stackoverflow q's good place to store replies
+
+
+### Meeting 2015-09-10
+
+Chair: dread 
+Notes: ross 
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+No pull requests today! 
+
+* #2625 - package relationships fix
+We have no UI, but there are legacy tests.
+Filipe asked if he might consider contributing his UI code.
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1234 - Resolution
+
+General questions:
+- issue (and perms) https://gitlab.com/ckan/ckan-security/issues/16 - lets convert to a bug and add a validator
+-Can we go through harvester bugs? https://github.com/ckan/ckanext-harvest/issues
+ - #152 - amercader
+ - #148 - dread 
+ - #147 - amercader
+ - #144 - could be better fixed with parameters to search instead, some issues with patch as written
+ - #107 - dread
+ - #85 - amercader, fixed on modern ckans
+ - #67 - joet
+ - #46 - done, closed
+ 
+-- package_create inside package_create (ian)
+-anyone ever used angular js with ckan? (joe) any examples? = https://github.com/okfn/ckan.js ?
+
+
+****************** NOTE: For next meeting, yanik would like to join the meeting - please check if yanik is on IRC.
+
+### Meeting 2015-09-08
+
+Chair: Ian 
+Notes:Ross
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2623 - ross 
+* #2622 - ian (to fix code too)
+* #3570 - wait for 8.4 to be deprecated 
+* #2620 - merged
+* #2617 - ian 
+* #2616 - ross 
+* #2414 -  adria 
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #
+
+General questions:
+- https://github.com/ckan/ckan/tree/flask-poc  
+
+### Meeting 2015-09-03
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2614 - dread
+* #2611 - amercader
+* #2610 - Discussion in ticket (https://github.com/ckan/ckan/pull/2610)
+https://github.com/ckan/ideas-and-roadmap/blob/64-showcase-spec/specs/showcase/ckan-instances-related-items-survey.md
+
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2613 - amercader
+* #2612 - duplicate
+* #2609 - brook
+* #2608 - wardi
+* #2602
+
+    - desirable, but would break templates (more details needed)
+
+    - discussion on ticket: https://github.com/ckan/ckan/issues/2602#issuecomment-137472753
+
+
+
+General questions:
+- History (dread) - https://github.com/ckan/ckan/pull/2606
+
+http://demo.ckan.org/dataset/history/afghanistan-election-data
+
+
+
+### Meeting 2015-09-01
+
+Chair:  dread
+Notes: wardi
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2606 history controller removal -  dread
+* #2607 optional related items icon - to ask ross
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2605 (pr 2606) - dread
+* #2604 upload ux issue - suggest restoring file label + remove button, good for contribution
+* #2603 - wardi
+* #2602 - revisit on thursday
+* #2601 - revisit on thursday
+
+General questions:
+- https://github.com/ckan/ckan/pull/2554
+- scheming
+- http://opendatamonitor.eu/frontend/web/index.php?r=dashboard%2Fviewcountry&code=GB
+
+    https://github.com/opendatamonitor/
+
+
+
+### Meeting 2015-08-25
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2599 - wardi
+* #2598 - amercader
+* #2596 - brook
+* #2595 - wardi
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2597 - brook
+* #2594 - amercader
+* #2592 - wardi
+* #2591 - amercader
+* #2590 - brook
+* #2589 - good for contribution, amercader
+* #2588 - amercader
+
+General questions:
+- patch release (amercader)
+- Multilingual / fluent (amercader)
+- security pr (wardi)
+
+
+title": {
+    "en": "Books",
+    "fr": "Livres"
+  }
+
+---
+
+Backwards compatible API version
+
+"title": "Books"    // <-- Or "Livres", depending on ckan.default_locale
+"title_lang": {
+    "en": "Books",
+    "fr": "Livres"
+  },
+
+----
+New API version  wardi +1  amercader -1
+
+title": {
+    "en": "Books"
+}
+
+### Meeting 2015-08-20
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2554 - dread
+* #2587 - amercader
+* #2585 - amercader
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1234 - Resolution
+
+General questions:
+- Item (name)
+
+
+### Meeting 2015-08-18
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2583 - amercader
+* #2579 - wardi
+* #2576 - amercader
+
+    group_list fun - https://github.com/ckan/ckan/issues/2554#issuecomment-132171669 (amercader)
+
+    csrf token approach - https://github.com/ckan/ckan/pull/2359 (brook)
+
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2581 - wardi
+* #2578 - wardi
+* #2577 - amercader
+* #2575 - amercader
+* #2574 - amercader
+
+General questions:
+- fluent approach
+
+-csrf
+
+1)
+
+<a class="btn btn-warning" href="/user/generate_key/581c08af-96da-4b58-a3f6-ed7c53fdc372" data-module="confirm-action" data-module-i18n="{...;}" data-module-csrf-class=csrf-input>Regenerate API Key</a>
+<input type="hidden" class="csrf-input" value="{token}">
+
+
+2)
+
+<a class="btn btn-warning" href="/user/generate_key/581c08af-96da-4b58-a3f6-ed7c53fdc372" data-module="confirm-action" data-module-i18n="{...;}" data-module-csrf-token={token}>Regenerate API Key</a>
+
+
+
+
+
+### Meeting 2015-08-13
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1234 - Resolution
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1234 - Resolution
+
+General questions:
+- https://github.com/ckan/datapusher/pull/80
+
+
+
+
+
+
+### Meeting 2015-08-11
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2570 - a new command required, more code to be removed
+* #2572 - amercader
+* #2571 - IDataPusher plugin is looking good
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1234 - Resolution
+
+General questions
+    - https://github.com/ckan/datapusher/issues/78
+
+      - sec issues, https://gitlab.com/ckan/ckan-security
+
+    https://docs.python.org/2/library/imghdr.html
+
+    - patch release (amercader) - plan, assign
+
+    https://github.com/ckan/ckan/pull/2553
+
+    https://github.com/ckan/ckan/issues/2554
+
+
+
+
+
+### Meeting 2015-08-04
+Postponed
+
+
+
+
+### Meeting 2015-07-30
+
+Chair: dread
+Notes: brook
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2563 - wardi
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2566 - dread
+* #2564 - dread (may require #2562)
+
+General questions:
+- (dread) https://github.com/ckan/ideas-and-roadmap/issues/43
+- (wardi) two ways of getting absolute urls: url_for uses env vars for host, port, proto; site_url used elsewhere (wardi)
+
+### Meeting 2015-07-28
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2560 - ckanext-dcat vs core rdf template - dread
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2559 - amercader
+* #2557 - amercader
+* #2556 - wardi
+* #2555 - dread
+
+General questions:
+- csrf for post? api with cookie auth? (dread)
+  - https://gitlab.com/ckan/ckan-security/issues/5
+- datastore_search (wardi) https://gitlab.com/ckan/ckan-security/issues/12
+ - wardi to create issue on searches using non-writing postgres user
+
+### Meeting 2015-07-23
+
+Chair: dread
+Notes: wardi
+    
+[Pull Requests (67 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2553 - wrong format detected for tsv, dread
+* #2551 - amercader
+* #2505 - wardi
+* #2548 - joet
+* ..lots of new functional tests from brook and joet
+* #1105 (wardi)
+
+[Issues (266 open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2554 - amercader
+* #2551 - amercader
+* #2550 - good for contributin
+
+General questions:
+- datastore_search (wardi) https://gitlab.com/ckan/ckan-security/issues/12
+- dependencies
+   postgres 8.4->9.4?  https://github.com/ckan/ideas-and-roadmap/issues/117   https://wiki.postgresql.org/wiki/Apt dread to create ticket. decide min 9.2 https://github.com/ckan/ckan/issues/2555
+   14.04   https://github.com/ckan/ckan/pull/2020 https://github.com/ckan/ckan/issues/1651 Travis can't test. CircleCI? - maybe dread can ask Ross to do?
+   requests 2.3->2.7? https://github.com/ckan/ckan/issues/2470 - leave to florian
+   dateutil - joe to upgrade
+
+
+### Meeting 2015-07-21
+
+Chair: adria
+Notes: dave
+    
+[Pull Requests (60 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* none
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2540 - adria
+
+General questions:
+- Security email https://gitlab.com/ckan/ckan-security/issues/12
+- Release status
+
+    - changelog - dread in progress
+
+    - cherry-pick bugfixs
+
+    - testing - debian adria, dread to test on beta.ckan.org
+
+    - translations - date passed, adria pulled
+
+    - patch releases - adria testing packages
+
+    - blog post, docs etc - dread
+
+
+
+### Meeting 2015-07-16
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2536 - release documentation changes, (dread)
+* #2535 - joet
+* #2534 -joet
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1234 - Resolution
+
+General questions:
+- Travis container based:
+
+    http://docs.travis-ci.com/user/migrating-from-legacy/?utm_source=legacy-notice&utm_medium=banner&utm_campaign=legacy-upgrade
+
+    move to circle ci? seems more mature
+- 
+- 2.4 next Wed! (amercader)
+
+
+### Meeting 2015-07-14
+
+Chair: amercader
+Notes: ward
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2510 - amercader
+* #2519 - for 2.4, 
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2532 - amercader
+* #
+
+General questions:
+- cert issue (wardi) what does cartodb do? wardi to ask on irc
+- private datastore tables? (wardi) - too expensive, but possible for future if sql across private data needed
+- datasets without resources (wardi)
+   https://github.com/open-data/ckanext-scheming/pull/58/files
+   
+   https://github.com/ckan/ckan/pull/2327
+
+
+### Meeting 2015-07-09
+
+Chair: joet
+Notes: brook
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2529 - joet
+* #2526 - wardi
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2528 
+
+    - http://beta.ckan.org/dataset/amtest-data-2-2
+
+    - joet to ask for more info
+
+* #2527 - wardi
+* #2525 - wardi
+
+General questions:
+- Release - any bugs seen or ones to merge into release?
+- cert
+
+
+### Meeting 2015-07-07
+
+Chair: joet
+Notes: wardi
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2522 - wardi
+* #2521 - joet
+* #2519 - brook
+* #2518 - joet
+* #2517 - joet
+* #2515 - merged by joet
+* #2510 - brook to add docs and remove from WIP
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2524 - joet
+* #2514 - wardi to remove old versions on docs when requested
+* #2514 - brook
+
+General questions:
+- Item (name)
+
+
+### Meeting 2015-07-02
+
+Chair: wardi
+Notes: joet
+    
+[Pull Requests (63 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2510 - iuploader, 2 interafces one for resource uploads one for general file uploads. Downloads can be handleded in IResourcecontroller. 
+              wardi - Only allows one plugin of this type, how does this work with dataset types? what happens when you switch plugin types? marked as WIP
+* #2512 - needs to be backported to 2.4.0 (dread)
+* #2494 - can we just have someinline javascript to fix the dates? Only occurs in the harvest view that only a sysadmin will see. wardi, seems more complicated than it's worth to store in sessions
+
+[Issues (265 open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* 
+
+General questions:
+- release debian package needs testing, another testers would be good. adria will review when he is back monday after next.
+- security item https://github.com/ckan/ckan/pull/1880
+
+### Meeting 2015-06-30
+
+Chair:  joet
+Notes: wardi
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2505 - wip
+* #2508 - wardi
+* #2505 - joet
+* #2500 - stats extension cleanup, joet
+* #2510 - IUploader
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2511 - joet
+* #2501 - good for contribution
+
+General questions:
+- Sec. mailing list issue contact point (brook)
+
+    Ian to coordinate
+
+- IUploader interface for extensions: https://github.com/ckan/ckan/pull/2510 (brook)
+
+
+### Meeting 2015-06-25
+
+Chair:  amercader
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2485, WIP to merge with licenses in db
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2494 - timezone setting for users/sites
+* #2493 - amercader
+* #2492 - dread
+* resource date field issue
+  "Fields in Additional Info is not updated" thread
+  update resource.last_modified on upload
+
+General questions:
+- Cloud storage (https://github.com/ckan/ideas-and-roadmap/issues/141) (amercader)
+
+    - Direct upload/download ?
+
+    - Private resources 2 interface to integrate with providers's security: 
+
+      1. get DL token url for redirect for people allowed to download
+
+      2. set file public/private when state changes in ckan
+
+
+
+### Meeting 2015-06-23
+
+Chair: Joe
+Notes: wardi
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2487 - joet
+* # 2484 - amercader
+* #2487 - joet 
+* #2485 .. related to #2452 (store licenses in db) 
+frontend testing
+https://docs.google.com/document/d/1T6doOWweJSYyvoDn9ka0DnbEmBMUSL05ISwZF27upX8/edit
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2490 - recline w/ special chars- brook
+* #2484 - amercader
+* #2480 - amercader
+* #2479 - dread
+
+General questions:
+- branch today (dread) \o/
+
+    Use 2.4.0 https://github.com/ckan/ckan/issues/2439 but brand it "2.4" in the blog post
+
+    To release backports too.
+
+    current pad: https://pad.okfn.org/p/ckan-release
+
+
+
+### Meeting 2015-06-18
+
+Chair:  joet
+Notes: wardi
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2461 - ITranslations - wardi
+* #2477 - joet
+* #2470 - requirements.txt changes, link to ssl issue, lots of people having problems with requests - joet
+* #2461 - wardi
+* #2468 - amercader
+
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2478 - dread
+* #2476 - joet
+* #2475 - joet
+* #2474 - joet to ask for PR, good for contribution
+* #2473 - good for contribution
+* #2472 - add the already entered option to the dropdown, good for contribution.
+
+General questions:
+- fund infrastructure work https://github.com/ckan/ideas-and-roadmap/issues/152
+  rough estimates on each item (wardi) and tell Steven
+
+
+### Meeting 2015-06-16
+
+Chair: amercader
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2467 - multilingual schema, comment on schema version matching ckan version not necessary - amercader
+    24 <!-- We update the version when there is a backward-incompatible change to this
+ 25 schema. In this case the version should be set to the next CKAN version number.
+ 26 (x.y but not x.y.z since it needs to be a float) -->
+* #2460 - wardi
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2466 - amercader
+* #2464 - amercader
+* #2463 - dup of messytables, bug 2420
+
+General questions:
+- (dread) Plenty of unassigned issues, particular from when Ross unassigned himself recently:
+   https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue+no%3Aassignee+sort%3Acreated-desc
+   
+- More detailed Release plan (amercader): (LIVE version here: https://pad.okfn.org/p/ckan-release )
+When in doubt, check here: http://docs.ckan.org/en/latest/contributing/release-process.html (or ask amercader)
+
+23/6 Week 1: Feature freeze {{ 2h }}
+    - Branch release 2.4, update version number
+    - Extract translations, upload to Transifex, announce [1]
+    - Build frontend [2] > Build package 2.4-beta1 [3] > Request testing (package or source install)
+
+From  this moment on any changes on the release branch need to be first  merged into master and cherry-pick into the release branch. Only bug  fixes and docs should be cherry-picked. Unless really necessary no  changes that modify the translated strings should be merged.
+At the  same time it would be good to get as many stuff backported to previous  release branches as possible, depending on time [4]
+{{ 2-4h per week per dev }}
+
+30/6 Week 2
+     - Build frontend [2] > Build package 2.4-beta2 [3] > Request  testing (package or source install) - If the branch has changed! {{ 1h  }}
+    - Now's a good time to start updating the changelog [5] {{ 3h }}
+
+Keep cherry-picking fixes and docs
+It's  good to test that supported extensions are working against the new  release branch. Spatial, harvest, etc are configured to run
+tests against master so they should be fine. It's worth adding a new Travis condition with the new release branch, eg [6]
+{{ 1-3h per week per dev }}
+
+7/7 Week 3: A week before release
+     - Build frontend [2] > Build package 2.4-beta3 [3] > Request  testing (package or source install) - If the branch has changed! [[1
+    - Pull translations from Transifex and update the release branch [7]
+    - Announce that release is happening next week on ckan-announce
+    - Changelog should be finished by now
+
+Keep cherry-picking fixes and docs (the closer to release date, the more straight-forward and critical they need to be)
+{{ 1-3h per week per dev }}
+
+14/7 Release day (or day before) [8] {{ 6h }}
+    - Finalize Changelog
+    - Final frontend build
+    - Update version number, tag
+    - Build final package, upload to http://packaging.ckan.org/
+    - Upload to pypi
+    - Enable docs on Read the Docs
+    - Announce
+    - Party
+
+[1] http://docs.ckan.org/en/latest/contributing/release-process.html#doing-a-beta-release (Section 6.a-h)
+[2] paster front-end-build
+[3] https://github.com/ckan/ckan-packaging
+[4] https://github.com/ckan/ckan/labels/Backport%20pending
+[5] https://gist.github.com/amercader/4ec55774b9a625e815bf
+[6] https://github.com/ckan/ckanext-harvest/blob/master/.travis.yml#L4:L7
+[7] http://docs.ckan.org/en/latest/contributing/release-process.html#doing-a-beta-release (Section 6.l)
+[8] http://docs.ckan.org/en/latest/contributing/release-process.html#doing-a-proper-release
+    
+
+
+### Meeting 2015-06-11
+
+Chair: amercader
+Notes: wardi
+    
+[Pull Requests (58 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1234 - Resolution
+* #2461 - translations with ITranslations, order important, add config setting for extra i18n dirs like extra_public_paths and templates settings
+* #2209 - packages included with tag_show/vocabulary_show - Ian to finish this off hopefully befoew 2.4
+
+[Issues (261 open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* none
+
+General questions:
+- (wardi) taxonomy editing, scheming the datastore; look at recline editable table
+
+
+
+### Meeting 2015-06-09
+
+Chair: Ian
+Notes: adria
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1234 - Resolution
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1234 - Resolution
+
+General questions:
+- 2.4 (amercader) Release Process?
+
+    https://github.com/ckan/ckan/milestones/CKAN%202.4 - created new
+
+    https://github.com/ckan/ckan/milestones/CKAN%202.4%20%28old%29 - was called 2.4 and renamed - loads of things on there already
+
+    today we set a date for branch & feature freeze - 23rd June, aim for release 2 or 3 weeks afterwards
+
+    OKF time for core ckan from Monday
+
+- thursday meeting time one hour earlier works for amercader (wardi)
+  wardi+1 brook+1 dread+1 amercader+1
+  agreed - changed to 14.00 UTC
+  - ckan wiki vs github vs this pad. Adria to update: https://github.com/ckan/ckan/wiki/Dev-Meeting-Notes
+
+
+
+
+### Meeting 2015-06-04
+
+Chair: dread
+Notes: wardi
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2457 - show all orgs not just ones we're admin for in user dashboard, all present happy with default behaviour change - brook
+* #2455 - api sandbox - extension or core? - wardi to try
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2456 - dread
+
+General questions:
+- move thursday meeting time? one hour earlier works for amercader (wardi)
+  wardi+1 brook+1 dread+1, bring up again on tuesday
+Good for Australia too
+- release schedule? (wardi)
+  no commitment on 2.5 date other than a rough time following the 2.4 release
+  2.4 to be released when it's ready, branching off in next few weeks
+- OGC screenshare about CKAN. There is a new spatial JSON format - looks useful for referencing info about a geometry and rendering in a browser.
+  coverageJSON: like geoJSON or topoJSON but got coverage. netcdf to json https://github.com/jllodra/ncdump-json . hopefully posted to ckan-dev soon
+- Open North data catalog best practices:
+    1st: https://docs.google.com/a/opennorth.ca/document/d/1OMgK4e0KXkuQwJRS0viEsAqlGFoETDJffG9WQ_ONqdw/edit
+    2nd: https://docs.google.com/document/d/1kBJIHSFfYOJUZDyQCFir-aFNMQBFbfQD4zB9Sx5mPUg/edit
+
+
+
+### Meeting 2015-06-02
+
+Chair:  amercader
+Notes:
+    
+[Pull Requests (63 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2452 - licenses in db, amercader
+* #2453 - wardi
+* #2450 - brook
+* #2449 - amercader
+* #2429 - dread
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2451 - wardi
+* #2454 - amercader
+
+General questions:
+- schemaless solr with repeating and multilingual fields (wardi)
+- CKANCon wrap-up (wardi)
+
+    https://pad.okfn.org/p/ckancon
+
+    planning for next ckancon, adjacent to a pycon? sooner than next IODC in Madrid
+
+- Link Digital new extensions http://datashades.com/introducing-ckan-galleries-for-images-and-video/ ?  (Maybe Alex can talk about this a little, but we'd like to create a screencast to demo it a little later...)
+
+    - https://github.com/maxious/ckanext-s3multipart javascript only s3 upload POC
+
+- ckan 2.4 (wardi)
+
+    - docs cover the mechanics on release
+
+    - also merging, cherry-picking, testing
+
+    also try package install & patch releases & mounted on non-root url
+
+    - do patch releases during next 2 weeks
+
+    - then branch for 2.4 and spend 3 weeks getting that out
+
+    - everybody with beta/preprod environments should book some time to test under real world conditions
+
+    - Adria to check with OKF for resource (Sander)
+
+
+
+
+### Meeting 2015-05-26
+
+Chair:  amercader
+Notes: wardi
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1234 - Resolution
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2444 - amercader
+* #2440 - how do we install reqs? wardi
+
+General questions:
+- Item (name)
+
+
+
+### Meeting 2015-05-21
+
+Chair: wardi
+Notes: wardi
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* none
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2439 - amercader
+* #2438 - wardi
+* #2437 - brook
+
+General questions:
+- Item (name)
+
+
+### Meeting 2015-05-19
+
+Chair: amercader
+Notes: wardi
+    
+[Pull Requests (57 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2436 - fix a couple other similar cases
+* #2434 - env vars for overriding specific settings - amercader
+* #2432 - joet
+
+    http://demo.ckan.org/dataset?q=&sort=22
+
+* #2431 - amercader
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2435 - amercader
+* #2430 - joet
+
+General questions:
+- p.implements - inherit=True by default? (amercader)
+
+    - the problem is that if we add a new method in an existing ckan interface then an old extension will break
+
+    - joe not keen on it - java interface would not come with default methods
+
+    - ian suggests we just document in the changelog to deal with the interfacenew method
+
+    - dread warns about extensions taking advantage of this won't work with older ckans
+
+    - ian suggests ckan should check to see if the function is defined in the extension, so you avoid the breakage, like he did for idatasetform
+
+- excel spreadsheet, sheet 3 is default, we should default to sheet 1 and after that allow people to specify the sheet they want somehow. https://github.com/ckan/datapusher/issues/71 (joet)
+    \- support multiple sheets?
+    - joet and wardi want interface for interactive uploading of spreadsheets (it's nice to dream)
+    - amercader says users just want a simple interface
+- package_purge adding to actions like group_purge and organization_purge (wardi)
+    - package_delete should munge the name, undelete should unmunge? - wardi to make an issue for discussion
+    - sysadmin only?
+- ckancon
+   - http://www.eventbrite.com/e/ckancon-2015-tickets-16681567016
+   - pm https://github.com/ckan/ideas-and-roadmap/issues/146
+
+
+### Meeting 2015-05-14
+
+Chair:  joet
+Notes: wardi
+    
+[Pull Requests (54 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2428 - merged
+* #2427 - joet to merge, tell to go look at ckan-docker
+* #2420 to be fixed in messytables, update requirements instead (datapusher ones)
+
+[Issues (249 open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* nope
+
+General questions:
+- Config in database and env vars (brook)
+
+    https://github.com/ckan/ckan/blob/master/ckan/config/environment.py#L344
+
+    http://docs.pylonsproject.org/projects/pyramid/en/latest/narr/environment.html#examples
+
+      choose specific env vars that will override config settings. settings in DB always override settings from env or ini
+      rename CKAN_DB please!
+- ckancon (dread) (wardi)
+- multilingual fields, EC approach (wardi) -> dread to push EC for source
+
+
+### Meeting 2015-05-12
+
+Chair: amercader
+Notes: wardi
+    
+[Pull Requests (53 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2420 - some people use utf-8 boms send patch to messytables? brook
+* #2417 - joet
+
+[Issues (249 open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2426 - IMapper.before_save() not working? datapusher may be using it - dread
+* #2418 - celery command requires use of postgres - dread to comment use the redis command line client for celery/redis
+
+General questions:
+- (dread) Meeting tomorrow with Fraunhofer Fokus on pan-EU portal - adria, wardi & morty so far
+
+- "Other" CKAN (amercader):
+
+    https://github.com/ckan/ckan/issues/2424
+
+
+- Remote CKAN configuration
+
+    - Goals: 
+
+        - make easier to install CKAN in a cloud env
+
+        - allow sysadmins to change (some) conf options without having to login to the server
+
+
+
+      * DB / Solr / (Filestore, mail server...) connection options via env vars  "runtime settings"
+
+
+      * Separate "instance" / "runtime" (more sensitive) settings 
+
+        - Define list 
+
+        - Mark them 
+
+
+      * Persistent settings ("instance"): 
+
+        - Define store (DB?) (https://github.com/ckan/ideas-and-roadmap/issues/88) 
+
+      - Separate service defaulting to local CKAN ?
+
+     - Separate DB (SQLA level)
+
+        - Store new settings 
+
+        - Reset 
+
+        - ini file fallback 
+
+
+      * API for settings 
+
+        - Sysadmins only 
+
+        - set, reset, reset_all 
+
+        - list available options  
+
+        - validation / schemas
+
+
+      * Frontend for updating settings 
+
+        - Defined from extensions ?
+
+    Show default
+
+        
+
+    Relevant 
+
+
+    https://github.com/ckan/ckan/pull/1881
+
+
+    https://github.com/ckan/ckan/pull/1828
+
+
+    https://github.com/boxkite/ckan-multisite, https://github.com/datacats/datacats/pull/82
+
+
+
+### Meeting 2015-05-05
+
+Chair: David
+Notes: Adria
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+
+* #2431 - brook
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1234 - Resolution
+* # 
+
+General questions:
+- (adria) plans to release a patch release soon, at least for 2.3, so prioritize backport pulls.
+
+    https://github.com/ckan/ckan/labels/Backport%20pending
+
+- ckancon2015 (wardi)
+
+    - to soon post details of themes, talks etc
+
+
+
+
+
+### Meeting 2015-04-28
+
+Chair: amercader
+Notes: wardi
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2407 - recpatcha 2.0 - controversial? support both versions? - amercader
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2405 - ckanext-multilingual bug - amercader
+
+General questions:
+- ckancon update (wardi)
+  - speakers considered
+  - dread http://www.slideshare.net/AugustoHerrmannBatis/ckan-overview
+  - maybe tom rees for round table on deployment - dread to ask
+- ckanext-dcat work (RDF generation) https://github.com/ckan/ckanext-dcat/pull/28
+
+    - Replace core rdf templates?
+
+    - ...sidetracked into index based pagination and celery for queues
+
+- pan-european data portal (dread)
+    - ckan ftw; drupal; data quality; comtella(?) proprietary geo vis;  Eric?  meet to discuss reuse ckancon? paris?
+       wardi needs contact info (or dread may invite?)
+
+### Meeting 2015-04-23
+
+Chair: amercader
+Notes:joet
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2379 - password reset keys, should be backported.
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2404 - suspect they are not using datastore/datapusher and previewing using resource_proxy amecader to suggest they use the datastore instead.
+* #2403 - we can support translations in javascript - maybe not in recline.
+
+General questions:
+- introduce: Isaac. Greg.
+- ckancon2015 (wardi)
+  - for travel funding need estimate of amount and justification (presenting something?) asap
+- dcat-ap (dread)
+             - time series items should be distributions or datasets http://data.gov.uk/dataset/highways_agency_planned_roadworks
+
+                 - several strong opinions in favour of distributions
+
+             - standard way to find metadata API
+             - sparql endpoint
+             http://datahub.io/dataset/europeana-sparql
+
+
+### Meeting 2015-04-21
+
+Chair: amercarder
+Notes: joet
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2393 - amercarder asked davidread to add a test wchih has been done(amercader)
+* #1903 - are we ok with removing the database tables if they're not used? General agreement that we're happy for them to go, but unsure if it is safe to do so. Needs a indepth review. (amercader)
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2402 - sounds good, pull request please
+* #2401 - (joet)
+* #2399 - this page existed? not by design (brook)
+* #2398 - new end points for atom feeds which are wrappers around package_search, which should be better than the old feeds based off the revisions. Might need some tests to ensure they are working (wardi)
+* #2395 - needs to check whether this is the case (amecader)
+* #2394 - wardi: if you change your user name at the same time someone else changes their username to your name, are you logged in as them? (does your cookie with the previous username remain valid?)
+              Is this failing on an auth check with hilarious results? (asking dread to investigate some more).
+
+General questions:
+- Add new tag to github repo that tracks latest version of each branch. Extension currently install a specific version in their travis-build.sh which is unlikely to change. If we had a new tag 2.3-latest or something +1 for branch name
+  then extensions wouldn't have to worry about updating their travis builds. (joet) joet will create branches.
+ - ckancon2015 rough schedule: (wardi)
+    - 1 hour ckan intro/demo; changes over the last year
+    - 8x 15 minute talks on various features + extensions
+    - lunch
+    - ckan unconference
+    hangouts on air? funding for core devs to come?
+
+
+### Meeting 2015-04-14
+
+Chair: amercader
+Notes: wardi
+    
+[Pull Requests (54 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2393 - dread to add a small test to check that the un customized edit still works
+* #2391 - joet to review
+* #2388 - amercader
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2392 - 3stage/2stage bug - wardi
+* #2390 - mailing list please - amercader
+* #2389 - brook
+
+General questions:
+- ckancon 2015 (wardi) https://github.com/ckan/ideas-and-roadmap/issues/120
+  - hangout/video conference
+  - unconference, propose topics
+  - presentation, dev Q+A
+  - overview, changes this year, broad sales pitch Ira?
+
+
+
+### Meeting 2015-04-09
+
+Chair: joet
+Notes: wardi
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2382 - joet
+* #2200 - joet
+* #1952 - wardi
+* #2380 - wardi
+* #2209 - joet reassigned
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* no new issues
+
+General questions:
+- Review CKAN-security posts (amercader) https://gitlab.com/ckan/ckan-security/issues/
+- circleci (wardi) circleci awesome. wardi might work on support soon. fast tests! ssh access! docker!
+- ckanext-pages maintainer, joet will review pr and if happy agrees denisz could maintain ckanext-pages
+
+
+### Meeting 2015-04-07
+
+Chair: amercader
+Notes: wardi
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2384 - joet
+* #2380 - wip, change to normal param instead of context param
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2387 amercader
+* #2386 joet
+* #2385 wardi
+* #2382 wardi
+* #
+
+General questions:
+- Index draft datasets, and exclude from package_search unless context flag present, similar to `ignore_capacity_check`? (brook)
+
+    proposed implementation: https://github.com/ckan/ckan/compare/master...brew:2376-user_show-package_search
+
+
+
+### Meeting 2015-04-02
+
+Chair:  joet
+Notes: wardi
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2375 - merged
+* #2378 - wardi to respond to add helper instead of option to package_show
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1234 - Resolution
+
+General questions:
+- Item (name)
+- https://github.com/ckan/ckan/pull/2359 (brook)
+
+    include all hidden fields from the (unrelated) parent form, or explicitly add token with data-module-token attribute?
+
+- Index draft datasets, and exclude from package_search unless context flag present, similar to `ignore_capacity_check`? (brook)
+
+    proposed implementation: https://github.com/ckan/ckan/compare/master...brew:2376-user_show-package_search
+
+
+### Meeting 2015-03-31
+
+Chair: Ian
+Notes: Adrià
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+
+* #2371 show only datasets of type dataset on user_show by default - 
+
+    Ian: we shouldn't get datasets with user_show at all, different default dataset type, maybe users want other some other core datasets
+
+    better to handle this at the IDatasetForm level, a method that says "I don't want to show up in dataset listings"
+
+    maybe it can be used to also filter records on the main dataset search page
+
+* #2367- merged
+* #2363 - extensions can add tabs to /ckan-admin - amercader to have a look
+
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2370 - this stuff should go to security@ckan.org
+
+General questions:
+- british summer time confusion. Should we keep utc or move to bst as we have in the past? +1 for utc  move thursday 1 hour earlier
+- https://github.com/ckan/ideas-and-roadmap/issues/10 (joe)
+
+    joe proposes to add user extras to core
+
+    concern that extras is supposed to hold info that might be modified by the users
+
+- http://ckan.org/2015/03/31/ckan-association-steering-group-in-da-house/
+
+### Meeting 2015-03-26
+
+Chair: amercader
+Notes: wardi
+    
+[Pull Requests (54 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2361 - joet
+* #1105 - joet
+
+[Issues (237 open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+https://github.com/ckan/datapusher/issues
+ 
+* #1234 - Resolution
+
+General questions:
+- Item (name)
+
+
+
+### Meeting 2015-03-24
+
+Chair: amercader
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1234 - Resolution
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1234 - Resolution
+
+General questions:
+- Adding ckan admin tabs for extensions (https://github.com/ckan/ckan/issues/2351) (brook)
+
+    - general discussion and suggestions, to be continued on the ticket. To decide on thurs.
+
+- Update regarding chat with Rufus about CKAN assoc, tech team and Steering Group Comms, resourcing, etc (amercader)
+
+    steering-group@ckan.org
+
+- Config in DB, let's do it! (amercader)
+
+    https://github.com/ckan/ideas-and-roadmap/issues/88
+
+    https://github.com/opendata/CKAN-Multisite/issues/8
+
+
+- Releases discussion (if necessary?)
+- docker: what's the deal? ckan-docker, images on docker hub? can they all coexist? (amercader) - from last meeting
+  - docs are broken wrt docker.
+
+
+
+### Meeting 2015-03-19
+
+Chair: joet
+Notes: wardi
+    
+[Pull Requests (57 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2349 tew_tests -> tests, context['user'] issue https://github.com/wardi/ckan/commit/7510cbf, joet
+
+[Issues (236 open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2356 - paster create views unauthorized issue, joet
+
+General questions:
+- https://github.com/ckan/ckan/pull/2354, wardi
+- Release schedule (dread) - suggest every 3 months. Possible? Wanted? Review release process?
+   > Coolio, so let's ship 2.4 on 4 June. 2.5 on 4 Sept and then 3.0 on  4  Dec. Then 3.1, 3.2, 3.3 and 4.0 on a similar schedule in 2016.
+  - frequent releases ARE useful
+  - backports - be ruthless and just support current and previous releases
+  - Steve mentioned getting marketing materials for upcoming releases
+  - Steve mentions cost of upgrade - need to apply in advance
+  - Individual membership (in lieu of paying CKAN Association) is to do with contribution to releases
+  - discuss more with adria
+  - what are the overheads/process of translation? Most of us want to want to have more frequent releases but need to hear more about the process from amercader.
+  - going through the changelog, is this time consuming? could we have the reviewer of PRs adding a line to the changelog?
+http://docs.ckan.org/en/latest/contributing/release-process.html
+
+- docker: what's the deal? ckan-docker, images on docker hub? can they all coexist? (amercader)
+  - wardi - there is left-over stuff in the repo that need to be fixed and generate an official ckan image, so that datacats, ckan-docker and others can be based on that. get it automatically generated on each commit. wardi to look into that.
+  - discuss again when adria is here
+
+
+### Meeting 2015-03-17
+
+Chair: dread
+Notes: wardi
+    
+[Pull Requests (56 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2352 - make our solr use faster (and use a maintined lib) - amercader
+* #2340 - revision_id on resource update issue - amercader
+* #2337 - wardi
+* #2238 - amercader
+
+[Issues (234 open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2351 - brook
+* #2350 - dread
+* #2347 - amercader
+* #2346 - joet
+* #2345 - wardi
+* #2344 - dread
+
+General questions:
+- (joe) http://sqltap.inconshreveable.com/ try sqltap if you haven't already - a way to look at db requests
+- wardi: datacats http://docs.datacats.com/
+ http://docs.datacats.com/commands.html
+
+
+
 ### Meeting 2015-03-05
 Chair: amercader
 Notes: wardi
