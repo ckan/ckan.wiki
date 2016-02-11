@@ -63,4 +63,54 @@ now create the `ckan` core
 solr creates all the configuration files and directories. At this point, we can see the core listed in our solr admin http://localhost:8983/solr and we can proceed to edit the configuration files
 
     cd /var/solr/data/ckan/conf
- 
+
+open `solrconfig.xml` and uncomment the followin line
+
+    <schemaFactory class="ClassicIndexSchemaFactory"/>
+
+and remove
+
+    <schemaFactory class="ManagedIndexSchemaFactory">
+      <bool name="mutable">true</bool>
+      <str name="managedSchemaResourceName">managed-schema</str>
+    </schemaFactory>
+
+delete this element too
+
+   <initParams path="/update/**">
+     <lst name="defaults">
+       <str name="update.chain">add-unknown-fields-to-the-schema</str>
+     </lst>
+   </initParams>
+
+and this
+
+    <processor class="solr.AddSchemaFieldsUpdateProcessorFactory">
+      <str name="defaultFieldType">strings</str>
+      <lst name="typeMapping">
+        <str name="valueClass">java.lang.Boolean</str>
+        <str name="fieldType">booleans</str>
+      </lst>
+      <lst name="typeMapping">
+        <str name="valueClass">java.util.Date</str>
+        <str name="fieldType">tdates</str>
+      </lst>
+      <lst name="typeMapping">
+        <str name="valueClass">java.lang.Long</str>
+        <str name="valueClass">java.lang.Integer</str>
+        <str name="fieldType">tlongs</str>
+      </lst>
+      <lst name="typeMapping">
+        <str name="valueClass">java.lang.Number</str>
+        <str name="fieldType">tdoubles</str>
+      </lst>
+    </processor>
+    
+remove `managed-schema` and copy the `schema.xml` from ckan
+
+    rm managed-schema
+    cp /somewhere/over/the/rainbow/ckan/conf/solr/schema.xml .
+
+and restart solr
+
+    /etc/init.d/solr restart 
