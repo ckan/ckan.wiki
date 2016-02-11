@@ -3,7 +3,7 @@ In this tutorial we are going to install Solr 5 on our server (no compilation re
 
 Solr 5 comes with a nice script for install the package in the system, it detect the OS and eventually creates the _solr_ user for the daemon.
 
-# Download and Install
+# Download and Install Solr5
 
 Go to the [Apache Solr website](https://lucene.apache.org/solr/) and download Solr5, in this tutorial we are going to use the `.zip` format, but it works with `.tgz` as well.
 
@@ -49,4 +49,18 @@ note that we use the `.zip` file as argument to the script, change the path if y
 
 Now the script installs the binaries under `/opt/solr5`, it puts the init script under `/etc/init.d/solr` and eventually create the `solr` user.
 
+# Create and configure the core
 
+As root, switch to the `solr` user and go to the `bin` directory 
+
+    su solr
+    cd /opt/solr5/solr5/bin
+
+now create the `ckan` core
+
+    ./solr create -c ckan
+
+solr creates all the configuration files and directories. At this point, we can see the core listed in our solr admin http://localhost:8983/solr and we can proceed to edit the configuration files
+
+    cd /var/solr/data/ckan/conf
+ 
