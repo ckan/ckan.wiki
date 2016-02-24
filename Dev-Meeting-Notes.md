@@ -5,6 +5,229 @@ Everyone is welcome, just add an item to the pad if you want something raised.
 ***
 
 
+### Meeting 2016-02-23
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1234 - Resolution
+
+General questions:
+- Item (name)
+
+
+### Meeting 2016-02-18
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1234 - Resolution
+
+General questions:
+- Issues / PR templates: do we want to use them? (amercader)
+
+    https://github.com/blog/2111-issue-and-pull-request-templates
+
+
+
+### Meeting 2016-02-16
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 2352 WIP
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2878 - remove db simple-dump-json, recommend ckanapi
+
+General questions:
+- LF doodle (wardi)
+
+
+### Meeting 2016-02-11
+
+https://hangouts.google.com/hangouts/_/okfn.org/ckan-meeting-2
+Chair: David
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+- #2872  Sergey to review.
+- #2867  Adria.
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2871 Assign to zharktas ...
+
+General questions:
+- Supporting the core tech team from APAC (Steven De Costa, starl3n)
+- update on cleaning up GitHub issues/PRs (starl3n) - ross still doing it
+- packaging and release for 2.6 (starl3n)
+
+    Shane, Yan, Sergey & Greg to look at in next week or so
+
+- Begging emails (ross)
+- Responding to Assoc (ross).
+- Allow LD team to be assigned to tickets (like morty).  Sergey = smotornyuk || Yan = Engerrs
+    Invites sent.
+- open.canada.ca support for ckan (wardi)
+- linux foundation cio willing to discuss help setting up ckan *under* linux foundation with some of their resource
+  - have paid-for resources - advertising, legal, running conferences, etc
+  - easier for people to donate money to it
+  -> DR to draft doc and work with Ian & Steven on getting initial feedback from steering committee and organization meeting with Linux Foundation
+
+
+### Meeting 2016-02-09
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1234 - Resolution
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1234 - Resolution
+
+General questions:
+- keeping core devs working on ckan (wardi)
+- agpl enforcement (wardi)
+
+
+### Meeting 2016-02-04
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1234 - Resolution
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1234 - Resolution
+
+General questions:
+- Item (name)
+
+### Meeting 2016-02-02
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1234 - Resolution
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1234 - Resolution
+
+General questions:
+- Item (name)
+
+
+### Meeting 2016-01-28
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1234 - Resolution
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1234 - Resolution
+
+General questions:
+- Item (name)
+
+### Meeting 2016-01-26
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2839 - accepted, amercader will announce
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1234 - Resolution
+
+General questions:
+- Flask migration:
+
+    * Config: https://github.com/ckan/ckan/issues/2842 / https://github.com/ckan/ckan/pull/2843
+
+     * Routing: https://github.com/ckan/ckan/issues/2845
+
+- ckantoolkit 0.0.2
+
+
+### Meeting 2016-01-21
+
+Chair: wardi
+Notes: wardi
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2835 - brook
+* #2840 - wardi
+* #2839 - discuss at next meeting
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1234 - Resolution
+
+General questions:
+- Item (name)
+
+
+### Meeting 2016-01-19
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2831 - wardi
+* #2835 - need to remove magic from h
+* #2836 - amercader
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2838
+
+    - Need to ensure unique email addresses
+
+    - Email validation when registering (user as pending, resend the validation email, ...)
+
+    - Don't breaking existing instances where email address may be in multiple accounts.
+
+    Implement in an extension (even a core one) to not complicate core code
+
+
+    - User extras,
+
+    - IUserForm
+
+    Core
+
+* #2837
+
+General questions:
+- https://github.com/ckan/ideas-and-roadmap/issues/166 (ross) - Code of Conduct  
+
+    - Propose we look implementing something like http://todogroup.org/opencodeofconduct/#Open+Code+of+Conduct/
+
+      Which has a nice tool at http://todogroup.org/opencodeofconduct/#CKAN/abuse@ckan.org and will host it for you.
+
+      How do we get to create @ckan.org email addresses? - copy into repo.
+
+- Flask migration: work starting
+- ckantoolkit 0.0.1 https://github.com/ckan/ckantoolkit
+    https://github.com/ckan/ckantoolkit/blob/master/ckantoolkit/__init__.py#L21
+- BS 3 work continues
+- user_list, user_show apikey etc.
+- NHS Site.
+
+
+
 ### Meeting 2015-01-14
 
 Chair: 
