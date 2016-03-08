@@ -18,10 +18,10 @@ The only downside of this approach is that both CKAN and Drupal have to share th
 We recommend basing your themes on bootstrap version 2+ (see http://twitter.github.com/bootstrap/), as CKAN already supports this and it gives a great way of sharing your style and layouts.
 
 # API Integration
-When the two components are calling each other’s JSON APIs, we also recommend using normal web API requests using a e.g. drupal_http_request call or the python requests library (see <http://docs.python-requests.org/en/latest/index.html>).
+When the two components are calling each other’s JSON APIs, we also recommend using normal web API requests using a e.g. drupal_http_request call or the [requests](http://docs.python-requests.org/en/latest/index.html) library.
 
 This is slightly lower level than using a specific client library/Drupal module. However, it will definitely give you access to the whole API and will therefore not become out of date. Also, because it is fairly simple to extend the APIs in both systems for your own custom needs, there will never be a client library/module that will support these extensions. There is a proliferation of these integration libraries/modules but we currently do not recommend any of them as all integration cases are somewhat unique.
 
-We also recommend strongly that you use v3 of the CKAN API (http://docs.ckan..org/en/latest/APIv3.html) when doing integrations.  This gives you many extra features over the previous API versions, makes it easy to do customizations.
+We also recommend strongly that you use v3 of the CKAN API (http://docs.ckan.org/en/latest/api/index.html) when doing integrations.  This gives you many extra features over the previous API versions, makes it easy to do customizations.
 
-This has become the standard way of doing integrations for the CKAN team and is the way we have implemented both data.gov.uk and the European Commission ODP project.
+This has become the standard way of doing integrations for the CKAN team and is the way it is implemented in both data.gov.uk (by UK government) and the European Commission ODP project (by OKF).
