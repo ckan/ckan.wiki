@@ -1,3 +1,8 @@
+*Note*: this page is a work in progress, it will get updated as the migration progresses
+
+
+***
+
 ## Rationale
 
 CKAN development started around seven years ago. At that time Pylons was one of the most advanced web frameworks out there so it was chosen as the basis for CKAN and its ecosystem of extensions. As timehas gone by though, Pylons has lost user base. In fact Pylons have been deprecated in favour of a new framework called Pyramid. For a number of historical reasons, the version of Pylons that CKAN uses (0.9.7) is not the last supported one (1.0).
