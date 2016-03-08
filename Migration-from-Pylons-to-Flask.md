@@ -38,8 +38,8 @@ Pylons is too embedded in the CKAN source code to attempt a complete rewrite in 
     - potential replacements or refactorings needed
     - plugins toolkit objects that need to be migrated
     - plugin interfaces that may be affected by the change
-* Create Flask middleware with Flask-specific logic that can run side by side with the Pylons one (See #2845 and https://github.com/ckan/ckan/tree/2845-wsgi-dispatcher)
-* Provide [shims](https://github.com/plasticboy/vim-markdown.git) for commonly used Pylons objects like `config`, `c`, etc. (See #2842 and #2843)
+* Create Flask middleware with Flask-specific logic that can run side by side with the Pylons one (See [#2845](https://github.com/ckan/ckan/issues/2845) and https://github.com/ckan/ckan/tree/2845-wsgi-dispatcher)
+* Provide [shims](https://github.com/plasticboy/vim-markdown.git) for commonly used Pylons objects like `config`, `c`, etc. (See [#2842](https://github.com/ckan/ckan/issues/2842) and [#2843](https://github.com/ckan/ckan/issues/2843))
 * Add deprecation messages that warn against the direct import of Pylons objects from extensions.
 * Move selected controllers to use the Flask stack, including routing and template rendering
 * Remove direct imports from Pylons the CKAN code
