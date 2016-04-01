@@ -124,7 +124,7 @@ Edit the development.ini file in a text editor, changing the following options:
 
     sqlalchemy.url = postgresql://ckan_default:pass@localhost/ckan_default
     ckan.site_id = default
-    solr_url = http://127.0.0.1:8080/solr/ckan-schema-2.0
+    solr_url = http://127.0.0.1:8080/solr/ckan-schema-2.3
 
 Exit from running as the `ckan` user with Ctrl + D or `exit`.
 
@@ -165,7 +165,7 @@ Create a symbolic link between the configurations in `/etc` and `/usr`.
 Remove the provided schema from the two configured cores and link the schema files in the CKAN source.
 
     rm -f /etc/solr/core0/conf/schema.xml
-    ln -s /usr/lib/ckan/default/src/ckan/ckan/config/solr/schema-2.0.xml /etc/solr/core0/conf/schema.xml
+    ln -s /usr/lib/ckan/default/src/ckan/ckan/config/solr/schema.xml /etc/solr/core0/conf/schema.xml
     rm -f /etc/solr/core1/conf/schema.xml
     ln -s /usr/lib/ckan/default/src/ckan/ckan/config/solr/schema-1.4.xml /etc/solr/core1/conf/schema.xml
 
@@ -181,7 +181,7 @@ Create a new file, called `/usr/share/solr/solr.xml`, with the following content
 
     <solr persistent="true" sharedLib="lib">
         <cores adminPath="/admin/cores">
-            <core name ="ckan-schema-2.0" instanceDir="core0"> <property name="dataDir" value="/var/lib/solr/data/core0" /></core>
+            <core name ="ckan-schema-2.3" instanceDir="core0"> <property name="dataDir" value="/var/lib/solr/data/core0" /></core>
             <core name="ckan-schema-1.4" instanceDir="core1"> <property name="dataDir" value="/var/lib/solr/data/core1" /></core>
         </cores>
     </solr>
