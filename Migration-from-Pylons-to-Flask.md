@@ -92,7 +92,7 @@ Also note that while a particular interface might not be directly affected by th
 
 ## Pain points
 
-(This was moved from a page started by @rossjones on September 2015)
+(This was moved here for reference from a page started by @rossjones on September 2015)
 
 This page is currently just a list of pain points on trying to run flask side-by-side with Pylons.
 
