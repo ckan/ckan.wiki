@@ -5,7 +5,8 @@
 
 ## Contents
 
-[Rationale]()
+[Rationale](#rationale)
+[FAQ](#faq)
 
 
 ## Rationale
