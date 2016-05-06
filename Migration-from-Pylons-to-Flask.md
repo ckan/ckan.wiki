@@ -5,8 +5,11 @@
 
 ## Contents
 
-[Rationale](#rationale)
-[FAQ](#faq)
+* [Rationale](#rationale)
+* [FAQ](#faq)
+* [Approach](#approach)
+* [Extensions and Plugin interfaces](#extensions-and-plugin-interfaces)
+* [Pain points](#pain-points)
 
 
 ## Rationale
