@@ -121,12 +121,12 @@ On the **master** server:
 
 On the **slave** server:
 
-* Edit `/etc/solr/conf/solrconfig.xml`, adding a new replication request handler (substitute the correct IP or domain name, the correct port number, and the correct core name) on around line 505.
+* Edit `/etc/solr/conf/solrconfig.xml`, adding a new replication request handler on around line 505.
 
         <requestHandler name="/replication" class="solr.ReplicationHandler" >
             <lst name="slave">
                 <!--fully qualified url for the replication handler of master-->
-                <str name="masterUrl">http://192.168.0.52:8983/solr/core1/</str>
+                <str name="masterUrl">http://master_host:port/solr/corename/</str>
                                                                                                        
                 <!--Interval in which the slave should poll master. Format is HH:mm:ss-->
                 <str name="pollInterval">00:00:20</str>
