@@ -103,26 +103,37 @@ On the **master** server:
             <lst name="master">
                 <str name="replicateAfter">commit</str>
                 <str name="replicateAfter">startup</str>
+
+                <str name="backupAfter">optimize</str>
+                <str name="confFiles">schema.xml,stopwords.txt,elevate.xml</str>
+                <str name="commitReserveDuration">00:00:10</str>
+            </lst>
+
+            </lst>
+               <int name="maxNumberOfBackups">2</int>
+               <lst name="invariants">
+                  <str name="maxWriteMBPerSec">16</str>
+               </lst>
             </lst>
         </requestHandler>  
 
-* Restart Jetty.
+* Restart Jetty (Solr 6 or newer: restart Solr).
 
 On the **slave** server:
 
-* Edit `/etc/solr/conf/solrconfig.xml`, adding a new replication request handler on around line 505.
+* Edit `/etc/solr/conf/solrconfig.xml`, adding a new replication request handler (substitute the correct IP or domain name, the correct port number, and the correct core name) on around line 505.
 
         <requestHandler name="/replication" class="solr.ReplicationHandler" >
             <lst name="slave">
                 <!--fully qualified url for the replication handler of master-->
-                <str name="masterUrl"><slave server IP>:<slave server port>/solr/replication</str>
+                <str name="masterUrl">http://192.168.0.52:8983/solr/core1/</str>
                                                                                                        
                 <!--Interval in which the slave should poll master. Format is HH:mm:ss-->
                 <str name="pollInterval">00:00:20</str>
              </lst>
         </requestHandler>
 
-* Restart Jetty.
+* Restart Jetty (Solr 6 or newer: restart Solr).
 
 [1]: http://wiki.postgresql.org/wiki/Replication,_Clustering,_and_Connection_Pooling
 [2]: http://www.postgresql.org/docs/9.1/static/warm-standby.html
