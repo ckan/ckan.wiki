@@ -4,7 +4,16 @@ This manual are based in the CKAN official installation manual: [http://docs.cka
 
 We use the Debian 8 system with the minimum installation options. Without user interface and no web server.
 
+
+
 ## 1. Install the required packages
+
+Login as root and install the sudo package to run the command line instructions with super user permissions safely:
+
+`apt-get install sudo`
+
+Logout as root and login with the user that will install and run ckan. Then install the required packages for ckan:
+
 `sudo apt-get install python-dev postgresql libpq-dev python-pip python-virtualenv git-core solr-jetty`
 
 > It is not necessary install the openjdk-6-jdk package because the debian 8 came with the openjdk-7-jdk pre installed and it runs the solr server with success.
@@ -116,3 +125,27 @@ Each CKAN site should have a unique site_id, for example:
 Provide the site’s URL (used when putting links to the site into the FileStore, notification emails etc). For example:
 
 `ckan.site_url = http://demo.ckan.org`
+
+## 5. Setup Solr
+
+CKAN uses Solr as its search platform, and uses a customized Solr schema file that takes into account CKAN’s specific search needs. Now that we have CKAN installed, we need to install and configure Solr. 
+
+These instructions explain how to setup Solr with a single core. If you want multiple applications, or multiple instances of CKAN, to share the same Solr server then you probably want a multi-core Solr setup instead. See [Multicore Solr setup](http://docs.ckan.org/en/latest/maintaining/solr-multicore.html).
+
+These instructions explain how to deploy Solr using the Jetty web server, but CKAN doesn’t require Jetty - you can deploy Solr to another web server, such as Tomcat, if that’s convenient on your operating system.
+
+Edit the Jetty configuration file (/etc/default/jetty) and change the following variables:
+
+`NO_START=0            # (line 4)`
+
+`JETTY_HOST=127.0.0.1  # (line 16)`
+
+`JETTY_PORT=8983       # (line 19)`
+
+This JETTY_HOST setting will only allow connections from the same machine. If CKAN is not installed on the same machine as Jetty/Solr you will need to change it to the relevant host or to 0.0.0.0 (and probably set up your firewall accordingly).
+
+Start the Jetty server:
+
+`sudo service jetty start`
+
+You should now see a welcome page from Solr if you open http://localhost:8983/solr/ in your web browser (replace localhost with your server address if needed).
