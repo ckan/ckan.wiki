@@ -1,4 +1,4 @@
-# How to install CKAN 2.3 from source on Debian 8 "Jessie"
+# How to install CKAN 2.5 from source on Debian 8 "Jessie"
 
 This manual are based in the CKAN official installation manual: [http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html](http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html)
 
