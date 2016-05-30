@@ -78,3 +78,41 @@ Uncomment the listen_addresses parameter and specify a comma-separated list of I
 Add a line similar to the line below to the bottom of pg_hba.conf to allow the machine running Apache to connect to PostgreSQL. Please change the IP address as desired according to your network settings.
 
 `host    all             all             192.168.1.22/32                 md5`
+
+## 4. Create a CKAN config file
+
+Create a directory to contain the site’s config files:
+
+`sudo mkdir -p /etc/ckan/default`
+
+`sudo chown -R username /etc/ckan/`
+
+Change the username with the name of your user.
+
+Create the CKAN config file:
+
+`paster make-config ckan /etc/ckan/default/development.ini`
+
+Edit the development.ini file in a text editor, changing the following options:
+
+**sqlalchemy.url**
+
+This should refer to the database we created in 3. Setup a PostgreSQL database above:
+
+`sqlalchemy.url = postgresql://ckan_default:pass@localhost/ckan_default`
+
+Replace pass with the password that you created in 3. Setup a PostgreSQL database above. If you’re using a remote host with password authentication rather than SSL authentication, use:
+
+`sqlalchemy.url = postgresql://ckan_default:pass@<remotehost>/ckan_default?sslmode=disable`
+
+**site_id**
+
+Each CKAN site should have a unique site_id, for example:
+
+`ckan.site_id = default`
+
+**site_url**
+
+Provide the site’s URL (used when putting links to the site into the FileStore, notification emails etc). For example:
+
+`ckan.site_url = http://demo.ckan.org`
