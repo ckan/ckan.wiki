@@ -149,3 +149,19 @@ Start the Jetty server:
 `sudo service jetty8 start`
 
 You should now see a welcome page from Solr if you open http://localhost:8983/solr/ in your web browser (replace localhost with your server address if needed).
+
+Replace the default schema.xml file with a symlink to the CKAN schema file included in the sources.
+
+`sudo mv /etc/solr/conf/schema.xml /etc/solr/conf/schema.xml.bak`
+
+`sudo ln -s /usr/lib/ckan/default/src/ckan/ckan/config/solr/schema.xml /etc/solr/conf/schema.xml`
+
+Now restart Solr:
+
+`sudo service jetty8 restart`
+
+and check that Solr is running by opening http://localhost:8983/solr/.
+
+Finally, change the solr_url setting in your CKAN config file to point to your Solr server, for example:
+
+`solr_url=http://127.0.0.1:8983/solr`
