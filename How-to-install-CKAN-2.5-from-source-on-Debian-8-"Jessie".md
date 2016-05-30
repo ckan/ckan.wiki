@@ -190,3 +190,24 @@ who.ini (the Repoze.who configuration file) needs to be accessible in the same d
 
 `ln -s /usr/lib/ckan/default/src/ckan/who.ini /etc/ckan/default/who.ini`
 
+## 9. Running and testing ckan
+
+You can now use the Paste development server to serve CKAN from the command-line. This is a simple and lightweight way to serve CKAN that is useful for development and testing:
+
+`cd /usr/lib/ckan/default/src/ckan`
+
+`paster serve --daeman /etc/ckan/default/development.ini`
+
+Open [ http://127.0.0.1:5000/]( http://127.0.0.1:5000/)/ in a web browser, and you should see the CKAN front page.
+
+To stop the server:
+
+`paster serve --daeman /etc/ckan/default/development.ini stop`
+
+Now that you’ve installed CKAN, you should:
+
+* Run CKAN’s tests to make sure that everything’s working, see [Testing CKAN](http://docs.ckan.org/en/latest/contributing/test.html).
+
+* If you want to use your CKAN site as a production site, not just for testing or development purposes, then deploy CKAN using a production web server such as Apache or Nginx. See [Deploying a source install](http://docs.ckan.org/en/latest/maintaining/installing/deployment.html).
+
+* Begin using and customizing your site, see [Getting started](http://docs.ckan.org/en/latest/maintaining/getting-started.html).
