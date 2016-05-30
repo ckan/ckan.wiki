@@ -183,3 +183,10 @@ You should see:
 Setting up the DataStore is optional. However, if you do skip this step, the DataStore features will not be available and the DataStore tests will fail.
 
 Follow the instructions in [DataStore extension](http://docs.ckan.org/en/latest/maintaining/datastore.html) to create the required databases and users, set the right permissions and set the appropriate values in your CKAN config file.
+
+## 8. Link to who.ini
+
+who.ini (the Repoze.who configuration file) needs to be accessible in the same directory as your CKAN config file, so create a symlink to it:
+
+`ln -s /usr/lib/ckan/default/src/ckan/who.ini /etc/ckan/default/who.ini`
+
