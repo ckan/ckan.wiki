@@ -14,8 +14,11 @@ We use the Debian 8 system with the minimum installation options. Without user i
 Create a Python virtual environment (virtualenv) to install CKAN into, and activate it. In the following command line text you have to substitute the 'username' with the name of your user that will run the CKAN application:
 
 `sudo mkdir -p /usr/lib/ckan/default`
+
 `sudo chown username /usr/lib/ckan/default`
+
 `virtualenv --no-site-packages /usr/lib/ckan/default`
+
 `. /usr/lib/ckan/default/bin/activate`
 
 The final command above activates your virtualenv. The virtualenv has to remain active for the rest of the installation and deployment process, or commands will fail. You can tell when the virtualenv is active because its name appears in front of your shell prompt, something like this:
@@ -44,5 +47,6 @@ Install the Python modules that CKAN requires into your virtualenv:
 
 Deactivate and reactivate your virtualenv, to make sure you’re using the virtualenv’s copies of commands like paster rather than any system-wide installed copies:
 
-deactivate
-. /usr/lib/ckan/default/bin/activate
+`deactivate`
+
+`. /usr/lib/ckan/default/bin/activate`
