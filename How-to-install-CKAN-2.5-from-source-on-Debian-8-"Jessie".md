@@ -146,6 +146,6 @@ This JETTY_HOST setting will only allow connections from the same machine. If CK
 
 Start the Jetty server:
 
-`sudo service jetty start`
+`sudo service jetty8 start`
 
 You should now see a welcome page from Solr if you open http://localhost:8983/solr/ in your web browser (replace localhost with your server address if needed).
