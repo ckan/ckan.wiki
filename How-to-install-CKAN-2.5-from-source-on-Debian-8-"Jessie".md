@@ -165,3 +165,15 @@ and check that Solr is running by opening http://localhost:8983/solr/.
 Finally, change the solr_url setting in your CKAN config file to point to your Solr server, for example:
 
 `solr_url=http://127.0.0.1:8983/solr`
+
+## 6. Create database tables
+
+Now that you have a configuration file that has the correct settings for your database, you can create the database tables:
+
+`cd /usr/lib/ckan/default/src/ckan`
+
+`paster db init -c /etc/ckan/default/development.ini`
+
+You should see:
+
+`Initialising DB: SUCCESS.`
