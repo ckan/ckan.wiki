@@ -202,7 +202,7 @@ Open [ http://127.0.0.1:5000/]( http://127.0.0.1:5000/)/ in a web browser, and y
 
 To stop the server:
 
-`paster serve --daeman /etc/ckan/default/development.ini stop`
+`paster serve --daemon /etc/ckan/default/development.ini stop`
 
 Now that you’ve installed CKAN, you should:
 
