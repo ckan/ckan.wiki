@@ -211,3 +211,41 @@ Now that you’ve installed CKAN, you should:
 * If you want to use your CKAN site as a production site, not just for testing or development purposes, then deploy CKAN using a production web server such as Apache or Nginx. See [Deploying a source install](http://docs.ckan.org/en/latest/maintaining/installing/deployment.html).
 
 * Begin using and customizing your site, see [Getting started](http://docs.ckan.org/en/latest/maintaining/getting-started.html).
+
+## 9. Start and stop ckan scripts
+
+In order to facilitate the start and stop of the ckan application in your debian machine, you can create the following bash scripts:
+
+**start_ckan.sh:**
+
+`    #!/bin/bash`
+    `sudo service jetty8 start`
+    `. /usr/lib/ckan/default/bin/activate`
+    `paster serve --daemon /etc/ckan/default/development.ini`
+
+**stop_ckan.sh:**
+
+`    #!/bin/bash`
+    `paster serve /etc/ckan/default/development.ini stop`
+    `deactivate`
+    `sudo service jetty8 stop`
+
+After the creation of the files you have set permissions for execution:
+
+    chmod 755 [path_to_the_script]/start_ckan.sh
+
+    chmod 755 [path_to_the_script]/stop_ckan.sh
+ 
+To start and stop all the ckan services just run this scripts:
+
+**To start:**
+`    . [path_to_the_script]/start_ckan.sh`
+
+**To stop**
+`    . [path_to_the_script]/stop_ckan.sh`
+
+The start and stop scripts can be defined to run, respectively, in the start and in the stop of the system. For that just copy the start script to the /etc/init.d/ directory, set permission for execution and execute the following command:
+
+`update-rc.d start_ckan.sh defaults`
+
+
