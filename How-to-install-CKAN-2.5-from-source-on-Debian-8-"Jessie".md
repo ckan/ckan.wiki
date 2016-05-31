@@ -2,9 +2,7 @@
 
 This manual are based in the CKAN official installation manual: [http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html](http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html)
 
-We use the Debian 8 system with the minimum installation options. Without user interface and no web server.
-
-
+We use the Debian 8 system with the minimum installation options. Without user interface and no web server. This installation is only for testing or development purposes.
 
 ## 1. Install the required packages
 
