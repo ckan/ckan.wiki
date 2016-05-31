@@ -196,7 +196,7 @@ You can now use the Paste development server to serve CKAN from the command-line
 
 `cd /usr/lib/ckan/default/src/ckan`
 
-`paster serve --daeman /etc/ckan/default/development.ini`
+`paster serve --daemon /etc/ckan/default/development.ini`
 
 Open [ http://127.0.0.1:5000/]( http://127.0.0.1:5000/)/ in a web browser, and you should see the CKAN front page.
 
