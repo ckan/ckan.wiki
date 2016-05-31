@@ -218,17 +218,23 @@ In order to facilitate the start and stop of the ckan application in your debian
 
 **start_ckan.sh:**
 
-`    #!/bin/bash`
-    `sudo service jetty8 start`
-    `. /usr/lib/ckan/default/bin/activate`
-    `paster serve --daemon /etc/ckan/default/development.ini`
+`    #!/bin/bash
+
+    sudo service jetty8 start
+
+    . /usr/lib/ckan/default/bin/activate
+
+    paster serve --daemon /etc/ckan/default/development.ini`
 
 **stop_ckan.sh:**
 
-`    #!/bin/bash`
-    `paster serve /etc/ckan/default/development.ini stop`
-    `deactivate`
-    `sudo service jetty8 stop`
+`    #!/bin/bash
+
+    paster serve /etc/ckan/default/development.ini stop
+
+    deactivate
+
+    sudo service jetty8 stop
 
 After the creation of the files you have set permissions for execution:
 
@@ -244,8 +250,6 @@ To start and stop all the ckan services just run this scripts:
 **To stop**
 `    . [path_to_the_script]/stop_ckan.sh`
 
-The start and stop scripts can be defined to run, respectively, in the start and in the stop of the system. For that just copy the start script to the /etc/init.d/ directory, set permission for execution and execute the following command:
+The start ckan script can be defined to run when the system start. For that just copy the start script to the /etc/init.d/ directory, set permission for execution and execute the following command:
 
 `update-rc.d start_ckan.sh defaults`
-
-
