@@ -218,17 +218,17 @@ In order to facilitate the start and stop of the ckan application in your debian
 
 **start_ckan.sh:**
 
-`    #!/bin/bash
+    #!/bin/bash
 
     sudo service jetty8 start
 
     . /usr/lib/ckan/default/bin/activate
 
-    paster serve --daemon /etc/ckan/default/development.ini`
+    paster serve --daemon /etc/ckan/default/development.ini
 
 **stop_ckan.sh:**
 
-`    #!/bin/bash
+    #!/bin/bash
 
     paster serve /etc/ckan/default/development.ini stop
 
