@@ -200,7 +200,7 @@ Open [ http://127.0.0.1:5000/]( http://127.0.0.1:5000/)/ in a web browser, and y
 
 To stop the server:
 
-`paster serve --daemon /etc/ckan/default/development.ini stop`
+`paster serve /etc/ckan/default/development.ini stop`
 
 Now that you’ve installed CKAN, you should:
 
@@ -222,7 +222,7 @@ In order to facilitate the start and stop of the ckan application in your debian
 
     . /usr/lib/ckan/default/bin/activate
 
-    paster serve --daemon /etc/ckan/default/development.ini
+    paster serve /etc/ckan/default/development.ini
 
 **stop_ckan.sh:**
 
