@@ -2,6 +2,9 @@ Links to wiki pages about installing different versions of CKAN on different ope
 
 [[CKAN hosting guidelines]]
 
+### Version 2.5.2
+[[How to Install CKAN 2.5.2 on Windows 7]]
+
 ### Version 2.5
 [How to install CKAN 2.5 from source on Debian 8 "Jessie"](https://github.com/ckan/ckan/wiki/How-to-install-CKAN-2.5-from-source-on-Debian-8-%22Jessie%22)
 
