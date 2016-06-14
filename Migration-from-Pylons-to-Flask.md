@@ -113,7 +113,7 @@ slashes
 
 ### Common objects and functions
 
-### Internazionalization (i18n)
+### Internationalization (i18n)
 
 ### Template rendering
 
