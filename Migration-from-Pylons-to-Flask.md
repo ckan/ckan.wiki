@@ -7,7 +7,8 @@
 
 * [Rationale](#rationale)
 * [FAQ](#faq)
-* [Approach](#approach)
+* [Approach and Roadmap](#approach-and-roadmap)
+* [Implementation / Things to consider](#implementation-things-to-consider)
 * [Extensions and Plugin interfaces](#extensions-and-plugin-interfaces)
 * [Pain points](#pain-points)
 
@@ -36,23 +37,85 @@ Even though migrating to Pyramid from Pylons seems like a natural move, as menti
 
 Django is massively popular but the task of migrating the existing code base and extension to Django concepts and tools would have been a much larger undertaking.
 
-
-## Approach
+## Approach and roadmap
 
 Pylons is too embedded in the CKAN source code to attempt a complete rewrite in one go. Maintaining compatibility with existing sites and extensions also needs to be taken into account. Instead, the suggested approach is to start a step by step transition to a Flask only application using both libraries side by side and focusing on the more important or manageable tasks first. Crucially, a first stage of auditing all uses of Pylons in the CKAN code base would be performed to identify potential issues and critical points.
 
+The process that we will follow is roughly the following one:
 
-* Audit of Pylons use in the CKAN code base, including (See https://github.com/ckan/ckan/wiki/Pylons-imports):
+1. Audit of Pylons use in the CKAN code base, including (See https://github.com/ckan/ckan/wiki/Pylons-imports):
     - code occurrences
     - potential replacements or refactorings needed
     - plugins toolkit objects that need to be migrated
     - plugin interfaces that may be affected by the change
-* Create Flask middleware with Flask-specific logic that can run side by side with the Pylons one (See [#2845](https://github.com/ckan/ckan/issues/2845) and https://github.com/ckan/ckan/tree/2845-wsgi-dispatcher)
-* Provide [shims](https://github.com/plasticboy/vim-markdown.git) for commonly used Pylons objects like `config`, `c`, etc. (See [#2842](https://github.com/ckan/ckan/issues/2842) and [#2843](https://github.com/ckan/ckan/issues/2843))
-* Add deprecation messages that warn against the direct import of Pylons objects from extensions.
-* Move selected controllers to use the Flask stack, including routing and template rendering
-* Remove direct imports from Pylons the CKAN code
-* ...
+2. Proofs of concept for low level "foundation" work:
+    a. Create Flask middleware with Flask-specific logic that can run side by side with the Pylons one (See [#2845](https://github.com/ckan/ckan/issues/2845) and https://github.com/ckan/ckan/tree/2845-wsgi-dispatcher)
+    b. Make sure that both apps can access common share objects and functions like `config`, `c`, etc. for instance by providing [shims](https://en.wikipedia.org/wiki/Shim_(computing)) or wrappers (See [#2842](https://github.com/ckan/ckan/issues/2842) and [#2843](https://github.com/ckan/ckan/issues/2843))
+    c. Add deprecation messages that warn against the direct import of Pylons objects from extensions. Remove direct imports from Pylons the CKAN code
+3. Move selected controllers to use the Flask stack
+    a. Start with the API controller
+    b. Reference frontend controller, that specifically deals with template rendering and helpers.
+    c. Start moving other controllers
+4. ...
+
+
+
+## Implementation / Things to consider
+
+### App Dispatcher Middleware
+
+Although a complete rewrite would be cleaner, we decided to go with a more flexible approach, where both the Pylons app and the Flask app live side by side, each with each own middleware stack, sharing as much common middleware as possible, and each with their own controllers/views, which handle the incoming requests. The idea is that any other lower level code, like templates, model etc are shared among both as much as possible.
+
+To allow this, there is a new top level middleware named `AskAppDispatcherMiddleware`, implemented using [WSGIParty](http://wsgi-party.readthedocs.io/en/latest/). This wraps the two CKAN apps, the Flask one and the Pylons one. On each request it asks both applications if they can handle it, and the apps answer yes or no and whether core or an extension can handle it. The request is then forwarded to the relevant app following this order of precedence:
+
+    Flask Extension > Pylons Extension > Flask Core > Pylons Core
+
+![App dispatcher](http://i.imgur.com/poy60kU.png?1)
+
+See the *How it Works* section on [#2905](https://github.com/ckan/ckan/pull/2905) for more details on how it actually works.
+
+**TODO**
+
+- [x] Write top level middleware to dispatch requests to the relevant app (Master)
+- [ ] Identify the Flask routes registered from extensions as such (see [Routing](#routing))
+
+
+### App Factories
+
+The main entry point for the CKAN app is `ckan.config.middleware.make_app`. This will call the app factories for Flask and Pylons (`make_flask_stack` and `make_pylons_stack` respectively) and pass their outputs to the a new instance of `AskAppDispatcherMiddleware`.
+
+On these app factory functions is where we apply all relevant configurations and middlewares to each app.
+
+On the main [POC branch](https://github.com/ckan/ckan/tree/poc-flask-views) we have refactored the `middleware.py` file and separated it on different modules as it was becoming too big:
+
+```
+ckan/ckan/config/middleware
+├── __init__.py             # Main entry point (make_app) and AskAppDispatcherMiddleware
+├── common_middleware.py    # Middleware classes used on both stacks (eg I18nMiddleware)
+├── flask_app.py            # Flask app factory and Flask specific stuff
+└── pylons_app.py           # Pylons app factory and Pylons specific stuff
+```
+
+**TODO**
+
+- [x] Refactor middleware.py into separate modules (POC branch)
+- [ ] Check that the repoze.who middleware is working fine (setting `REMOTE_USER` on the environ)
+- [ ] Check what middleware needs to be applied to the Flask stack or be deprecated: `TrackingMiddleware`, `Fanstatic`, Beaker's `CacheMiddleware`, `PageCacheMiddleware`
+- [ ] Check `ErrorHandler` and `StatusCodeRedirect` (these seem Pylons specific so we probably don't need them)
+- [ ] Check `IMiddleware`. Does it work as is on Flask or do we need to change the interface?
+- [ ] See if the `ckan.use_pylons_response_cleanup_middleware` logic is relevant to Flask
+
+### Flask Views, Blueprints and Routing
+
+slashes
+
+### URL Generation
+
+### Common objects and functions
+
+### Internazionalization (i18n)
+
+### Template rendering
 
 
 ## Extensions and Plugin interfaces
