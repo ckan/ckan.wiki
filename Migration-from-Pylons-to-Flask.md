@@ -8,7 +8,7 @@
 * [Rationale](#rationale)
 * [FAQ](#faq)
 * [Approach and Roadmap](#approach-and-roadmap)
-* [Implementation / Things to consider](#implementation-things-to-consider)
+* [Implementation / Things to consider](#implementation--things-to-consider)
 * [Extensions and Plugin interfaces](#extensions-and-plugin-interfaces)
 * [Pain points](#pain-points)
 
