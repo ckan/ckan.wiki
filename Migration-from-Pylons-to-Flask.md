@@ -57,7 +57,7 @@ The process that we will follow is roughly the following one:
     * 3b: Reference frontend controller, that specifically deals with template rendering and helpers.
     * 3c: Start moving other controllers
 4. ...
-
+5. (Future) Remove Pylons requirement entirely, drop support for Pylons based controllers, etc
 
 
 ## Implementation / Things to consider
