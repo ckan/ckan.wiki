@@ -44,18 +44,18 @@ Pylons is too embedded in the CKAN source code to attempt a complete rewrite in 
 The process that we will follow is roughly the following one:
 
 1. Audit of Pylons use in the CKAN code base, including (See https://github.com/ckan/ckan/wiki/Pylons-imports):
-    - code occurrences
-    - potential replacements or refactorings needed
-    - plugins toolkit objects that need to be migrated
-    - plugin interfaces that may be affected by the change
+    * code occurrences
+    * potential replacements or refactorings needed
+    * plugins toolkit objects that need to be migrated
+    * plugin interfaces that may be affected by the change
 2. Proofs of concept for low level "foundation" work:
-    a. Create Flask middleware with Flask-specific logic that can run side by side with the Pylons one (See [#2845](https://github.com/ckan/ckan/issues/2845) and https://github.com/ckan/ckan/tree/2845-wsgi-dispatcher)
-    b. Make sure that both apps can access common share objects and functions like `config`, `c`, etc. for instance by providing [shims](https://en.wikipedia.org/wiki/Shim_(computing)) or wrappers (See [#2842](https://github.com/ckan/ckan/issues/2842) and [#2843](https://github.com/ckan/ckan/issues/2843))
-    c. Add deprecation messages that warn against the direct import of Pylons objects from extensions. Remove direct imports from Pylons the CKAN code
+    * 2a: Create Flask middleware with Flask-specific logic that can run side by side with the Pylons one (See [#2845](https://github.com/ckan/ckan/issues/2845) and https://github.com/ckan/ckan/tree/2845-wsgi-dispatcher)
+    * 2b: Make sure that both apps can access common share objects and functions like `config`, `c`, etc. for instance by providing [shims](https://en.wikipedia.org/wiki/Shim_(computing)) or wrappers (See [#2842](https://github.com/ckan/ckan/issues/2842) and [#2843](https://github.com/ckan/ckan/issues/2843))
+    * 2c: Add deprecation messages that warn against the direct import of Pylons objects from extensions. Remove direct imports from Pylons the CKAN code
 3. Move selected controllers to use the Flask stack
-    a. Start with the API controller
-    b. Reference frontend controller, that specifically deals with template rendering and helpers.
-    c. Start moving other controllers
+    * 3a: Start with the API controller
+    * 3b: Reference frontend controller, that specifically deals with template rendering and helpers.
+    * 3c: Start moving other controllers
 4. ...
 
 
