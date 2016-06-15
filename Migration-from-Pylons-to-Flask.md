@@ -275,10 +275,83 @@ Of course extensions that want to support both approaches (ie CKAN versions pre 
 
 ### URL Generation
 
+While the transition to Flask is ongoing we will have routes and controllers which are served by Pylons and routes and views which are served by Flask. We need to ensure that URLs can be generated in the same way regardless of the context of the request. Although similar, Pylons (or Routes) `url_for` and Flask don't accept the same parameters. There are different syntaxes supported on Pylons but basically it works like this:
+
+```python
+
+    # Pylons
+    url = url_for(controller='api', action='action', ver=3, qualified=True)
+
+    # Flask
+    url = url_for('api.action', ver=3, _external=True)
+
+```
+
+To complicate things a bit more, Flask insists on being under an [Application Context](http://flask.pocoo.org/docs/0.11/appcontext/) when generating URLs. The approach we've followed in our POC branches is the following:
+
+1. **All** imports for `url_for` point to our wrapper on ``ckan/lib/helpers.py``.
+
+2. This `url_for` in helpers has been [modified](https://github.com/ckan/ckan/blob/5a13507426b794fbcc5c2a515c9b63e30d0d2891/ckan/lib/helpers.py#L179:L260) to support both Flask and Pylons parameters. Regardless of what parameters are passed, first we try the Flask url generation, and if it doesn't work we fall back to the Pylons one.
+
+3. In order for this to work in the context of both applications, some [changes](https://github.com/ckan/ckan/blob/5a13507426b794fbcc5c2a515c9b63e30d0d2891/ckan/lib/helpers.py#L179:L260) are made at the top of the middleware stack just before dispatching the request to the relevant app. Essentially, if Flask is serving the request we create a `routes_request_config` object and attach the Routes mapper to it, and if it is a Pylons request, we wrap it with `flask_app.test_request_context(environ_overrides=environ)`. This allows both routers to work even in the context of a request being served by the other app.
+
+These changes allow most of the existing code in core and extensions to work unchanged, except for the tests.
+
+Test are going to need updating in order to use the combined `url_for` function. Essentially as we are outside the context of a web request, whenever we call `url_for` directly in the tests (or a function that triggers `url_for` later on) Flask will raise an exception:
+
+```
+RuntimeError: Attempted to generate a URL without the application context being pushed. This has to be executed when application context is available.
+```
+
+These calls need to be wrapped in the [`test_request_context`](http://flask.pocoo.org/docs/0.11/api/#flask.Flask.test_request_context) context manager:
+
+```python
+    def test_atom_feed_page_negative_gives_error(self):
+        group = factories.Group()
+
+        app = self._get_test_app()
+        with app.flask_app.test_request_context():
+            offset = url_for(controller='feed', action='group',
+                             id=group['name']) + '?page=-2'
+        res = app.get(offset, status=400)
+        assert '"page" parameter must be a positive integer' in res, res
+```
+
+The example above is quite straightforward and is not difficult to see that the code wrapped in the context manager might need a request. In some cases though, it's a bit more obscure:
+
+```python
+    def test_create_datastore_only_view(self):
+        # ...
+        # datastore_create will call internally (or trigger something that
+        # calls it) so we need a Flask test context
+        with self.app.flask_app.test_request_context():
+            result = helpers.call_action('datastore_create', **data)
+
+    def test_as_dict(self):
+        # Internally as_dict calls url_for so we need a test context
+        app = helpers._get_test_app()
+        with app.flask_app.test_request_context():
+
+            pkg = model.Package.by_name(self.name)
+            out = pkg.as_dict()
+```
+
+Both this cases have nothing to do with url generation or even functional tests, but internally they call `url_for` at some point. This might be confusing at first but given that the Flask exception is quite recognisable and assuming we document how to get around it I think it's a fair compromise.
+
+We decided not to write a clever wrapper / hack that allowed us to call `url_for` directly on the tests because first all it wasn't easy to cover all cases in our tests (you need to have a reference to the app being used on the test and you don't want to mix requests contexts), but also because we think it's worth moving towards the tests being closer to the Flask conventions.
+
+
+
 **TODO**
 
+- [x] Support for Flask routes and for both syntaxes on our own `url_for` (POC branch)
+- [x] Changes in middleware to allow the app not being used to generate URLs (POC branch)
+- [x] Update existing core tests to use the Flask test request context when necessary (POC branch)
 - [ ] Check Pylons named routes. Can we support them in the Flask router? Should we?
 - [ ] Deprecation message if you are calling a ``url_for`` for a Flask route using Pylons style params
+- [ ] Provide guidance on how to update existing tests in extensions
+
+
 
 
 ### Common objects and functions
