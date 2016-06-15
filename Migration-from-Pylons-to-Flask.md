@@ -120,7 +120,7 @@ The general approach for migrating controllers will be that each controller will
 
 Right now the API controller have been partially migrated to a [blueprint](https://github.com/ckan/ckan/blob/poc-flask-views/ckan/views/api.py), and it follows this basic structure:
 
-```
+```python
 # Imports and config vars
 ...
 
