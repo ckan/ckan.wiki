@@ -9,6 +9,13 @@
 * [FAQ](#faq)
 * [Approach and Roadmap](#approach-and-roadmap)
 * [Implementation / Things to consider](#implementation--things-to-consider)
+  * [App Dispatcher Middleware]()
+  * [App Factories]()
+  * [Flask Views, Blueprints and Routing]()
+  * []()
+  * []()
+  * []()
+  * []()
 * [Extensions and Plugin interfaces](#extensions-and-plugin-interfaces)
 * [Pain points](#pain-points)
 
@@ -105,6 +112,7 @@ ckan/ckan/config/middleware
 - [ ] Check `IMiddleware`. Does it work as is on Flask or do we need to change the interface?
 - [ ] See if the `ckan.use_pylons_response_cleanup_middleware` logic is relevant to Flask
 
+### Flask Views, Blueprints and Routing
 
 On Pylons, incoming requests are routed to a specific `action` of a `controller` class. These classes live in ``ckan/controllers``, and there is a centralized registry of routes in ``ckan/config/routing.py``. The traditional Flask approach is to have individual `view functions` with the routing defined as a decorator of these functions or via ``app.add_url_rule()``. There are alternatives to structureviews as classes, Flask's own [pluggable views](http://flask.pocoo.org/docs/0.11/views/) or third-party extensions like [Flask-Classy](https://pythonhosted.org/Flask-Classy/). We decided to not use these options on a first stage, focus on the simplest approach and refactor later if necessary. The new views (blueprints, see below) will live at ``ckan/views``.
 
