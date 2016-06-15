@@ -114,9 +114,9 @@ ckan/ckan/config/middleware
 
 ### Flask Views, Blueprints and Routing
 
-On Pylons, incoming requests are routed to a specific `action` of a `controller` class. These classes live in ``ckan/controllers``, and there is a centralized registry of routes in ``ckan/config/routing.py``. The traditional Flask approach is to have individual `view functions` with the routing defined as a decorator of these functions or via ``app.add_url_rule()``. There are alternatives to structureviews as classes, Flask's own [pluggable views](http://flask.pocoo.org/docs/0.11/views/) or third-party extensions like [Flask-Classy](https://pythonhosted.org/Flask-Classy/). We decided to not use these options on a first stage, focus on the simplest approach and refactor later if necessary. The new views (blueprints, see below) will live at ``ckan/views``.
+On Pylons, incoming requests are routed to a specific `action` of a `controller` class. These classes live in ``ckan/controllers``, and there is a centralized registry of routes in ``ckan/config/routing.py``. The traditional Flask approach is to have individual `view functions` with the routing defined as a decorator of these functions or via ``app.add_url_rule()``. There are alternatives to structure views as classes, Flask's own [pluggable views](http://flask.pocoo.org/docs/0.11/views/) or third-party extensions like [Flask-Classy](https://pythonhosted.org/Flask-Classy/). We decided not to use these options on a first stage, instead focussing on the simplest approach and refactoring later if necessary. The new views (blueprints, see below) will live at ``ckan/views``.
 
-The general approach for migrating controllers will be that each controller will be a Flask [Blueprint](http://flask.pocoo.org/docs/0.11/blueprints/). It makes senses as controllers have their own endpoint (``/dataset``, ``/user``, etc) and are quite big in themselves (essentially mini-apps).
+The general approach for migrating controllers will be that each controller will be a Flask [Blueprint](http://flask.pocoo.org/docs/0.11/blueprints/). It makes sense as controllers have their own endpoint (``/dataset``, ``/user``, etc) and are quite big in themselves (essentially mini-apps).
 
 Right now the API controller have been partially migrated to a [blueprint](https://github.com/ckan/ckan/blob/poc-flask-views/ckan/views/api.py), and it follows this basic structure:
 
@@ -153,9 +153,9 @@ api.add_url_rule('/<int(min=3, max={0}):ver>/action/<logic_function>'.format(
 
 ```
 
-Current controllers share common logic that is executed before and after each request. This is done on the ``__before__``, ``__call__`` and ``__after__`` methods of the ``ckan.lib.base.BaseController`` class, from which all controllers are extended. This includes identifing the user, handling i18n, setting CORS headers, etc. All this logic will be moved to ``ckan/views/__init__.py`` and reused by the ``BaseController`` and Flask's [``before_request``](http://flask.pocoo.org/docs/0.11/api/#flask.Flask.before_request) and [``after_request``](http://flask.pocoo.org/docs/0.11/api/#flask.Flask.after_request) handlers.
+Current Pylons controllers share common logic that is executed before and after each request. This is done on the ``__before__``, ``__call__`` and ``__after__`` methods of the ``ckan.lib.base.BaseController`` class, from which all controllers are extended. This includes identifying the user, handling i18n, setting CORS headers, etc. All this logic will be moved to ``ckan/views/__init__.py`` and reused by the Pylons ``BaseController`` and Flask's [``before_request``](http://flask.pocoo.org/docs/0.11/api/#flask.Flask.before_request) and [``after_request``](http://flask.pocoo.org/docs/0.11/api/#flask.Flask.after_request) handlers.
 
-Blueprints are currently manually registered in `make_flask_stack`, this will be automated later on. And of course extensions can register their own blueprints. This essentially replaces the most common case of plugins implementing``IRoutes`` and having a custom controller extending ``toolkit.BaseController``. In a nutshell, this:
+Blueprints are currently manually registered in `make_flask_stack`, this will be automated later on. Extensions can register their own blueprints by implementing a new `IBlueprint` interface. This essentially replaces the most common case of plugins implementing ``IRoutes`` and having a custom controller extending ``toolkit.BaseController``. In a nutshell, this:
 
 ```python
 
@@ -210,7 +210,7 @@ def custom_group_index():
 class MyPlugin(p.SingletonPlugin):
 
     
-    p.implements(p.IBlueprint, inherit=True)
+    p.implements(p.IBlueprint)
 
     def get_blueprint(self):
         blueprint = Blueprint('foo', self.__module__)
@@ -246,7 +246,7 @@ def custom_group_index():
 class MyPlugin(p.SingletonPlugin):
 
     
-    p.implements(p.IBlueprint, inherit=True)
+    p.implements(p.IBlueprint)
 
     def get_blueprint(self):
 
@@ -254,9 +254,9 @@ class MyPlugin(p.SingletonPlugin):
 
 ```
 
-Note that extensions no longer need to inherit from ``BaseController`` as the core ``before_request`` and ``after_request`` handlers work on all requests regardles of where they were registered. Extensions can also add their own request handlers on top of that.
+Note that extensions no longer need to inherit from ``BaseController`` as the core ``before_request`` and ``after_request`` handlers work on all requests regardless of where they were registered. Extensions can also add their own request handlers on top of that.
 
-The order of precedence enforce for routes defined in extensions is the following:
+The order of precedence enforced for routes defined in extensions is the following:
 
     Flask Extension > Pylons Extension > Flask Core > Pylons Core
 
