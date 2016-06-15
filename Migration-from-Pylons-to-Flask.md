@@ -105,11 +105,173 @@ ckan/ckan/config/middleware
 - [ ] Check `IMiddleware`. Does it work as is on Flask or do we need to change the interface?
 - [ ] See if the `ckan.use_pylons_response_cleanup_middleware` logic is relevant to Flask
 
-### Flask Views, Blueprints and Routing
 
-slashes
+On Pylons, incoming requests are routed to a specific `action` of a `controller` class. These classes live in ``ckan/controllers``, and there is a centralized registry of routes in ``ckan/config/routing.py``. The traditional Flask approach is to have individual `view functions` with the routing defined as a decorator of these functions or via ``app.add_url_rule()``. There are alternatives to structureviews as classes, Flask's own [pluggable views](http://flask.pocoo.org/docs/0.11/views/) or third-party extensions like [Flask-Classy](https://pythonhosted.org/Flask-Classy/). We decided to not use these options on a first stage, focus on the simplest approach and refactor later if necessary. The new views (blueprints, see below) will live at ``ckan/views``.
+
+The general approach for migrating controllers will be that each controller will be a Flask [Blueprint](http://flask.pocoo.org/docs/0.11/blueprints/). It makes senses as controllers have their own endpoint (``/dataset``, ``/user``, etc) and are quite big in themselves (essentially mini-apps).
+
+Right now the API controller have been partially migrated to a [blueprint](https://github.com/ckan/ckan/blob/poc-flask-views/ckan/views/api.py), and it follows this basic structure:
+
+```
+# Imports and config vars
+...
+
+# Blueprint definition
+
+api = Blueprint('api', __name__, url_prefix='/api')
+
+# Private methods
+
+def _finish():
+   ...
+
+# View functions
+
+def action(logic_function, ver=API_DEFAULT_VERSION):
+    ...
+
+def get_api(ver=1):
+    ...
+
+# Routing
+
+api.add_url_rule('/', view_func=get_api, strict_slashes=False)
+api.add_url_rule('/action/<logic_function>', methods=['GET', 'POST'],
+                 view_func=action)
+api.add_url_rule('/<int(min=3, max={0}):ver>/action/<logic_function>'.format(
+                 API_MAX_VERSION),
+                 methods=['GET', 'POST'],
+                 view_func=action)
+
+```
+
+Current controllers share common logic that is executed before and after each request. This is done on the ``__before__``, ``__call__`` and ``__after__`` methods of the ``ckan.lib.base.BaseController`` class, from which all controllers are extended. This includes identifing the user, handling i18n, setting CORS headers, etc. All this logic will be moved to ``ckan/views/__init__.py`` and reused by the ``BaseController`` and Flask's [``before_request``](http://flask.pocoo.org/docs/0.11/api/#flask.Flask.before_request) and [``after_request``](http://flask.pocoo.org/docs/0.11/api/#flask.Flask.after_request) handlers.
+
+Blueprints are currently manually registered in `make_flask_stack`, this will be automated later on. And of course extensions can register their own blueprints. This essentially replaces the most common case of plugins implementing``IRoutes`` and having a custom controller extending ``toolkit.BaseController``. In a nutshell, this:
+
+```python
+
+import ckan.plugins as p
+
+
+class MyPlugin(p.SingletonPlugin):
+
+    
+    p.implements(p.IRoutes, inherit=True)
+
+    def before_map(self, _map):
+        # New route to custom action
+        m.connect(
+            '/foo',
+            controller='ckanext.my_ext.plugin:MyController',
+            action='custom_action')
+
+        # Overriding a core route
+        m.connect(
+            '/group',
+            controller='ckanext.my_ext.plugin:MyController',
+            action='custom_group_index')
+        return m
+
+
+class MyController(p.toolkit.BaseController):
+
+    def custom_action(self):
+        # ...
+
+    def custom_group_index(self):
+        # ...
+
+```
+
+will become this:
+
+
+```python
+
+import ckan.plugins as p
+
+
+def custom_action():
+    # ...
+
+def custom_group_index():
+    # ...
+
+
+class MyPlugin(p.SingletonPlugin):
+
+    
+    p.implements(p.IBlueprint, inherit=True)
+
+    def get_blueprint(self):
+        blueprint = Blueprint('foo', self.__module__)
+        rules = [
+            ('/foo', 'custom_action', custom_action),
+            ('/group', 'group_index', custom_group_index),
+        ]
+        for rule in rules:
+            blueprint.add_url_rule(*rule)
+
+        return blueprint
+
+```
+
+or this (whatever way the extension developer prefers, as long as ``get_blueprint`` returns a Blueprint object):
+
+```python
+
+from flask import Blueprint
+import ckan.plugins as p
+
+foo = Blueprint('foo', __name__)
+
+@foo.route('/foo', endpoint='custom_action')
+def custom_action():
+    # ...
+
+@foo.route('/group', endpoint='group_index')
+def custom_group_index():
+    # ...
+
+
+class MyPlugin(p.SingletonPlugin):
+
+    
+    p.implements(p.IBlueprint, inherit=True)
+
+    def get_blueprint(self):
+
+        return foo
+
+```
+
+Note that extensions no longer need to inherit from ``BaseController`` as the core ``before_request`` and ``after_request`` handlers work on all requests regardles of where they were registered. Extensions can also add their own request handlers on top of that.
+
+The order of precedence enforce for routes defined in extensions is the following:
+
+    Flask Extension > Pylons Extension > Flask Core > Pylons Core
+
+Of course extensions that want to support both approaches (ie CKAN versions pre and post Flask) can check the CKAN version and use one interface or the other as needed.
+
+
+**TODO**
+
+- [x] General structure for Flask views and example API one (not fully migrated) (POC branch)
+- [ ] Settle on an approach for defining routes on core (``.add_url_rule()`` vs decorator)
+- [x] IBlueprint interface to allow registration from extensions (POC branch)
+- [ ] Identify the Flask routes registered from extensions as such
+- [x] Abstract logic in ``BaseController`` and use it on the ``before_request`` and ``after_request`` handlers (POC branch)
+- [ ] Automatic registration of blueprints in ``ckan/views``
+- [ ] Set ``strict_slashes=False`` globally (Flask defaults to redirect ``/foo`` to ``/foo/`` and the current CKAN behaviour is the opposite)
 
 ### URL Generation
+
+**TODO**
+
+- [ ] Check Pylons named routes. Can we support them in the Flask router? Should we?
+- [ ] Deprecation message if you are calling a ``url_for`` for a Flask route using Pylons style params
+
 
 ### Common objects and functions
 
