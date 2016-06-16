@@ -428,6 +428,18 @@ Another thing to take into account is that config keys are upper case in Flask. 
 
 ### Internationalization (i18n)
 
+Translations in Flask are handled by [Flask-Babel](https://pythonhosted.org/Flask-Babel/). The initial evaluation found some potential [complications](https://github.com/ckan/ckan/pull/2971#issuecomment-215400251) in its usage but luckily for us [@TkTech](https://github.com/TkTech) has recently become one of its maintainers and has dealt with most of the issues. The only remaining one that prevents us from us from using the official release has to do with supporting custom text domains ([python-babel/flask-babel#91](https://github.com/python-babel/flask-babel/pull/91)).
+
+On the CKAN side, there are a couple of things to check but no major blockers expected, as the basic functionality (ie returning translated strings) has been proved to work fine.
+
+
+- [x] Initial integration of Flask-Babel on our Flask stack
+- [ ] Provide a shim for `_`, `ngettext`, etc in `ckan.common`
+- [ ] Support for the different domains (ie `ckan`) in Flask-Babel
+- [ ] Support for `uggetext` and `ungettext` (not present in Flask-babel)
+- [ ] Check logic in `ckan.lib.i18n` executed on each request (`i18n.handle_request(request, c)`) to see if it is necessary in Flask
+
+
 ### Template rendering
 
 
