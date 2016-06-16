@@ -1,5 +1,7 @@
 *Note*: this page is a work in progress, it will get updated as the migration progresses
 
+Please provide any feedback on this issue: https://github.com/ckan/ckan/issues/3119
+
 
 ***
 
