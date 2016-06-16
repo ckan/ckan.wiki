@@ -52,6 +52,11 @@ Even though migrating to Pyramid from Pylons seems like a natural move, as menti
 
 Django is massively popular but the task of migrating the existing code base and extension to Django concepts and tools would have been a much larger undertaking.
 
+### What does this mean for my CKAN instance and/or extension?
+
+We aim to keep as much backwards compatibility as possible, certainly in terms of the API both externally and internally. In terms of extensions, there's likely to be some work involved in upgrading, specially if you are registering custom routes and controllers (see [Extensions and Plugin interfaces](#extensions-and-plugin-interfaces)). We will provide comprehensive guides for extension developers to help them upgrade or support different CKAN versions.
+
+
 ## Approach and roadmap
 
 Pylons is too embedded in the CKAN source code to attempt a complete rewrite in one go. Maintaining compatibility with existing sites and extensions also needs to be taken into account. Instead, the suggested approach is to start a step by step transition to a Flask only application using both libraries side by side and focusing on the more important or manageable tasks first. Crucially, a first stage of auditing all uses of Pylons in the CKAN code base would be performed to identify potential issues and critical points.
