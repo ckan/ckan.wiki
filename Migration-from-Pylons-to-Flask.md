@@ -22,6 +22,7 @@
     * [Config](#config)
   * [Internationalization (i18n)](#internationalization-i18n)
   * [Template rendering](#template-rendering)
+* [Controllers](#controllers)
 * [Extensions and Plugin interfaces](#extensions-and-plugin-interfaces)
 * [Pain points](#pain-points)
 
@@ -428,6 +429,30 @@ Another thing to take into account is that config keys are upper case in Flask. 
 ### Internationalization (i18n)
 
 ### Template rendering
+
+
+## Controllers
+
+| Name         | Status | Comments
+|--------------|------- |---------
+| admin        |        |
+| api          |        |
+| error        |        | Check if this is needed in Flask. If it is it will require significant refactoring as it's very Pylons specific
+| feed         |        |
+| group        |        |
+| home         |        |
+| organization |        |
+| package      |        |
+| partyline    |   -    | For internal use, no need to migrate
+| revision     |        |
+| storage      |        | Controller for pre CKAN 2.2 FileStore, should be easy to migrate but we might want to consider deprecating it.
+| tag          |        |
+| template     |        | Catch-all controllers that renders any template in the templates folder matching the URL. Probably deprecate or limit.
+| user         |        |
+| util         |        |
+
+
+
 
 
 ## Extensions and Plugin interfaces
