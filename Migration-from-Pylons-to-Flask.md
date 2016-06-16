@@ -14,6 +14,11 @@
   * [Flask Views, Blueprints and Routing](#flask-views-blueprints-and-routing)
   * [URL Generation](#url-generation)
   * [Common objects and functions](#common-objects-and-functions)
+    * [c object](#c-object)
+    * [g object](#g-object)
+    * [Request object](#request-object)
+    * [Sessions](#sessions)
+    * [Config](#config)
   * [Internationalization (i18n)](#internationalization-i18n)
   * [Template rendering](#template-rendering)
 * [Extensions and Plugin interfaces](#extensions-and-plugin-interfaces)
@@ -385,7 +390,7 @@ Currently the `g` object is set up on `ckan.lib.app_globals` and linked to Pylon
 - [ ] Replace `g` usages outside templates with `config`
 
 
-#### Request
+#### Request object
 
 The `request` object is very often used in views and controllers. In most cases these are just used in the view or controller, meaning that we can safely use them in the context of the relevant app, but in some cases the `request` object is called from some common code, like the template render function. Both Flask and Pylons have very similar properties (eg `request.environ`, which is a dict in both cases) but in some others the param names change (eg `params` vs `args`). For some of these is worth adding a special case property in the shim object on `ckan.common`.
 
