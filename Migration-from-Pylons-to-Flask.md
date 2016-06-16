@@ -17,12 +17,14 @@
     * [c object](#c-object)
     * [g object](#g-object)
     * [Request object](#request-object)
+    * [Response object](#response-object)
     * [Sessions](#sessions)
     * [Config](#config)
   * [Internationalization (i18n)](#internationalization-i18n)
   * [Template rendering](#template-rendering)
 * [Extensions and Plugin interfaces](#extensions-and-plugin-interfaces)
 * [Pain points](#pain-points)
+
 
 
 ## Rationale
@@ -398,6 +400,11 @@ The `request` object is very often used in views and controllers. In most cases 
 - [x] Provide a shim for `request` in `ckan.common` (POC branch)
 - [x] Provide support for `request.params` in Flask (POC branch)
 - [ ] Improve "double underscore" methods on the CKAN `request` common wrapper (support `dir()`, `repr()`, etc)
+
+#### Response object
+
+Contrary to Pylons, Flask does not have a global `response` object. If a view needs to modify the default response, eg by adding headers we need to create a new instance of a [response](http://flask.pocoo.org/docs/0.11/api/#response-objects) object.  If `pylons.response` is being used in other parts of the code where it doesn't make sense to return a response code (eg in `ckan.lib.base.render`) we will need to refactor it to have a different behaviour depending on whether Flask or Pylons is serving the request.
+
 
 #### Sessions
 
