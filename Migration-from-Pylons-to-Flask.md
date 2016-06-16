@@ -351,10 +351,67 @@ We decided not to write a clever wrapper / hack that allowed us to call `url_for
 - [ ] Deprecation message if you are calling a ``url_for`` for a Flask route using Pylons style params
 - [ ] Provide guidance on how to update existing tests in extensions
 
-
-
-
 ### Common objects and functions
+
+Although requests will be routed to either a Flask view or a Pylons controller there are still many other parts of the code that will be executed (actions, auth, helpers, etc). These currently use Pylons specific objects like `config`, `c`, etc. but they need to work also on Flask, ideally without having to rewrite too much code. 
+
+Each of these objects or functions have its own peculiarities (see sections below), but in general the pattern followed has been:
+
+* Centralize all core imports for the object or function to `ckan/common.py`, and for extensions to the plugins toolkit (which points to `ckan.common`)
+* Provide a shim that forwards to the relevant Pylons or Flask object depending on which one is handling the request
+
+
+#### c object
+
+The Pylons [`c`](http://docs.pylonsproject.org/projects/pylons-webframework/en/v0.9.7/views.html#passing-variables-to-templates) (or `tmpl_context`) object was originally meant to pass variables to templates, although it is used all over the place in CKAN, for instance to store the current logged in user (`c.user` for user name and `c.userobj` for the model object).
+
+The `c` object should not be used at all in new code, unless it is needed to support backwards compatibility. If variables need to passed to templates that should be done explicitly via extra vars (see [Template rendering](#template-rendering), and if a variable needs to be made accessible globally, the `flask.g` object should be used.
+
+The `c` shim provided in `ckan.common` forwards to Flask's `g` or Pylons `c` depending on the handling app.
+
+
+- [x] Provide a shim for `c` in `ckan.common` (POC branch)
+- [ ] Improve "double underscore" methods on the CKAN `c` common wrapper (support `dir()`, `repr()`, etc)
+
+
+#### g object
+
+Pylons has another global object, [`g`](http://docs.pylonsproject.org/projects/pylons-webframework/en/v0.9.7/glossary.html#term-app-globals) (or `app_globals`), which is the one that conceptually is more close to Flask's `g` (as the name suggests :) ). In CKAN, this is used essentially to make configuration options available to the [templates](https://gist.github.com/amercader/ce218a4b9271cb6188f47162b5cf29c7), and to some [other places](https://gist.github.com/amercader/9447df4be83cd90f7e5d8561f1e9876f). The latter need to be replaced with accessess to the config. 
+
+Currently the `g` object is set up on `ckan.lib.app_globals` and linked to Pylons in [`ckan.config.environment`](https://github.com/ckan/ckan/blob/0b7aa77e5e38d1376050b638d19a88da67346ea6/ckan/config/environment.py#L188). We won't be removing or refactoring this logic, but in order to support current usages of `g` in templates in Flask we use a custom `app_ctx_globals_class` class in Flask that falls back to CKAN's `app_globals` if a property was not found on `flask.g`.
+
+
+- [x] Custom app context global class in Flask that falls back to `app_globals` (POC Branch)
+- [ ] Replace `g` usages outside templates with `config`
+
+
+#### Request
+
+The `request` object is very often used in views and controllers. In most cases these are just used in the view or controller, meaning that we can safely use them in the context of the relevant app, but in some cases the `request` object is called from some common code, like the template render function. Both Flask and Pylons have very similar properties (eg `request.environ`, which is a dict in both cases) but in some others the param names change (eg `params` vs `args`). For some of these is worth adding a special case property in the shim object on `ckan.common`.
+
+
+- [x] Provide a shim for `request` in `ckan.common` (POC branch)
+- [x] Provide support for `request.params` in Flask (POC branch)
+- [ ] Improve "double underscore" methods on the CKAN `request` common wrapper (support `dir()`, `repr()`, etc)
+
+#### Sessions
+
+
+
+#### Config
+
+Right now the `config` object is imported directly from Pylons almost everywhere, both in CKAN core and extensions (specially since for some mysterious reason config is not part of the toolkit). The first step should be then to provide a wrapper on `ckan.common` for it. Both Pylons and Flask configuration objects are dict-like objects with a few custom methods, and they both add internal keys to the configuration object, eg things like `pylons.config['pylons.app_globals']` in Pylons or `app.config['PROPAGATE_EXCEPTIONS']` in Flash.
+
+A simple shim like the ones mentioned before should work well, but we need to consider how to initialize it on the Flask side. Right now for Pylons this is done on [`environment.py`](https://github.com/ckan/ckan/blob/0b7aa77e5e38d1376050b638d19a88da67346ea6/ckan/config/environment.py#L76) based on the values from the ini file parsed by Paster. We need to add those to the `flask.config` object somehow as well. We can reuse the values parsed by Paster on a first stage but moving forward it might be worth having a Flask-only way to initialize the configuration from the ini file (perhaps using [this](https://bitbucket.org/wampeter/flask-iniconfig/) or our own parser).
+
+Another thing to take into account is that config keys are upper case in Flask. It doesn't seem worth to change the current convention we use on CKAN config keys but some keys like `DEBUG` we want to link to the key currently used in our ini files (`debug`)
+
+
+- [ ] Populate `flask.config` with the values on the ini file
+- [ ] Provide a shim for `config` in `ckan.common`
+- [ ] Update imports to point to `ckan.common.config`
+- [ ] Add `config` to the plugins toolkit, and encourage its use
+
 
 ### Internationalization (i18n)
 
