@@ -418,6 +418,8 @@ Contrary to Pylons, Flask does not have a global `response` object. If a view ne
 
 Sessions for the Pylons and Flask apps are both managed by [Beaker](http://beaker.readthedocs.io/en/latest/). We have a proxy session object in [`common.py`](https://github.com/ckan/ckan/blob/dab0fc8048c3d21a3a8b8fbb7e89447cf05ab551/ckan/common.py#L104) to either use `pylons.session` or `flask.session`, depending on the context of the request. But, either way, the session cookie is the same and the same session is retrieved by both apps. Currently, the session is only used in CKAN core for flash messaging support. The POC branch provides some [tests](https://github.com/ckan/ckan/blob/dab0fc8048c3d21a3a8b8fbb7e89447cf05ab551/ckan/tests/config/test_sessions.py) to show that messages can be added in a Pylons action, and retrieved by a Flask view (and visa versa).
 
+- [x] Proxy object for `session` in `ckan.common` (POC branch)
+
 #### Config
 
 Right now the `config` object is imported directly from Pylons almost everywhere, both in CKAN core and extensions (specially since for some mysterious reason config is not part of the toolkit). The first step should be then to provide a wrapper on `ckan.common` for it. Both Pylons and Flask configuration objects are dict-like objects with a few custom methods, and they both add internal keys to the configuration object, eg things like `pylons.config['pylons.app_globals']` in Pylons or `app.config['PROPAGATE_EXCEPTIONS']` in Flash.
