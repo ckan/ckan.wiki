@@ -56,7 +56,7 @@ Django is massively popular but the task of migrating the existing code base and
 
 ### What does this mean for my CKAN instance and/or extension?
 
-It is early stages, but we aim to keep as much backwards compatibility as possible, certainly in terms of the API both externally and internally. In terms of extensions, there's likely to be some work involved in upgrading, specially if you are registering custom routes and controllers (see [Extensions and Plugin interfaces](#extensions-and-plugin-interfaces)). We will provide comprehensive guides for extension developers to help them upgrade or support different CKAN versions.
+It is early stages, but we aim to keep as much backwards compatibility as possible, certainly in terms of the API both externally and internally. In terms of extensions, there's likely to be some work involved in upgrading, specially if you are registering custom routes and controllers (see [Extensions and Plugin interfaces](#extensions-and-plugin-interfaces)). We will provide comprehensive guides for extension developers to help them upgrade or support different CKAN versions. Definitely don't hold back writing an extension right now.
 
 
 ## Approach and roadmap
