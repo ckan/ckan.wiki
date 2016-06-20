@@ -11,7 +11,7 @@ Install `mod_rpaf`. This will show Apache logs with the actual IP address of the
 
 `sudo apt-get install libapache2-mod-rpaf`
 
-Use the following configuration in `/etc/apache2/sites-available/ckan`
+Use the following configuration in `/etc/apache2/sites-available/ckan.conf`
 
     WSGISocketPrefix /var/run/wsgi
     <VirtualHost 127.0.0.1:8080>
