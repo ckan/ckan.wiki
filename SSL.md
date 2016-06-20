@@ -1,5 +1,10 @@
 # Setting up CKAN with SSL
 
+## Debugging Checklist
+
+1. Have you set `ckan.site_url = "https://myinstance.com"` in `/etc/ckan/production.ini`?
+2. Have you set `proxy_set_header X-Forwarded-Proto $scheme;` in the Nginx config file?
+
 ## Apache configuration
 
 Install `mod_rpaf`. This will show Apache logs with the actual IP address of the visitor than the IP address of the proxy.
