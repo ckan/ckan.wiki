@@ -433,6 +433,7 @@ Another thing to take into account is that config keys are upper case in Flask. 
 - [ ] Provide a shim for `config` in `ckan.common`
 - [ ] Update imports to point to `ckan.common.config`
 - [ ] Add `config` to the plugins toolkit, and encourage its use
+- [ ] Check that `IConfigure` and `IConfigurable` work as expected
 
 
 ### Internationalization (i18n)
@@ -447,6 +448,7 @@ On the CKAN side, there are a couple of things to check but no major blockers ex
 - [ ] Support for the different domains (ie `ckan`) in Flask-Babel
 - [ ] Support for `uggetext` and `ungettext` (not present in Flask-babel)
 - [ ] Check logic in `ckan.lib.i18n` executed on each request (`i18n.handle_request(request, c)`) to see if it is necessary in Flask
+- [ ] Check that `ITranslations` work as expected
 
 
 ### Template rendering
