@@ -221,7 +221,7 @@ Now that you have a configuration file that has the correct settings for your da
 ```bash
 cd /usr/lib/ckan/default/src/ckan
 
-paster db init -c /etc/ckan/default/development.ini
+paster --plugin=ckan db init -c /etc/ckan/default/development.ini
 ```
 
 You should see:
