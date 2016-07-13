@@ -72,7 +72,7 @@ The process that we will follow is roughly the following one:
     * plugin interfaces that may be affected by the change
 2. Proofs of concept for low level "foundation" work:
     * 2a: Create Flask middleware with Flask-specific logic that can run side by side with the Pylons one (See [#2845](https://github.com/ckan/ckan/issues/2845) and https://github.com/ckan/ckan/tree/2845-wsgi-dispatcher)
-    * 2b: Make sure that both apps can access common share objects and functions like `config`, `c`, etc. for instance by providing [shims](https://en.wikipedia.org/wiki/Shim_(computing)) or wrappers (See [#2842](https://github.com/ckan/ckan/issues/2842) and [#2843](https://github.com/ckan/ckan/issues/2843))
+    * 2b: Make sure that both apps can access common share objects and functions like `config`, `c`, etc. for instance by providing [shims](https://en.wikipedia.org/wiki/Shim_(computing)) or wrappers (See eg [#3163](https://github.com/ckan/ckan/pull/3163))
     * 2c: Add deprecation messages that warn against the direct import of Pylons objects from extensions. Remove direct imports from Pylons the CKAN code
 3. Move selected controllers to use the Flask stack
     * 3a: Start with the API controller
@@ -428,12 +428,16 @@ A simple shim like the ones mentioned before should work well, but we need to co
 
 Another thing to take into account is that config keys are upper case in Flask. It doesn't seem worth to change the current convention we use on CKAN config keys but some keys like `DEBUG` we want to link to the key currently used in our ini files (`debug`)
 
+**Implementation**
 
-- [ ] Populate `flask.config` with the values on the ini file
-- [ ] Provide a shim for `config` in `ckan.common`
-- [ ] Update imports to point to `ckan.common.config`
-- [ ] Add `config` to the plugins toolkit, and encourage its use
-- [ ] Check that `IConfigure` and `IConfigurable` work as expected
+See [#3163](https://github.com/ckan/ckan/pull/3163)
+
+
+- [x] Populate `flask.config` with the values on the ini file
+- [x] Provide a shim for `config` in `ckan.common`
+- [x] Update imports to point to `ckan.common.config`
+- [x] Add `config` to the plugins toolkit, and encourage its use
+- [x] Check that `IConfigure` and `IConfigurable` work as expected
 
 
 ### Internationalization (i18n)
