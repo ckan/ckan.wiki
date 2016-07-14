@@ -4,6 +4,7 @@ Links to wiki pages about installing different versions of CKAN on different ope
 
 ### Version 2.5.2
 [[How to Install CKAN 2.5.2 on Windows 7]]
+
 [How to install CKAN 2.5.2 on CentOS 6.8](https://github.com/ckan/ckan/wiki/How-to-install-CKAN-2.5.2-on-CentOS-6.8)
 
 ### Version 2.5
