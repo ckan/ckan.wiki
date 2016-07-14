@@ -1,4 +1,3 @@
-How to install CKAN 2.5.2 on CentOS 6.8
 # Precondition #
 This guide is supposed that you have installed Java and python on your computer. For example, I have installed Java 1.7 and python 2.7.
 
