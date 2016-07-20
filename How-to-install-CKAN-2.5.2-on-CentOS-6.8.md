@@ -120,6 +120,9 @@ Edit `/var/lib/pgsql/data/pg_hba.conf` so it will accept passwords for login whi
 	host    all         all         ::1/128               md5
 	Start PostgreSQL
 	# service postgresql start
+Start PostgreSQL
+
+	service postgresql start
 Switch to postgres user
 
 	su - postgres
