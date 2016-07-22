@@ -153,9 +153,11 @@ Switch to ckan user and create a CKAN config file:
 Edit the `development.ini` file in a text editor, changing the following options:
 
 	sqlalchemy.url = postgresql://ckan_default:pass@localhost/ckan_default
+        ckan.site_url = http://default.yourdomain.com
 	ckan.site_id = default
 	solr_url = http://127.0.0.1:8080/solr/ckan-schema-2.0
-Replace **pass** with the **password** that you created in 3. Setup a PostgreSQL database above.
+Replace **pass** with the **password** that you created in 3. Setup a PostgreSQL database above.  
+Replace **http://default.yourdomain.com** with the ckan.site_url that you want to use when update file or other functions.
 
 Exit from running as the ckan user with `Ctrl+D` or `exit`.
 # 5. Setup Apache SOLR #
@@ -271,7 +273,7 @@ Create your site’s Apache config file at `/etc/httpd/conf.d/ckan_default.conf`
 	WSGISocketPrefix /var/run/wsgi
 	<VirtualHost 0.0.0.0:80>
     	ServerName default.yourdomain.com
-    	ServerAlias www.default.yourdomain.com
+    	ServerAlias http://default.yourdomain.com
     	WSGIScriptAlias / /etc/ckan/default/apache.wsgi
 
     	# Pass authorization info on (needed for rest api).
