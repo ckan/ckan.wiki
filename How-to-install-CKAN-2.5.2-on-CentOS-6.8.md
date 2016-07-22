@@ -113,16 +113,15 @@ Initialize the PostgreSQL database
 Edit `/var/lib/pgsql/data/pg_hba.conf` so it will accept passwords for login while still allowing the local postgres user to manage via ident login. The relevant changes to `pg_hba.conf` are as follows:
 
 	local   all         postgres                          ident
-	local   all         all                                   md5
+	local   all         all                                md5
 	# IPv4 local connections:
-	host    all         all         127.0.0.1/32       md5
+	host    all         all         127.0.0.1/32           md5
 	# IPv6 local connections:
-	host    all         all         ::1/128               md5
-	Start PostgreSQL
-	# service postgresql start
+	host    all         all         ::1/128                md5
+		
 Start PostgreSQL
 
-	service postgresql start
+	#service postgresql start
 Switch to postgres user
 
 	su - postgres
@@ -153,7 +152,7 @@ Switch to ckan user and create a CKAN config file:
 Edit the `development.ini` file in a text editor, changing the following options:
 
 	sqlalchemy.url = postgresql://ckan_default:pass@localhost/ckan_default
-        ckan.site_url = http://default.yourdomain.com
+	ckan.site_url = http://default.yourdomain.com
 	ckan.site_id = default
 	solr_url = http://127.0.0.1:8080/solr/ckan-schema-2.0
 Replace **pass** with the **password** that you created in 3. Setup a PostgreSQL database above.  
