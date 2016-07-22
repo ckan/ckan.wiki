@@ -113,9 +113,9 @@ Initialize the PostgreSQL database
 Edit `/var/lib/pgsql/data/pg_hba.conf` so it will accept passwords for login while still allowing the local postgres user to manage via ident login. The relevant changes to `pg_hba.conf` are as follows:
 
 	local   all         postgres                          ident
-	local   all         all                               md5
+	local   all         all                                   md5
 	# IPv4 local connections:
-	host    all         all         127.0.0.1/32          md5
+	host    all         all         127.0.0.1/32       md5
 	# IPv6 local connections:
 	host    all         all         ::1/128               md5
 	Start PostgreSQL
@@ -154,7 +154,7 @@ Edit the `development.ini` file in a text editor, changing the following options
 
 	sqlalchemy.url = postgresql://ckan_default:pass@localhost/ckan_default
 	ckan.site_id = default
-	solr_url = http://127.0.0.1:8080/solr
+	solr_url = http://127.0.0.1:8080/solr/ckan-schema-2.0
 Replace **pass** with the **password** that you created in 3. Setup a PostgreSQL database above.
 
 Exit from running as the ckan user with `Ctrl+D` or `exit`.
@@ -187,7 +187,7 @@ Create a symbolic link between the configurations in /etc and /usr.
 Remove the provided schema from the two configured cores and link the schema files in the CKAN source.
 
 	# rm -f /etc/solr/core0/conf/schema.xml
-	# ln -s /usr/lib/ckan/default/src/ckan/ckan/config/solr/schema-2.0.xml /etc/solr/core0/conf/schema.xml
+	# ln -s /usr/lib/ckan/default/src/ckan/ckan/config/solr/schema.xml /etc/solr/core0/conf/schema.xml
 	# rm -f /etc/solr/core1/conf/schema.xml
 	# ln -s /usr/lib/ckan/default/src/ckan/ckan/config/solr/schema-1.4.xml /etc/solr/core1/conf/schema.xml
 Create a new file, called `/etc/tomcat6/Catalina/localhost/solr.xml`, with the following contents:
