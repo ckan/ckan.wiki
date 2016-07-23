@@ -154,7 +154,7 @@ Edit the `development.ini` file in a text editor, changing the following options
 	sqlalchemy.url = postgresql://ckan_default:pass@localhost/ckan_default
 	ckan.site_url = http://default.yourdomain.com
 	ckan.site_id = default
-	solr_url = http://127.0.0.1:8080/solr/ckan-schema-2.0
+	solr_url = http://127.0.0.1:8080/solr/ckan-schema
 Replace **pass** with the **password** that you created in 3. Setup a PostgreSQL database above.  
 Replace **http://default.yourdomain.com** with the ckan.site_url that you want to use when update file or other functions.
 
@@ -200,7 +200,7 @@ Create a new file, called `/usr/share/solr/solr.xml`, with the following content
 
 	<solr persistent="true" sharedLib="lib">
      	<cores adminPath="/admin/cores">
-         	<core name="ckan-schema-2.0" instanceDir="core0">
+         	<core name="ckan-schema" instanceDir="core0">
              	<property name="dataDir" value="/var/lib/solr/data/core0" />
          	</core>
          	<core name="ckan-schema-1.4" instanceDir="core1">
@@ -236,9 +236,11 @@ Switch back to running as the `ckan` user, activate the isolated Python environm
 Initialize the CKAN database.
 
 	paster db init -c /etc/ckan/default/development.ini
-You may see a few errors but at last output:
+You may see the output:
 
 	Initialising DB: SUCCESS.
+
+This line should be the only output. If there is other output before it, you must find the error line and find out the reason to fix it.
 # 7. Setup the Datastore (Optional) #
 Follow the instructions in [Setting up the DataStore](http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html#set-up-the-datastore "Setting up the DataStore") to create the required databases and users, set the right permissions and set the appropriate values in your CKAN config file.  
 Note: You'll need to run the `paster --plugin=ckan datastore set-permissions -c /etc/ckan/default/development.ini` command as root user, since we've not set a sudo password for the ckan user.  
