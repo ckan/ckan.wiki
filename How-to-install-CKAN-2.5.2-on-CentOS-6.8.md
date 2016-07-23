@@ -121,10 +121,10 @@ Edit `/var/lib/pgsql/data/pg_hba.conf` so it will accept passwords for login whi
 		
 Start PostgreSQL
 
-	#service postgresql start
+	# service postgresql start
 Switch to postgres user
 
-	su - postgres
+	# su - postgres
 List existing databases:
 
 	# psql -l
@@ -230,12 +230,12 @@ If Apache Solr installation was successful, you may find its web interface at:
 # 6. Create the Database Tables #
 Switch back to running as the `ckan` user, activate the isolated Python environment, and change to the CKAN source directory.
 
-	su -s /bin/bash - ckan
-	. default/bin/activate
-	cd default/src/ckan
+	# su -s /bin/bash - ckan
+	# . default/bin/activate
+	(default)# cd default/src/ckan
 Initialize the CKAN database.
 
-	paster db init -c /etc/ckan/default/development.ini
+	(default)# paster db init -c /etc/ckan/default/development.ini
 You may see the output:
 
 	Initialising DB: SUCCESS.
@@ -248,12 +248,12 @@ Note: Setting up the DataStore is optional.
 # 8. Link to who.ini #
 You should still be in the python virtualenv for this step, if not, do the following:
 
-	su -s /bin/bash - ckan
-	. default/bin/activate
-	cd default/src/ckan
+	# su -s /bin/bash - ckan
+	# . default/bin/activate
+	(default)# cd default/src/ckan
 who.ini (the Repoze.who configuration file) needs to be accessible in the same directory as your CKAN config file, so create a symlink to it:
 
-	ln -s /usr/lib/ckan/default/src/ckan/who.ini /etc/ckan/default/who.ini
+	(default)# ln -s /usr/lib/ckan/default/src/ckan/who.ini /etc/ckan/default/who.ini
 # 9. Create a WSGI file #
 Create your site’s WSGI script file `/etc/ckan/default/apache.wsgi` with the following contents:
 
@@ -297,13 +297,13 @@ Create your site’s Apache config file at `/etc/httpd/conf.d/ckan_default.conf`
     	ErrorLog /var/log/httpd/ckan_default.error.log
     	CustomLog /var/log/httpd/ckan_default.custom.log combined
 	</VirtualHost>
-Replace `default.yourdomain.com` and `www.default.yourdomain.com` with the domain name for your site.
+Replace `default.yourdomain.com` and `http://default.yourdomain.com` with the domain name for your site.
    
 This tells the Apache modwsgi module to redirect any requests to the web server to the WSGI script that you created above. Your WSGI script in turn directs the requests to your CKAN instance.
  
 And then edit `/etc/hosts` with command:
 
-	vi /etc/hosts
+	# vi /etc/hosts
 Add a line to this file at last:
 
 	127.0.0.1    default.yourdomain.com
@@ -311,19 +311,19 @@ Replace the `default.yourdomain.com` with the domain name of your site you have 
 # 11. Configure Apache #
 Enable httpd to make network connections
 
-	setsebool -P httpd_can_network_connect 1
+	# setsebool -P httpd_can_network_connect 1
 Enable httpd to start on system boot
 
-	chkconfig httpd on
+	# chkconfig httpd on
 Start httpd
 
-	service httpd start 
+	# service httpd start 
 # 12. Configure iptables #
 Edit the file `/etc/sysconfig/iptables` by inserting the following line near the middle of the file:
 
 	-A INPUT -m state --state NEW -m tcp -p tcp --dport 80 -j ACCEPT
 Restart iptables
 
-	service iptables restart
+	# service iptables restart
 # 13. Connect to CKAN #
 Open your browser and head to your domain, you should see CKAN running. For example, my domain is `default.yourdomain.com`.
