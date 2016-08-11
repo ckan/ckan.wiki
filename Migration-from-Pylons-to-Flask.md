@@ -373,7 +373,7 @@ Although requests will be routed to either a Flask view or a Pylons controller t
 Each of these objects or functions have its own peculiarities (see sections below), but in general the pattern followed has been:
 
 * Centralize all core imports for the object or function to `ckan/common.py`, and for extensions to the plugins toolkit (which points to `ckan.common`)
-* Provide a shim that forwards to the relevant Pylons or Flask object depending on which one is handling the request
+* Provide a shim that forwards to the relevant Pylons or Flask object depending on which one is handling the request. To implement these we will use Werkzeug's [Context Locals](http://werkzeug.pocoo.org/docs/0.11/local/), which provide thread-local safe implementations.
 
 
 #### c object
@@ -386,7 +386,7 @@ The `c` shim provided in `ckan.common` forwards to Flask's `g` or Pylons `c` dep
 
 
 - [x] Provide a shim for `c` in `ckan.common` (POC branch)
-- [ ] Improve "double underscore" methods on the CKAN `c` common wrapper (support `dir()`, `repr()`, etc)
+- [ ] Make sure that `c` is still available (as an alias of `g`) to templates rendered in Flask (POC branch)
 
 
 #### g object
