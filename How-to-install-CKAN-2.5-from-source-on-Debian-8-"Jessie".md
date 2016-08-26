@@ -13,6 +13,8 @@ apt-get install sudo
 Logout as root and login with the user that will install and run CKAN. Then install the required packages for CKAN:
 
 ```bash
+sudo apt-get update
+
 sudo apt-get install python-dev postgresql libpq-dev python-pip python-virtualenv git-core solr-jetty
 ```
 
