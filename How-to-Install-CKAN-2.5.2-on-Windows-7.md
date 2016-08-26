@@ -51,7 +51,7 @@ This manual are based on the CKAN official installation manual: http://docs.ckan
 	 - Change line `resource = Resource(library, path, **kw)` to `resource = Resource(library, path.replace('\\', '/'), **kw)`
 	 - Change line `setattr(module, fanstatic_name, resource)` to `setattr(module, fanstatic_name.replace('\\', '/'), resource)`
   9. Install the Python modules that CKAN requires into your virtualenv:
-     - `(ckan) C:\src\ckan>pip install requirements.txt`
+     - `(ckan) C:\src\ckan>pip install -r requirements.txt`
   10. Create the CKAN config file:
      - `(ckan) C:\src\ckan>paster make-config ckan development.ini`
   11. Edit file `C:\src\ckan\development.ini`. Plese change DB password accordingly
