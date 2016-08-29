@@ -156,9 +156,9 @@ Each CKAN site should have a unique `site_id`, for example:
 
 ```bash
 ckan.site_id = default
-
-site_url
 ```
+
+#### site_url
 
 Provide the site’s URL (used when putting links to the site into the FileStore, notification emails etc). For example:
 
