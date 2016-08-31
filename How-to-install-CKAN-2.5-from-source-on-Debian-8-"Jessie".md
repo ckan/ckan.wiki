@@ -86,6 +86,33 @@ sudo -u postgres psql -l
 
 Check that the encoding of any existing database is UTF8, else you may run into problems with non-ascii characters (e.g. 蠨,ဂ). Since changing the encoding of PostgreSQL may mean deleting existing databases, it is suggested that you remedy this before continuing with the CKAN install.
 
+If you need to change the encoding of the data bases procede like this:
+
+- First we need to drop template1. As templates cannot be dropped, we first need to change it to an ordinary database:
+
+```bash 
+UPDATE pg_database SET datistemplate = FALSE WHERE datname = 'template1'; 
+```
+
+- After that, it is possible to drop it:
+
+```bash
+DROP DATABASE template1;
+```
+
+- The next step is to create a new database from template0 with a new default encoding. (In PostgreSQL, Unicode is synonymous with UTF-8.)
+
+```bash
+CREATE DATABASE template1 WITH TEMPLATE = template0 ENCODING = 'UNICODE';
+```
+
+- Now we need to change template1 back to the template:
+
+```bash
+UPDATE pg_database SET datistemplate = TRUE WHERE datname = 'template1';
+```
+- Now you can create a new database by running from regular shell.
+
 Next you’ll need to create a database user if one doesn’t already exist. Create a new PostgreSQL database user called ckan_default, and enter a password for the user when prompted. You’ll need this password later:
 
 ```bash
