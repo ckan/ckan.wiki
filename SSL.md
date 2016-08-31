@@ -91,6 +91,18 @@ Use the following Nginx configuration.
 
     }
 
+### (Optional) WWW to non-WWW SSL redirects
+    server {
+        listen 80 default;
+        server_name www.myintance.ckan.net
+        return 301 https://myintance.ckan.net$request_uri;
+    }
+
+    server {
+        listen 443 ssl;
+        server_name www.myintance.ckan.net;
+
 ## CKAN Configuration Change
 
 Change `ckan.site_url` in `/etc/ckan/production.ini` to `https://myintance.ckan.net`.
+
