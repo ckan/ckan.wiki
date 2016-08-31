@@ -27,6 +27,15 @@ Use the following configuration in `/etc/apache2/sites-available/ckan.conf`
         WSGIDaemonProcess ckan_default display-name=ckan_default processes=2 threads=15
 
         WSGIProcessGroup ckan_default
+
+        # Add this to avoid Apache show error: 
+        # "AH01630: client denied by server configuration: /etc/ckan/default/apache.wsgi" 
+        <Directory /etc/ckan/default>
+        Options All
+        AllowOverride All
+        Require all granted
+        </Directory>
+
         ErrorLog /var/log/apache2/ckan_default.error.log
         CustomLog /var/log/apache2/ckan_default.custom.log combined
 
