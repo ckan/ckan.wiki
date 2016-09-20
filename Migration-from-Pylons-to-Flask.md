@@ -86,7 +86,7 @@ The process that we will follow is roughly the following one:
 
 Overview |
 ---------|
-A global overview of the branches / pull requests by the actual implementations can be found here https://github.com/ckan/ckan/issues/3196 |
+A global overview of the branches / pull requests with the actual implementations can be found here: https://github.com/ckan/ckan/issues/3196 |
 
 
 ### App Dispatcher Middleware
