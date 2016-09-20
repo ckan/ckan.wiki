@@ -11,6 +11,7 @@ Please provide any feedback on this issue: https://github.com/ckan/ckan/issues/3
 * [FAQ](#faq)
 * [Approach and Roadmap](#approach-and-roadmap)
 * [Implementation / Things to consider](#implementation--things-to-consider)
+  * [Overview](#overview)
   * [App Dispatcher Middleware](#app-dispatcher-middleware)
   * [App Factories](#app-factories)
   * [Flask Views, Blueprints and Routing](#flask-views-blueprints-and-routing)
@@ -36,7 +37,7 @@ CKAN development started around seven years ago. At that time Pylons was one of 
 
 All this means that CKAN is stuck with a framework that does not have traction among the Python community and with old versions of libraries which may contain bugs or vulnerabilities. We are now at a point where this is actually preventing CKAN evolution and adds a significant amount of technical debt.
 
-The alternative of choice from the CKAN tech team is [Flask](http://flask.pocoo.org/), a modern, light-weighted web framework with a wide user base and a rich ecosystem of plugins. Migrating to Flask will not also bring the CKAN code base more up to speed with modern Python libraries but also make contributions from external developers much more likely. 
+The alternative of choice from the CKAN tech team is [Flask](http://flask.pocoo.org/), a modern, light-weighted web framework with a wide user base and a rich ecosystem of plugins. Migrating to Flask will not also bring the CKAN code base more up to speed with modern Python libraries but also make contributions from external developers much more likely.
 
 ## FAQ
 
@@ -84,9 +85,22 @@ The process that we will follow is roughly the following one:
 
 ## Implementation / Things to consider
 
-Overview |
----------|
-A global overview of the branches / pull requests with the actual implementations can be found here: https://github.com/ckan/ckan/issues/3196 |
+### Overview 
+
+A global overview of the branches / pull requests with the actual implementations can be found here: https://github.com/ckan/ckan/issues/3196
+
+| Feature                                | Status          |                                                 |
+|----------------------------------------|-----------------|-------------------------------------------------|
+| Redirects                              | Merged          | [#3194](https://github.com/ckan/ckan/pull/3194) |
+| Debug and testing settings for Flask   | Awaiting review | [#3206](https://github.com/ckan/ckan/pull/3206) |
+| Common request object                  | Awaiting review | [#3197](https://github.com/ckan/ckan/pull/3197) |
+| Common global object (g/c)             | Awaiting review | [#3203](https://github.com/ckan/ckan/pull/3203) |
+| Blueprints registration                | Awaiting review | [#3207](https://github.com/ckan/ckan/pull/3207) |
+| Common session object                  | Awaiting review | [#3208](https://github.com/ckan/ckan/pull/3208) |
+| Common logic before and after requests | Awaiting review | [#3212](https://github.com/ckan/ckan/pull/3212) |
+| I18n                                   | Awaiting review | [#3213](https://github.com/ckan/ckan/pull/3213) |
+| url_for                                | Awaiting review | [#3228](https://github.com/ckan/ckan/pull/3228) |
+| API Blueprint                          | Awaiting review | [#3239](https://github.com/ckan/ckan/pull/3239) |
 
 
 ### App Dispatcher Middleware
@@ -190,7 +204,7 @@ import ckan.plugins as p
 
 class MyPlugin(p.SingletonPlugin):
 
-    
+
     p.implements(p.IRoutes, inherit=True)
 
     def before_map(self, _map):
@@ -235,7 +249,7 @@ def custom_group_index():
 
 class MyPlugin(p.SingletonPlugin):
 
-    
+
     p.implements(p.IBlueprint)
 
     def get_blueprint(self):
@@ -271,7 +285,7 @@ def custom_group_index():
 
 class MyPlugin(p.SingletonPlugin):
 
-    
+
     p.implements(p.IBlueprint)
 
     def get_blueprint(self):
@@ -385,7 +399,7 @@ See [#3238](https://github.com/ckan/ckan/pull/3228)
 
 ### Common objects and functions
 
-Although requests will be routed to either a Flask view or a Pylons controller there are still many other parts of the code that will be executed (actions, auth, helpers, etc). These currently use Pylons specific objects like `config`, `c`, etc. but they need to work also on Flask, ideally without having to rewrite too much code. 
+Although requests will be routed to either a Flask view or a Pylons controller there are still many other parts of the code that will be executed (actions, auth, helpers, etc). These currently use Pylons specific objects like `config`, `c`, etc. but they need to work also on Flask, ideally without having to rewrite too much code.
 
 Each of these objects or functions have its own peculiarities (see sections below), but in general the pattern followed has been:
 
@@ -406,13 +420,13 @@ The `c` shim provided in `ckan.common` forwards to Flask's `g` or Pylons `c` dep
 
 See [#3203](https://github.com/ckan/ckan/pull/3203)
 
-- [x] Provide a shim for `c` in `ckan.common` 
-- [x] Make sure that `c` is still available (as an alias of `g`) to templates rendered in Flask 
+- [x] Provide a shim for `c` in `ckan.common`
+- [x] Make sure that `c` is still available (as an alias of `g`) to templates rendered in Flask
 
 
 #### g object
 
-Pylons has another global object, [`g`](http://docs.pylonsproject.org/projects/pylons-webframework/en/v0.9.7/glossary.html#term-app-globals) (or `app_globals`), which is the one that conceptually is more close to Flask's `g` (as the name suggests :) ). In CKAN, this is used essentially to make configuration options available to the [templates](https://gist.github.com/amercader/ce218a4b9271cb6188f47162b5cf29c7), and to some [other places](https://gist.github.com/amercader/9447df4be83cd90f7e5d8561f1e9876f). The latter need to be replaced with accessess to the config. 
+Pylons has another global object, [`g`](http://docs.pylonsproject.org/projects/pylons-webframework/en/v0.9.7/glossary.html#term-app-globals) (or `app_globals`), which is the one that conceptually is more close to Flask's `g` (as the name suggests :) ). In CKAN, this is used essentially to make configuration options available to the [templates](https://gist.github.com/amercader/ce218a4b9271cb6188f47162b5cf29c7), and to some [other places](https://gist.github.com/amercader/9447df4be83cd90f7e5d8561f1e9876f). The latter need to be replaced with accessess to the config.
 
 Currently the `g` object is set up on `ckan.lib.app_globals` and linked to Pylons in [`ckan.config.environment`](https://github.com/ckan/ckan/blob/0b7aa77e5e38d1376050b638d19a88da67346ea6/ckan/config/environment.py#L188). We won't be removing or refactoring this logic, but in order to support current usages of `g` in templates in Flask we use a custom `app_ctx_globals_class` class in Flask that falls back to CKAN's `app_globals` if a property was not found on `flask.g`.
 
@@ -435,8 +449,8 @@ The `request` object is very often used in views and controllers. In most cases 
 See [#3197](https://github.com/ckan/ckan/pull/3197)
 
 
-- [x] Provide a shim for `request` in `ckan.common` 
-- [x] Provide support for `request.params` in Flask 
+- [x] Provide a shim for `request` in `ckan.common`
+- [x] Provide support for `request.params` in Flask
 
 
 #### Response object
@@ -490,8 +504,8 @@ See [#3213](https://github.com/ckan/ckan/pull/3213)
 - [x] Provide a shim for `_`, `ngettext`, etc in `ckan.common`
 - [ ] Support for the different domains (ie `ckan`) in Flask-Babel
 - [x] Support for `uggetext` and `ungettext` (not present in Flask-babel)
-- [ ] Check logic in `ckan.lib.i18n` executed on each request (`i18n.handle_request(request, c)`) to see if it is necessary in Flask
-- [ ] Check that `ITranslations` work as expected
+- [x] Check logic in `ckan.lib.i18n` executed on each request (`i18n.handle_request(request, c)`) to see if it is necessary in Flask
+- [x] Check that `ITranslations` work as expected
 
 
 ### Template rendering
@@ -501,16 +515,16 @@ See [#3213](https://github.com/ckan/ckan/pull/3213)
 
 | Name         | Status                                                                   | Comments
 |--------------|------------------------------------------------------------------------- |---------
-| admin        |                                                                          |   
-| api          | Awaiting review ([#3229](https://github.com/ckan/ckan/pull/3239))        |   
+| admin        |                                                                          |
+| api          | Awaiting review ([#3229](https://github.com/ckan/ckan/pull/3239))        |
 | error        |        | Check if this is needed in Flask. If it is it will require significant refactoring as it's very Pylons specific
 | feed         |        |
 | group        |        |
 | home         |        |
 | organization |        |
 | package      |        |
-| revision     |        |   
-| storage      |        | Controller for pre CKAN 2.2 FileStore, should be easy to migrate but we might want to consider deprecating it. 
+| revision     |        |
+| storage      |        | Controller for pre CKAN 2.2 FileStore, should be easy to migrate but we might want to consider deprecating it.
 | tag          |        |
 | template     |        | Catch-all controllers that renders any template in the templates folder matching the URL. Probably deprecate or limit.
 | user         |        |
@@ -555,7 +569,6 @@ Also note that while a particular interface might not be directly affected by th
 | :heavy_exclamation_mark: `ITranslation`                       | Probably yes          | Yes                     | No (?)                        | Need to adapt the extension hooks to Flask-babel                                                                                                                                                                                                                  |
 | :x: `IUploader`                          | Probably no           | Yes                     | Probably yes                  | We will probably need to abstract `lib/uploader.py` to make it not rely on how Pylons handles files on the web requests                                                                                                                                           |
 
-
 ## Pain points
 
 (This was moved here for reference from a page started by @rossjones on September 2015)
@@ -580,7 +593,7 @@ The end result of this may be either:
 
 ### Routes
 
-When trying to use h.url, or h.url_for we look up the route in flask using flask's routing system, but it may fail if the route is defined in Pylons.  If you then try and make the call to the Pylons routing, it will complain about Pylons not being setup - this is because we're in Flask :( 
+When trying to use h.url, or h.url_for we look up the route in flask using flask's routing system, but it may fail if the route is defined in Pylons.  If you then try and make the call to the Pylons routing, it will complain about Pylons not being setup - this is because we're in Flask :(
 
 ```python
  File "/vagrant/ckan/ckan/lib/helpers.py", line 139, in url
@@ -592,8 +605,8 @@ When trying to use h.url, or h.url_for we look up the route in flask using flask
 TypeError: No object (name: url) has been registered for this thread
 ```
 
-### Helpers 
+### Helpers
 
-The template helper functions use a lot of pylons and webhelpers functions, which means realistically to keep things running side-by-side there is a need to maintain a flask_helpers module which is a function-signature-level duplicate of helpers.  
+The template helper functions use a lot of pylons and webhelpers functions, which means realistically to keep things running side-by-side there is a need to maintain a flask_helpers module which is a function-signature-level duplicate of helpers.
 
 The alternative is to fork the page.html for flask/pylons so that it will only call specific URLs - this won't help with looking up Pylons URLs.
