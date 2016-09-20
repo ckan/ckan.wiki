@@ -99,7 +99,7 @@ See the *How it Works* section on [#2905](https://github.com/ckan/ckan/pull/2905
 **TODO**
 
 - [x] Write top level middleware to dispatch requests to the relevant app (Master)
-- [ ] Identify the Flask routes registered from extensions as such (see [Routing](#routing))
+- [x] Identify the Flask routes registered from extensions as such (see [Routing](#routing))
 
 
 ### App Factories
@@ -121,11 +121,11 @@ ckan/ckan/config/middleware
 **TODO**
 
 - [x] Refactor middleware.py into separate modules (POC branch)
-- [ ] Check that the repoze.who middleware is working fine (setting `REMOTE_USER` on the environ)
+- [x] Check that the repoze.who middleware is working fine (setting `REMOTE_USER` on the environ)
 - [ ] Check what middleware needs to be applied to the Flask stack or be deprecated: `TrackingMiddleware`, `Fanstatic`, Beaker's `CacheMiddleware`, `PageCacheMiddleware`
 - [ ] Check `ErrorHandler` and `StatusCodeRedirect` (these seem Pylons specific so we probably don't need them)
-- [ ] Check `IMiddleware`. Does it work as is on Flask or do we need to change the interface?
-- [ ] See if the `ckan.use_pylons_response_cleanup_middleware` logic is relevant to Flask
+- [x] Check `IMiddleware`. Does it work as is on Flask or do we need to change the interface?
+- [x] See if the `ckan.use_pylons_response_cleanup_middleware` logic is relevant to Flask
 
 ### Flask Views, Blueprints and Routing
 
@@ -280,13 +280,13 @@ Of course extensions that want to support both approaches (ie CKAN versions pre 
 
 **TODO**
 
-- [x] General structure for Flask views and example API one (not fully migrated) (POC branch)
+- [x] General structure for Flask views and example API one (not fully migrated)
 - [ ] Settle on an approach for defining routes on core (``.add_url_rule()`` vs decorator)
-- [x] IBlueprint interface to allow registration from extensions (POC branch)
-- [ ] Identify the Flask routes registered from extensions as such
+- [x] IBlueprint interface to allow registration from extensions
+- [x] Identify the Flask routes registered from extensions as such
 - [x] Abstract logic in ``BaseController`` and use it on the ``before_request`` and ``after_request`` handlers (POC branch)
-- [ ] Automatic registration of blueprints in ``ckan/views``
-- [ ] Set ``strict_slashes=False`` globally (Flask defaults to redirect ``/foo`` to ``/foo/`` and the current CKAN behaviour is the opposite)
+- [x] Automatic registration of blueprints in ``ckan/views``
+- [x] Set ``strict_slashes=False`` globally (Flask defaults to redirect ``/foo`` to ``/foo/`` and the current CKAN behaviour is the opposite)
 
 ### URL Generation
 
@@ -362,7 +362,7 @@ We decided not to write a clever wrapper / hack that allowed us to call `url_for
 - [x] Support for Flask routes and for both syntaxes on our own `url_for` (POC branch)
 - [x] Changes in middleware to allow the app not being used to generate URLs (POC branch)
 - [x] Update existing core tests to use the Flask test request context when necessary (POC branch)
-- [ ] Check Pylons named routes. Can we support them in the Flask router? Should we?
+- [x] Check Pylons named routes. Can we support them in the Flask router? Should we?
 - [ ] Deprecation message if you are calling a ``url_for`` for a Flask route using Pylons style params
 - [ ] Provide guidance on how to update existing tests in extensions
 
@@ -385,8 +385,8 @@ The `c` object should not be used at all in new code, unless it is needed to sup
 The `c` shim provided in `ckan.common` forwards to Flask's `g` or Pylons `c` depending on the handling app.
 
 
-- [x] Provide a shim for `c` in `ckan.common` (POC branch)
-- [ ] Make sure that `c` is still available (as an alias of `g`) to templates rendered in Flask (POC branch)
+- [x] Provide a shim for `c` in `ckan.common` 
+- [x] Make sure that `c` is still available (as an alias of `g`) to templates rendered in Flask 
 
 
 #### g object
@@ -396,8 +396,8 @@ Pylons has another global object, [`g`](http://docs.pylonsproject.org/projects/p
 Currently the `g` object is set up on `ckan.lib.app_globals` and linked to Pylons in [`ckan.config.environment`](https://github.com/ckan/ckan/blob/0b7aa77e5e38d1376050b638d19a88da67346ea6/ckan/config/environment.py#L188). We won't be removing or refactoring this logic, but in order to support current usages of `g` in templates in Flask we use a custom `app_ctx_globals_class` class in Flask that falls back to CKAN's `app_globals` if a property was not found on `flask.g`.
 
 
-- [x] Custom app context global class in Flask that falls back to `app_globals` (POC Branch)
-- [ ] Replace `g` usages outside templates with `config`
+- [x] Custom app context global class in Flask that falls back to `app_globals`
+- [x] Replace `g` usages outside templates with `config`
 
 
 #### Request object
@@ -405,9 +405,9 @@ Currently the `g` object is set up on `ckan.lib.app_globals` and linked to Pylon
 The `request` object is very often used in views and controllers. In most cases these are just used in the view or controller, meaning that we can safely use them in the context of the relevant app, but in some cases the `request` object is called from some common code, like the template render function. Both Flask and Pylons have very similar properties (eg `request.environ`, which is a dict in both cases) but in some others the param names change (eg `params` vs `args`). For some of these is worth adding a special case property in the shim object on `ckan.common`.
 
 
-- [x] Provide a shim for `request` in `ckan.common` (POC branch)
-- [x] Provide support for `request.params` in Flask (POC branch)
-- [ ] Improve "double underscore" methods on the CKAN `request` common wrapper (support `dir()`, `repr()`, etc)
+- [x] Provide a shim for `request` in `ckan.common` 
+- [x] Provide support for `request.params` in Flask 
+
 
 #### Response object
 
@@ -418,7 +418,7 @@ Contrary to Pylons, Flask does not have a global `response` object. If a view ne
 
 Sessions for the Pylons and Flask apps are both managed by [Beaker](http://beaker.readthedocs.io/en/latest/). We have a proxy session object in [`common.py`](https://github.com/ckan/ckan/blob/dab0fc8048c3d21a3a8b8fbb7e89447cf05ab551/ckan/common.py#L104) to either use `pylons.session` or `flask.session`, depending on the context of the request. But, either way, the session cookie is the same and the same session is retrieved by both apps. Currently, the session is only used in CKAN core for flash messaging support. The POC branch provides some [tests](https://github.com/ckan/ckan/blob/dab0fc8048c3d21a3a8b8fbb7e89447cf05ab551/ckan/tests/config/test_sessions.py) to show that messages can be added in a Pylons action, and retrieved by a Flask view (and visa versa).
 
-- [x] Proxy object for `session` in `ckan.common` (POC branch)
+- [x] Proxy object for `session` in `ckan.common`
 
 #### Config
 
@@ -448,11 +448,11 @@ On the CKAN side, there are a couple of things to check but no major blockers ex
 
 
 - [x] Initial integration of Flask-Babel on our Flask stack
-- [ ] Provide a shim for `_`, `ngettext`, etc in `ckan.common`
+- [x] Provide a shim for `_`, `ngettext`, etc in `ckan.common`
 - [ ] Support for the different domains (ie `ckan`) in Flask-Babel
-- [ ] Support for `uggetext` and `ungettext` (not present in Flask-babel)
-- [ ] Check logic in `ckan.lib.i18n` executed on each request (`i18n.handle_request(request, c)`) to see if it is necessary in Flask
-- [ ] Check that `ITranslations` work as expected
+- [x] Support for `uggetext` and `ungettext` (not present in Flask-babel)
+- [x] Check logic in `ckan.lib.i18n` executed on each request (`i18n.handle_request(request, c)`) to see if it is necessary in Flask
+- [x] Check that `ITranslations` work as expected
 
 
 ### Template rendering
