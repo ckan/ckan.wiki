@@ -499,19 +499,18 @@ See [#3213](https://github.com/ckan/ckan/pull/3213)
 
 ## Controllers
 
-| Name         | Status | Comments
-|--------------|------- |---------
-| admin        |        |
-| api          |        |
+| Name         | Status                                                                   | Comments
+|--------------|------------------------------------------------------------------------- |---------
+| admin        |                                                                          |   
+| api          | Awaiting review ([#3229](https://github.com/ckan/ckan/pull/3239))        |   
 | error        |        | Check if this is needed in Flask. If it is it will require significant refactoring as it's very Pylons specific
 | feed         |        |
 | group        |        |
 | home         |        |
 | organization |        |
 | package      |        |
-| partyline    |   -    | For internal use, no need to migrate
-| revision     |        |
-| storage      |        | Controller for pre CKAN 2.2 FileStore, should be easy to migrate but we might want to consider deprecating it.
+| revision     |        |   
+| storage      |        | Controller for pre CKAN 2.2 FileStore, should be easy to migrate but we might want to consider deprecating it. 
 | tag          |        |
 | template     |        | Catch-all controllers that renders any template in the templates folder matching the URL. Probably deprecate or limit.
 | user         |        |
