@@ -84,6 +84,11 @@ The process that we will follow is roughly the following one:
 
 ## Implementation / Things to consider
 
+Overview |
+---------|
+A global overview of the branches / pull requests by the actual implementations can be found here https://github.com/ckan/ckan/issues/3196 |
+
+
 ### App Dispatcher Middleware
 
 Although a complete rewrite would be cleaner, we decided to go with a more flexible approach, where both the Pylons app and the Flask app live side by side, each with each own middleware stack, sharing as much common middleware as possible, and each with their own controllers/views, which handle the incoming requests. The idea is that any other lower level code, like templates, model etc are shared among both as much as possible.
@@ -96,7 +101,10 @@ To allow this, there is a new top level middleware named `AskAppDispatcherMiddle
 
 See the *How it Works* section on [#2905](https://github.com/ckan/ckan/pull/2905) for more details on how it actually works.
 
-**TODO**
+**Implementation**
+
+See [#2905](https://github.com/ckan/ckan/pull/2905)
+
 
 - [x] Write top level middleware to dispatch requests to the relevant app (Master)
 - [x] Identify the Flask routes registered from extensions as such (see [Routing](#routing))
@@ -118,7 +126,10 @@ ckan/ckan/config/middleware
 └── pylons_app.py           # Pylons app factory and Pylons specific stuff
 ```
 
-**TODO**
+**Implementation**
+
+See [#3116](https://github.com/ckan/ckan/pull/3116)
+
 
 - [x] Refactor middleware.py into separate modules (POC branch)
 - [x] Check that the repoze.who middleware is working fine (setting `REMOTE_USER` on the environ)
@@ -278,7 +289,9 @@ The order of precedence enforced for routes defined in extensions is the followi
 Of course extensions that want to support both approaches (ie CKAN versions pre and post Flask) can check the CKAN version and use one interface or the other as needed.
 
 
-**TODO**
+**Implementation**
+
+See [#3239](https://github.com/ckan/ckan/pull/3239) and [#3207](https://github.com/ckan/ckan/pull/3207)
 
 - [x] General structure for Flask views and example API one (not fully migrated)
 - [ ] Settle on an approach for defining routes on core (``.add_url_rule()`` vs decorator)
@@ -357,7 +370,11 @@ We decided not to write a clever wrapper / hack that allowed us to call `url_for
 
 
 
-**TODO**
+**Implementation**
+
+See [#3238](https://github.com/ckan/ckan/pull/3228)
+
+
 
 - [x] Support for Flask routes and for both syntaxes on our own `url_for` (POC branch)
 - [x] Changes in middleware to allow the app not being used to generate URLs (POC branch)
@@ -385,6 +402,10 @@ The `c` object should not be used at all in new code, unless it is needed to sup
 The `c` shim provided in `ckan.common` forwards to Flask's `g` or Pylons `c` depending on the handling app.
 
 
+**Implementation**
+
+See [#3203](https://github.com/ckan/ckan/pull/3203)
+
 - [x] Provide a shim for `c` in `ckan.common` 
 - [x] Make sure that `c` is still available (as an alias of `g`) to templates rendered in Flask 
 
@@ -396,6 +417,11 @@ Pylons has another global object, [`g`](http://docs.pylonsproject.org/projects/p
 Currently the `g` object is set up on `ckan.lib.app_globals` and linked to Pylons in [`ckan.config.environment`](https://github.com/ckan/ckan/blob/0b7aa77e5e38d1376050b638d19a88da67346ea6/ckan/config/environment.py#L188). We won't be removing or refactoring this logic, but in order to support current usages of `g` in templates in Flask we use a custom `app_ctx_globals_class` class in Flask that falls back to CKAN's `app_globals` if a property was not found on `flask.g`.
 
 
+**Implementation**
+
+See [#3203](https://github.com/ckan/ckan/pull/3203)
+
+
 - [x] Custom app context global class in Flask that falls back to `app_globals`
 - [x] Replace `g` usages outside templates with `config`
 
@@ -403,6 +429,10 @@ Currently the `g` object is set up on `ckan.lib.app_globals` and linked to Pylon
 #### Request object
 
 The `request` object is very often used in views and controllers. In most cases these are just used in the view or controller, meaning that we can safely use them in the context of the relevant app, but in some cases the `request` object is called from some common code, like the template render function. Both Flask and Pylons have very similar properties (eg `request.environ`, which is a dict in both cases) but in some others the param names change (eg `params` vs `args`). For some of these is worth adding a special case property in the shim object on `ckan.common`.
+
+**Implementation**
+
+See [#3197](https://github.com/ckan/ckan/pull/3197)
 
 
 - [x] Provide a shim for `request` in `ckan.common` 
@@ -417,6 +447,11 @@ Contrary to Pylons, Flask does not have a global `response` object. If a view ne
 #### Sessions
 
 Sessions for the Pylons and Flask apps are both managed by [Beaker](http://beaker.readthedocs.io/en/latest/). We have a proxy session object in [`common.py`](https://github.com/ckan/ckan/blob/dab0fc8048c3d21a3a8b8fbb7e89447cf05ab551/ckan/common.py#L104) to either use `pylons.session` or `flask.session`, depending on the context of the request. But, either way, the session cookie is the same and the same session is retrieved by both apps. Currently, the session is only used in CKAN core for flash messaging support. The POC branch provides some [tests](https://github.com/ckan/ckan/blob/dab0fc8048c3d21a3a8b8fbb7e89447cf05ab551/ckan/tests/config/test_sessions.py) to show that messages can be added in a Pylons action, and retrieved by a Flask view (and visa versa).
+
+
+**Implementation**
+
+See [#3208](https://github.com/ckan/ckan/pull/3208)
 
 - [x] Proxy object for `session` in `ckan.common`
 
@@ -445,6 +480,10 @@ See [#3163](https://github.com/ckan/ckan/pull/3163)
 Translations in Flask are handled by [Flask-Babel](https://pythonhosted.org/Flask-Babel/). The initial evaluation found some potential [complications](https://github.com/ckan/ckan/pull/2971#issuecomment-215400251) in its usage but luckily for us [@TkTech](https://github.com/TkTech) has recently become one of its maintainers and has dealt with most of the issues. The only remaining one that prevents us from us from using the official release has to do with supporting custom text domains ([python-babel/flask-babel#91](https://github.com/python-babel/flask-babel/pull/91)).
 
 On the CKAN side, there are a couple of things to check but no major blockers expected, as the basic functionality (ie returning translated strings) has been proved to work fine.
+
+**Implementation**
+
+See [#3213](https://github.com/ckan/ckan/pull/3213)
 
 
 - [x] Initial integration of Flask-Babel on our Flask stack
@@ -558,4 +597,3 @@ TypeError: No object (name: url) has been registered for this thread
 The template helper functions use a lot of pylons and webhelpers functions, which means realistically to keep things running side-by-side there is a need to maintain a flask_helpers module which is a function-signature-level duplicate of helpers.  
 
 The alternative is to fork the page.html for flask/pylons so that it will only call specific URLs - this won't help with looking up Pylons URLs.
-
