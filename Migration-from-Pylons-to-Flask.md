@@ -505,7 +505,7 @@ See [#3213](https://github.com/ckan/ckan/pull/3213)
 - [ ] Support for the different domains (ie `ckan`) in Flask-Babel
 - [x] Support for `uggetext` and `ungettext` (not present in Flask-babel)
 - [x] Check logic in `ckan.lib.i18n` executed on each request (`i18n.handle_request(request, c)`) to see if it is necessary in Flask
-- [x] Check that `ITranslations` work as expected
+- [ ] Check that `ITranslations` work as expected
 
 
 ### Template rendering
