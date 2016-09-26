@@ -1,10 +1,13 @@
-Note: As ever please provide any feedback or comments on the [mailing list](https://lists.okfn.org/mailman/listinfo/ckan-dev) or [this issue](https://github.com/ckan/ckan/issues/3119).
+_Note:_ As ever please provide any feedback or comments on the [mailing list](https://lists.okfn.org/mailman/listinfo/ckan-dev) or [this issue](https://github.com/ckan/ckan/issues/3119).
 
 As of 26th September 2016 the Flask migration work is well underway, with code awaiting review for most of the [foundation work](https://github.com/ckan/ckan/issues/3196) needed as well as the [API blueprint](https://github.com/ckan/ckan/pull/3239). There's still plenty to do though, these are the tasks sorted roughly in the order they should happen, although many of them could be work on simultaneously.
 
 The following is a rough potential timeline with tasks matched to actual release. This is likely to be reviewed following discussions with the rest of the tech team and availability of resources:
 
 ![Timeline](http://i.imgur.com/ahNNhj9.png)
+(Bigger [here](http://i.imgur.com/ahNNhj9.png))
+
+## Tasks
 
 * **Cross-app Template Rendering / Caching**
 
