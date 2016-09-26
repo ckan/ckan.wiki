@@ -6,7 +6,7 @@ Please provide any feedback on this issue: https://github.com/ckan/ckan/issues/3
 ***
 
 ## Contents
-
+* [Changelog](#changelog)
 * [Rationale](#rationale)
 * [FAQ](#faq)
 * [Approach and Roadmap](#approach-and-roadmap)
@@ -29,6 +29,22 @@ Please provide any feedback on this issue: https://github.com/ckan/ckan/issues/3
 * [Extensions and Plugin interfaces](#extensions-and-plugin-interfaces)
 * [Pain points](#pain-points)
 
+
+## Changelog
+
+* March 2026
+  - First version, Rationale, FAQ
+
+* June 2016
+ - Updated the whole document
+ - Added Implementation notes
+ - Added controllers and extensions lists
+
+* September 2016
+ - Updated implementation sections
+ - Added PR overview
+ - Updated extensions list
+ - Added link to [Roadmap](https://github.com/ckan/ckan/wiki/Flask-Migration-Roadmap) page
 
 
 ## Rationale
@@ -61,6 +77,8 @@ It is early stages, but we aim to keep as much backwards compatibility as possib
 
 
 ## Approach and roadmap
+
+**Update:** [September 2016 Status and Roadmap](https://github.com/ckan/ckan/wiki/Flask-Migration-Roadmap)
 
 Pylons is too embedded in the CKAN source code to attempt a complete rewrite in one go. Maintaining compatibility with existing sites and extensions also needs to be taken into account. Instead, the suggested approach is to start a step by step transition to a Flask only application using both libraries side by side and focusing on the more important or manageable tasks first. Crucially, a first stage of auditing all uses of Pylons in the CKAN code base would be performed to identify potential issues and critical points.
 
