@@ -59,10 +59,10 @@ The following is a rough potential timeline with tasks matched to actual release
 
  It is really critical to have extensive documentation for extension maintainers on how to upgrade. This is likely to get more clear the more we start migrating actual controllers and extensions, but it would be great to publish it early so developers can start planning. Points it should cover:
 
-   * Use of toolkit, no direct imports. ckantoolkit for multiple CKAN versions support
-   * How to replace `IRoutes` + controllers with `IBlueprint` (also supporting both interfaces)
-   * New `url_for` syntax
-   * New `url_for` implications when writing tests (use `test_request_context`, etc)
+  * Use of toolkit, no direct imports. ckantoolkit for multiple CKAN versions support
+  * How to replace `IRoutes` + controllers with `IBlueprint` (also supporting both interfaces)
+  * New `url_for` syntax
+  * New `url_for` implications when writing tests (use `test_request_context`, etc)
 
 * **Remove Pylons dependency for running tests**
 
