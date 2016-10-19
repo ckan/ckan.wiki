@@ -1,3 +1,7 @@
+## Distro
+
+Start with a fresh install of the Fedora 24 Workstation distribution. If you installed the server version, or Fedora 23, there could be minor differences.
+
 ## Java
 
 The default Java is:
