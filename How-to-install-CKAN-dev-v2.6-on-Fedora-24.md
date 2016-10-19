@@ -18,6 +18,15 @@ The default python is:
 Python 2.7.11
 ```
 
+We also need:
+```
+# dnf install python2-virtualenv
+...
+Installed:
+  python-devel.x86_64 2.7.11-4.fc24 python-rpm-macros.noarch 3-7.fc24 python2-rpm-macros.noarch 3-7.fc24 python2-virtualenv.noarch 14.0.6-1.fc24               
+```
+
+
 ## SELinux
 
 For now, let's use permissive mode. 
@@ -29,6 +38,8 @@ Permissive
 
 ## Install for dev and testing
 
+(copied from [http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html](http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html))
+
 If you’re installing CKAN for development and want it to be installed in your home directory, you can symlink the directories used in this documentation to your home directory. This way, you can copy-paste the example commands from this documentation without having to modify them, and still have CKAN installed in your home directory:
 
 ```
@@ -38,3 +49,9 @@ mkdir -p ~/ckan/etc
 sudo ln -s ~/ckan/etc /etc/ckan
 ```
 
+Create a Python virtual environment (virtualenv) to install CKAN into, and activate it:
+
+sudo mkdir -p /usr/lib/ckan/default
+sudo chown `whoami` /usr/lib/ckan/default
+virtualenv --no-site-packages /usr/lib/ckan/default
+. /usr/lib/ckan/default/bin/activate
