@@ -77,4 +77,10 @@ Successfully installed ckan
 (default) $
 ```
 
+Install some prereqs:
+``` 
+(default) $ pip install -r /usr/lib/ckan/default/src/ckan/requirements.txt 
+```
+
+
 ## More RSN
