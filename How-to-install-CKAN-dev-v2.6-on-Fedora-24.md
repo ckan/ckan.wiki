@@ -1,5 +1,6 @@
 ## Java
 
+The default Java is:
 ```
 $ sudo alternatives --display java
 java - status is auto.
@@ -10,3 +11,21 @@ openjdk version "1.8.0_91"
 ````
 
 ## Python
+
+The default python is:
+```
+# python --version
+Python 2.7.11
+```
+
+## SELinux
+
+For now, let's use permissive mode. 
+```
+# setenforce Permissive
+# getenforce
+Permissive
+```
+
+
+
