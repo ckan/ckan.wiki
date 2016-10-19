@@ -59,3 +59,5 @@ Installing setuptools, pip, wheel...done.
 $ . /usr/lib/ckan/default/bin/activate
 (default) $
 ```
+
+## More RSN
