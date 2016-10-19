@@ -38,20 +38,24 @@ Permissive
 
 ## Install for dev and testing
 
-(copied from [http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html](http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html))
+(adapted from [http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html](http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html))
 
 If you’re installing CKAN for development and want it to be installed in your home directory, you can symlink the directories used in this documentation to your home directory. This way, you can copy-paste the example commands from this documentation without having to modify them, and still have CKAN installed in your home directory:
 
 ```
-mkdir -p ~/ckan/lib
-sudo ln -s ~/ckan/lib /usr/lib/ckan
-mkdir -p ~/ckan/etc
-sudo ln -s ~/ckan/etc /etc/ckan
+$ mkdir -p ~/myckan/lib
+$ sudo ln -s ~/myckan/lib /usr/lib/ckan
+$ mkdir -p ~/myckan/etc
+$ sudo ln -s ~/myckan/etc /etc/ckan
 ```
 
 Create a Python virtual environment (virtualenv) to install CKAN into, and activate it:
-
-sudo mkdir -p /usr/lib/ckan/default
-sudo chown `whoami` /usr/lib/ckan/default
-virtualenv --no-site-packages /usr/lib/ckan/default
-. /usr/lib/ckan/default/bin/activate
+```
+$ mkdir -p /usr/lib/ckan/default
+$ virtualenv --no-site-packages /usr/lib/ckan/default
+New python executable in /usr/lib/ckan/default/bin/python2
+Also creating executable in /usr/lib/ckan/default/bin/python
+Installing setuptools, pip, wheel...done.
+$ . /usr/lib/ckan/default/bin/activate
+(default) $
+```
