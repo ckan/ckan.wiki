@@ -27,11 +27,14 @@ For now, let's use permissive mode.
 Permissive
 ```
 
-## The CKAN user
+## Install for dev and testing
 
-Create a CKAN User. The ckan user is created with a shell of /sbin/nologin and a home directory of /usr/lib/ckan to mirror what is shown in the CKAN Deployment documentation.
+If you’re installing CKAN for development and want it to be installed in your home directory, you can symlink the directories used in this documentation to your home directory. This way, you can copy-paste the example commands from this documentation without having to modify them, and still have CKAN installed in your home directory:
 
 ```
-# useradd -m -s /sbin/nologin -d /usr/lib/ckan -c "CKAN User" ckan
+mkdir -p ~/ckan/lib
+sudo ln -s ~/ckan/lib /usr/lib/ckan
+mkdir -p ~/ckan/etc
+sudo ln -s ~/ckan/etc /etc/ckan
 ```
 
