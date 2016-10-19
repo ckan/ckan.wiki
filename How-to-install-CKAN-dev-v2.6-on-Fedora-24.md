@@ -60,14 +60,20 @@ $ virtualenv --no-site-packages /usr/lib/ckan/default
 New python executable in /usr/lib/ckan/default/bin/python2
 Also creating executable in /usr/lib/ckan/default/bin/python
 Installing setuptools, pip, wheel...done.
+
 $ . /usr/lib/ckan/default/bin/activate
 (default) $
+```
+
+Clone the project. Because of the above 'ln -s' commands, this is all cloned into ~/myckan/lib/default/src/ckan/
+```
 (default) $ pip install -e 'git+https://github.com/ckan/ckan.git@dev-v2.6#egg=ckan'
 Obtaining ckan from git+https://github.com/ckan/ckan.git@dev-v2.6#egg=ckan
   Updating /usr/lib/ckan/default/src/ckan clone (to dev-v2.6)
 Installing collected packages: ckan
   Running setup.py develop for ckan
 Successfully installed ckan
+
 (default) $
 ```
 
