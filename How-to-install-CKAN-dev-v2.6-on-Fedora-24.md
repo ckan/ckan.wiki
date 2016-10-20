@@ -89,5 +89,11 @@ Enable PostgreSQL to start on system boot
 # systemctl enable postgresql.service
 
 ```
+Initialize the PostgreSQL database
+```
+# postgresql-setup --initdb --unit postgresql
+```
+
+
 
 ## More RSN
