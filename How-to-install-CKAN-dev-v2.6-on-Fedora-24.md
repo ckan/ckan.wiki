@@ -105,10 +105,6 @@ Enable PostgreSQL to start on system boot
 # systemctl status postgresql.service
 ```
 
-```
-# su - postgres -c 'psql -l'
-```
-
 Next you’ll need to create a database user if one doesn’t already exist. Create a new PostgreSQL database user called ckan_default, and enter a password for the user when prompted. You’ll need this password later:
 ```
 # su - postgres -c 'createuser -S -D -R -P ckan_default'
@@ -116,6 +112,8 @@ Next you’ll need to create a database user if one doesn’t already exist. Cre
 Create a new PostgreSQL database, called ckan_default, owned by the database user you just created:
 ```
 # su - postgres -c 'createdb -O ckan_default ckan_default -E utf-8'
+# su - postgres -c 'psql -l'
 ```
+
 
 ## More RSN
