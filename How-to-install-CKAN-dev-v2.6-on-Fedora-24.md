@@ -93,7 +93,14 @@ Initialize the PostgreSQL database
 ```
 # postgresql-setup --initdb --unit postgresql
 ```
-
-
+Edit /var/lib/pgsql/data/pg_hba.conf so it will accept passwords for login while still allowing the local postgres user to manage via ident login. The relevant changes to pg_hba.conf are as follows:
+```
+local   all         postgres                          ident
+local   all         all                               md5
+# IPv4 local connections:
+host    all         all         127.0.0.1/32          md5
+# IPv6 local connections:
+host    all         all         ::1/128               md5
+```
 
 ## More RSN
