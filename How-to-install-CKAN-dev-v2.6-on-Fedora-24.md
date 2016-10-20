@@ -1,3 +1,8 @@
+## Note
+
+This manual procedure needs to be more automated.
+
+
 ## Distro
 
 Start with a fresh install of the Fedora 24 Workstation distribution. If you installed the server version, or Fedora 23, there could be minor differences.
@@ -115,5 +120,27 @@ Create a new PostgreSQL database, called ckan_default, owned by the database use
 # su - postgres -c 'psql -l'
 ```
 
+## CKAN Configuration
+
+Create a CKAN config file:
+```
+(default) $ mkdir -p /etc/ckan/default
+(default) $ cd /usr/lib/ckan/default/src/ckan
+(default) $ paster make-config ckan /etc/ckan/default/development.ini
+Distribution already installed:
+  ckan 2.6.0b0 from /home/rleir/myckan/lib/default/src/ckan
+Creating /etc/ckan/default
+Creating /etc/ckan/default/development.ini
+Now you should edit the config files
+  /etc/ckan/default/development.ini
+(default) $ 
+```
+
+Edit the development.ini file in a text editor, changing the following options:
+```
+sqlalchemy.url = postgresql://ckan_default:pass@localhost/ckan_default
+ckan.site_id = default
+solr_url = http://127.0.0.1:8080/solr/ckan-schema-2.3
+```
 
 ## More RSN
