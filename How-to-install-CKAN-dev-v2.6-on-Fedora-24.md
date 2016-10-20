@@ -84,11 +84,7 @@ Install some prereqs:
 
 ## Configure PostgreSQL
 
-Enable PostgreSQL to start on system boot
-```
-# systemctl enable postgresql.service
 
-```
 Initialize the PostgreSQL database
 ```
 # postgresql-setup --initdb --unit postgresql
@@ -101,6 +97,13 @@ local   all         all                               md5
 host    all         all         127.0.0.1/32          md5
 # IPv6 local connections:
 host    all         all         ::1/128               md5
+```
+
+Enable PostgreSQL to start on system boot
+```
+# systemctl enable postgresql.service
+# systemctl start  postgresql.service
+# systemctl status postgresql.service
 ```
 
 ## More RSN
