@@ -41,7 +41,8 @@ Permissive
 
 ## Install for dev and testing
 
-(adapted from [http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html](http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html))
+(adapted from [http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html](http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html)
+and [https://github.com/ckan/ckan/wiki/How-to-install-CKAN-2.x-on-CentOS-7] (https://github.com/ckan/ckan/wiki/How-to-install-CKAN-2.x-on-CentOS-7))
 
 If you’re installing CKAN for development and want it to be installed in your home directory, you can symlink the directories used in this documentation to your home directory. This way, you can copy-paste the example commands from this documentation without having to modify them, and still have CKAN installed in your home directory:
 
@@ -81,5 +82,12 @@ Install some prereqs:
 (default) $ pip install -r /usr/lib/ckan/default/src/ckan/requirements.txt 
 ```
 
+## Configure PostgreSQL
+
+Enable PostgreSQL to start on system boot
+```
+# systemctl enable postgresql.service
+
+```
 
 ## More RSN
