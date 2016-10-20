@@ -136,13 +136,13 @@ Now you should edit the config files
 (default) $ 
 ```
 
-Edit the development.ini file in a text editor, replacing 'pass' with the db password from above:
+Edit the development.ini config file in a text editor, replacing 'pass' with the db password from above:
 ```
 sqlalchemy.url = postgresql://ckan_default:pass@localhost/ckan_default
 ```
-Add the core name 'ckan' to the Solr URL:
+In the same file, append the core name 'ckan' to the Solr URL:
 ```
-solr_url = http://127.0.0.1:8080/solr/ckan-schema-2.3
+solr_url = http://127.0.0.1:8080/solr/ckan
 ```
 
 ## More RSN
