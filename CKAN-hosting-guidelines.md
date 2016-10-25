@@ -9,16 +9,16 @@
 - Dual core processors
 
 ### Software requirements:
-Recommend: Ubuntu 12.04 64bit (deb package available). Redhat/Centos have also been tested and all main linux distributions should work.
+Recommend: Ubuntu 14.04 64bit (deb package available). Redhat/Centos have also been tested and all main linux distributions should work.
 
 #### Web server:
 * Apache
 * Nginx, for https and caching
-* Python 2.6.x/2.7.x
+* Python 2.7.x
 
 #### DB server:
 * Tomcat/Jetty + Solr
-* Postgres 9.3 + (8.4 is supported but 9.3 is recommended)
+* Postgres 9.3 + 
 
 ### Notes:
 * The Web and DB can be on same server but we recommend separation for security reasons so DB is not publicly available.
