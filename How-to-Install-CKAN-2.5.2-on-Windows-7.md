@@ -50,6 +50,15 @@ This manual are based on the CKAN official installation manual: http://docs.ckan
   8. Edit `C:\src\ckan\ckan\lib\fanstatic_resources.py`
 	 - Change line `resource = Resource(library, path, **kw)` to `resource = Resource(library, path.replace('\\', '/'), **kw)`
 	 - Change line `setattr(module, fanstatic_name, resource)` to `setattr(module, fanstatic_name.replace('\\', '/'), resource)`
+	 - Add the following line of code inside the for loop after line 193 `resource_name = resource_name.replace('/', '\\')`
+           The updated for loop should be as follows
+                 # order resource_list so that resources are created in the correct order
+                 for resource_name in reversed(order):
+                        resource_name = resource_name.replace('/', '\\') #new line of code
+                        if resource_name in resource_list:
+                              resource_list.remove(resource_name)
+                              resource_list.insert(0, resource_name)
+
   9. Install the Python modules that CKAN requires into your virtualenv:
      - `(ckan) C:\src\ckan>pip install -r requirements.txt`
   10. Create the CKAN config file:
@@ -58,11 +67,13 @@ This manual are based on the CKAN official installation manual: http://docs.ckan
 	 - `sqlalchemy.url = postgresql://ckan_default:[password]@localhost/ckan_default`
      - `ckan.site_url = http://localhost`
 	 - `solr_url = http://127.0.0.1:8983/solr`
-  12. Create database tables
+  12. Upgrade bleasch running the command
+         - pip install --upgrade bleach
+  13. Create database tables
      - `(ckan) C:\src\ckan>paster db init -c development.ini`
-  13. Copy `who.ini` from `C:\src\ckan\ckan\config` to `C:\src\ckan\`
-  14. Run the server:
+  14. Copy `who.ini` from `C:\src\ckan\ckan\config` to `C:\src\ckan\`
+  15. Run the server:
      - `(ckan) C:\workspace\STB\ckan>paster serve development.ini`
-  15. Access http://127.0.0.1:5000/
+  16. Access http://127.0.0.1:5000/
 
  
