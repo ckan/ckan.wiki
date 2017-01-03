@@ -54,13 +54,12 @@ This manual are based on the CKAN official installation manual: http://docs.ckan
 
            The updated for loop should be as follows
 
-`                `# order resource_list so that resources are created in the correct order`
-                 `for resource_name in reversed(order):`
-                        `resource_name = resource_name.replace('/', '\\') #new line of code`
-                        `if resource_name in resource_list:`
-                              `resource_list.remove(resource_name)`
-                              `resource_list.insert(0, resource_name)`
-
+`  # order resource_list so that resources are created in the correct order
+    for resource_name in reversed(order):
+        resource_name = resource_name.replace('/', '\\')
+        if resource_name in resource_list:
+            resource_list.remove(resource_name)
+            resource_list.insert(0, resource_name)`
 
   9. Install the Python modules that CKAN requires into your virtualenv:
      - `(ckan) C:\src\ckan>pip install -r requirements.txt`
