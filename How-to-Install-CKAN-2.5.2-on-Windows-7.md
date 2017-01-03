@@ -63,12 +63,12 @@ This manual are based on the CKAN official installation manual: http://docs.ckan
      - `(ckan) C:\src\ckan>pip install -r requirements.txt`
   10. Create the CKAN config file:
      - `(ckan) C:\src\ckan>paster make-config ckan development.ini`
-  11. Edit file `C:\src\ckan\development.ini`. Plese change DB password accordingly
-	 - `sqlalchemy.url = postgresql://ckan_default:[password]@localhost/ckan_default`
+  11. Edit file `C:\src\ckan\development.ini`. Plese change DB password accordingly  
+     - `sqlalchemy.url = postgresql://ckan_default:[password]@localhost/ckan_default`
      - `ckan.site_url = http://localhost`
-	 - `solr_url = http://127.0.0.1:8983/solr`
-  12. Upgrade bleasch running the command
-         - pip install --upgrade bleach
+     - `solr_url = http://127.0.0.1:8983/solr`
+  12. Upgrade bleach running the command
+     - pip install --upgrade bleach
   13. Create database tables
      - `(ckan) C:\src\ckan>paster db init -c development.ini`
   14. Copy `who.ini` from `C:\src\ckan\ckan\config` to `C:\src\ckan\`
