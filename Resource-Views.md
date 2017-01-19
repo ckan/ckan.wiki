@@ -1,3 +1,13 @@
+---
+:warning: 
+
+**NOTE** This page is kept for historical purposes, but the actual implementation details are not correct. If you want to implement a `IResourceView` plugin check the [interface documentation](http://docs.ckan.org/en/latest/extensions/plugin-interfaces.html#ckan.plugins.interfaces.IResourceView) and [examples](https://github.com/ckan/ckan/blob/master/ckanext/textview/plugin.py) in the code base to get started
+
+:warning:
+
+----
+
+
 ### Rationale
 
 In CKAN 2.3 we are adding a new way to visualize and preview data that is stored within CKAN.  Previously this was achieved through Resource Previews.  This feature had the following limitations:
@@ -128,6 +138,15 @@ An embed link will be available for all Views in the interface.
 
 ###  Detailed Example
 
+---
+:warning: 
+
+**NOTE** This page is kept for historical purposes, but the actual implementation details are not correct. If you want to implement a `IResourceView` plugin check the [interface documentation](http://docs.ckan.org/en/latest/extensions/plugin-interfaces.html#ckan.plugins.interfaces.IResourceView) and [examples](https://github.com/ckan/ckan/blob/master/ckanext/textview/plugin.py) in the code base to get started
+
+:warning:
+
+----
+
 The following code is a simplified version of the following view extension (with a lot more comments): 
 https://github.com/ckan/ckan/blob/1251-resource-view/ckanext/imageview/
 
@@ -214,6 +233,17 @@ File: theme/templates/image_view.html
 ```
 
 ### Detailed Extension Point docs.
+
+---
+:warning: 
+
+**NOTE** This page is kept for historical purposes, but the actual implementation details are not correct. If you want to implement a `IResourceView` plugin check the [interface documentation](http://docs.ckan.org/en/latest/extensions/plugin-interfaces.html#ckan.plugins.interfaces.IResourceView) and [examples](https://github.com/ckan/ckan/blob/master/ckanext/textview/plugin.py) in the code base to get started
+
+:warning:
+
+----
+
+
 ```
 class IResourceView(Interface):
     '''Add custom Resource View type for a resource.
