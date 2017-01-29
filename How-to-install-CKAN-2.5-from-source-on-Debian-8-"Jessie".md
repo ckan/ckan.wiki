@@ -257,6 +257,8 @@ You should see:
 
 `> Initialising DB: SUCCESS.`
 
+*Note* This may fail with `ImportError: No module named sanitizer` due to https://github.com/ckan/ckan/issues/3257. As mentioned in the link you can `pip install --upgrade bleach` or install CKAN version `2.5.3` to workaround.
+
 ## 7. Set up the DataStore
 
 Setting up the DataStore is optional. However, if you do skip this step, the DataStore features will not be available and the DataStore tests will fail.
