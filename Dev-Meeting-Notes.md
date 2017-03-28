@@ -4,6 +4,783 @@ Everyone is welcome, just add an item to the pad if you want something raised.
 
 ***
 
+### Meeting 2017-01-05
+
+Chair: 
+Notes:
+    -
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 
+
+http://click.pocoo.org/5/
+
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+* #1234 - Resolution
+
+General questions:
+- GSOC 2017 (https://developers.google.com/open-source/gsoc/timeline )
+- Action Items:
+- Joel to flesh out ideas for consideration/review of Devs by Jan 6
+- Target to post something on Roadmap & Ideas GH repo for community feedback for whole week of the 9th
+- Start writing proposals week of 16th (maybe, even collaboratively with community)
+- Submit proposals by Feb 9 deadline
+- Onboarding Docs 
+
+
+
+### Meeting 2016-11-15
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* https://github.com/ViderumGlobal/ckanext-iati/issues/82#issuecomment-260295713
+
+* #1234 - Resolution
+
+General questions:
+- 2.6
+https://github.com/ckan/ckan/milestone/9
+https://github.com/ckan/ckan/wiki/CKAN-hosting-guidelines
+
+
+### Meeting 2016-10-25
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+* #1234 - Resolution
+
+General questions:
+- 2.6
+https://github.com/ckan/ckan/milestone/9
+https://github.com/ckan/ckan/wiki/CKAN-hosting-guidelines
+
+
+
+
+### Meeting 2016-09-22
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+* #1234 - Resolution
+
+General questions:
+- get_action is a confusing interface, can we come up with something better for core? (wardi)
+  - https://github.com/ckan/ckan/issues/3254
+
+
+### Meeting 2016-09-06
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+* #1234 - Resolution
+
+General questions:
+- http://ckan.org/ckancon-2016/
+
+
+### Meeting 2016-08-30
+
+Chair: 
+Notes:
+    
+[Pull Requests (6 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 
+
+[Issues (4 open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+* #1234 - Resolution
+
+General questions:
+- CKANCon
+
+
+### Meeting 2016-08-23
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+
+Flask PRs https://github.com/ckan/ckan/issues/3196#issuecomment-240748553
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+* #1234 - Resolution
+
+General questions:
+- GA on docs.ckan.org
+- (Steven) forking the Ckan.org WP theme to github.com/ckan, shall we?
+
+
+
+https://github.com/ckan/ckan/issues/3119#issuecomment-240719541
+
+
+### Meeting 2016-08-16
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+* #1234 - Resolution
+
+General questions:
+- Plan for 2.6
+  1. Review/merge #3191 (private datasets in search) - amercader
+  2. Branch release-v2.6 - ping LinkDigital
+  PRs on LinkDigital fork targeting release-v2.6
+  3. Review/merge Flask migration PRs
+  
+  
+https://github.com/okfn/ckanext-s3filestore/pull/11
+
+
+
+
+### Meeting 2016-07-19
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+* #1234 - Resolution
+
+General questions:
+- 2.6 release plan, connecting David and Shane (name)
+
+
+### Meeting 2016-07-12
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+* #1234 - Resolution
+
+General questions:
+- anything new regarding ckan/ideas-and-roadmap#85 and #47?
+- Item (name)
+
+
+### Meeting 2016-07-05
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+https://github.com/ckan/ckan/blob/master/ckan/lib/cli.py#L170
+
+* #1234 - Resolution
+
+General questions:
+    https://github.com/ckan/ckan/wiki/Migration-from-Pylons-to-Flask
+
+
+
+
+### Meeting 2016-06-23
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+* #1234 - Resolution
+
+General questions:
+    https://github.com/ckan/ckan/wiki/Migration-from-Pylons-to-Flask
+    
+- Item (name)
+
+### Meeting 2016-06-21
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+* #1234 - Resolution
+
+General questions:
+    https://github.com/ckan/ckan/wiki/Migration-from-Pylons-to-Flask
+    
+- Item (name)
+
+### Meeting 2016-06-14
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+* #1234 - Resolution
+
+General questions:
+- Flask migration
+    - Update on progress and TODO (WIP): 
+        https://github.com/ckan/ckan/wiki/Migration-from-Pylons-to-Flask#approach-and-roadmap
+  https://github.com/ckan/ckan/wiki/Migration-from-Pylons-to-Flask#implementation--things-to-consider
+   - Merge strategy:
+       https://github.com/ckan/ckan/compare/master...poc-flask-views
+       https://github.com/ckan/ckan/compare/poc-flask-views...poc-flask-views.common-url_for-take-2
+       https://github.com/ckan/ckan/compare/poc-flask-views.common-url_for-take-2...poc-flask-views.common-url_for-take-2-tests
+   
+
+
+### Meeting 2016-06-09
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+* #1234 - Resolution
+
+General questions:
+- Fixes to url_for for backporting https://github.com/ckan/ckan/pull/2998#issuecomment-224615278
+
+
+### Meeting 2016-06-07
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+* #1234 - Resolution
+
+General questions:
+- Item (name)
+
+
+### Meeting 2016-06-02
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+* #1234 - Resolution
+
+General questions:
+- Item (name)
+
+
+### Meeting 2016-05-31
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+* #1234 - Resolution
+
+General questions:
+- Item (name)
+
+https://requires.io/github/ckan/ckan/requirements/?branch=master
+
+
+
+### Meeting 2016-05-26
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* resource upload tests https://github.com/ckan/ckan/pull/3037 (brook)
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+* #1234 - Resolution
+
+General questions:
+- unicode_literals https://github.com/ckan/ckan/pull/3049 (wardi)
+- ckancon 2016 date? (wardi)
+
+
+### Meeting 2016-05-24
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+* #1234 - Resolution
+
+General questions:
+- Item (name)
+
+
+
+
+### Meeting 2016-05-19
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* 
+
+General questions:
+- Flask migration
+ - Blueprints:
+     - core: https://github.com/ckan/ckan/pull/2971#issuecomment-220315942
+     - extensions: https://github.com/ckan/ckan/commit/9cdc19f86e2
+ - url_for: https://github.com/ckan/ckan/pull/2971#issuecomment-220328950
+ - ckan architecture paper https://delftswa.gitbooks.io/desosa2016/content/ckan/chapter.html
+ 
+
+
+### Meeting 2016-05-17
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #3017 - Welcome Knut!
+
+General questions:
+- Item (name)
+
+
+### Meeting 2016-05-12
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+* #1234 - Resolution
+
+General questions:
+- flask views discussion:
+    how do we structure views?
+    how do we override?
+
+
+
+### Meeting 2016-05-10
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+* #1234 - Resolution
+
+General questions:
+- comments on security tickets (wardi)
+
+
+### Meeting 2016-05-05  (postponed)
+
+
+### Meeting 2016-05-03
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+* #1234 - Resolution
+
+General questions:
+- Item (name)
+
+### Meeting 2016-04-28
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+* #1234 - Resolution
+
+General questions:
+- Flask views POC (https://github.com/ckan/ckan/pull/2971) (amercader / brook)
+- JSONP on POST? - remove it
+- Webob monkeypatch https://github.com/ckan/ckan/pull/2971/commits/09fd6300bfe - looks good
+- Routing options https://github.com/ckan/ckan/pull/2971#issuecomment-214779162
+- i18n options https://github.com/ckan/ckan/pull/2971#issuecomment-215400251 Try 2 first, if not 1 (or flask-babel fork)
+
+
+
+### Meeting 2016-04-26
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+* #1234 - Resolution
+
+General questions:
+- Sec issues / access for LinkDigital
+- question regarding file upload (Nikolas)
+
+### Meeting 2016-04-21
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+* #1234 - Resolution
+
+General questions:
+- Item (name)
+
+
+### Meeting 2016-04-19
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+* #1234 - Resolution
+
+General questions:
+- https://github.com/ckan/ckan/pull/2959
+
+
+### Meeting 2016-04-14
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2960 - brook
+* #2959 - amercader
+* #2956 - amercader to speak to steering group
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+* #1234 - Resolution
+
+General questions:
+- Policy on 'supported' ckan versions (dread)
+   - in relation to marking docs - https://github.com/ckan/ckan/issues/2946#issuecomment-208839308
+   (my proposal (amercader)): https://lists.okfn.org/pipermail/ckan-dev/2016-January/009609.html
+- http://opengov.com/blog/building-the-connected-government-opengov-acquires-ontodia/
+- ckan-security for Link Digital
+
+
+### Meeting 2016-04-12
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+* #1234 - Resolution
+
+General questions:
+- Beaker sessions in db (amercader)
+cleanup? http://beaker.readthedocs.org/en/latest/sessions.html#removing-expired-old-sessions
+- Security issues
+  - ckan-security access for link digital
+
+
+
+### Meeting 2016-04-07
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* # 2908 - nearly there - hopefully merge today (wardi)
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+* #1234 - Resolution
+
+General questions:
+- Steering group update (dread)
+* application for session at IODC Madrid (Oct 6-7)
+* planning CKANcon for day before (a Wednesday)
+* world-wide sprint / hack
+flask good, probably not bs3 - design difficult to split up
+     * expect to attend: chris majewski (canada), ian ward (canada), tyler (canada), okf people yes (with okf summit nearby), dread(hopefully)
+- procedure for CKAN roadmap (Nikolas)
+* https://github.com/ckan/ideas-and-roadmap / https://waffle.io/ckan/ideas-and-roadmap
+* e.g. https://github.com/ckan/ideas-and-roadmap/issues/152
+
+
+### Meeting 2016-04-05
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+* #1234 - Resolution
+
+General questions:
+- IODC panel, CKANCon (wardi)
+- DGU? (wardi)
+- tracking in package_search (wardi)
+- Item (name)
+
+
+
+### Meeting 2016-03-31
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+* #1234 - Resolution
+
+General questions:
+- Item (name)
+https://github.com/ckan/ckan/tree/poc-flask-views
+
+### Meeting 2016-03-24
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+* #1234 - Resolution
+
+General questions:
+- Update from SG meeting (amercader)
+  - ckan events at IODC
+  - web site discussion
+- patch release next week (amercader)
+
+
+
+### Meeting 2016-03-22
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+* #1234 - Resolution
+
+General questions:
+- one of us join steering group call (wardi)
+
+
+
+### Meeting 2016-03-17
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+* #1234 - Resolution
+
+General questions:
+- Patch releases (amercader)
+
+
+### Meeting 2016-03-15
+
+Chair: amercader
+Notes: wardi
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2909 - amercader
+* #2916 - brook
+* #2915 - amercader
+* #2908 - wardi assigned, amercader and wardi to comment + review
+* #2917 - amercader
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+* #2911 - good for contribution
+* #2910 - amercader to inquire about original artwork, good for contribution
+
+General questions:
+- Item (name)
+
+
+
+
+### Meeting 2016-03-10
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2904 - unicode in datastore (wardi)
+* #2902 - exception in datastore index (wardi)
+* #2901 - amercader
+* #2894 - fix extensions
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?naq=is%3Aopen+is%3Aissue )
+* #1234 - Resolution
+
+General questions:
+- Flask migration:
+    - WSGI dispatcher: https://github.com/ckan/ckan/pull/2905
+    - next steps
+- Tests, glorious tests (amercader)
+- replace --with-pylons with --with-ckan
+- reuse one app vs create n test apps (one for test class)
+- disable travis failures?
+- LF discussion
+- ckan 2.6 release - steven to put jason/shane in touch with david to get it started
+- #2898 to be reviewed by sergey
+
+### Meeting 2016-03-08
+
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1234 - Resolution
+
+General questions:
+- Flask migration update (amercader / brook):
+    https://github.com/ckan/ckan/wiki/Migration-from-Pylons-to-Flask
+    https://github.com/ckan/ckan/compare/2845-wsgi-dispatcher
+
+- demo, master, beta (amercader)
+- Next steps CKAN association (amercader)
+
+ 
+### Meeting 2016-03-03
+ 
+Chair: 
+Notes:
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 
+ 
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1234 - Resolution
+ 
+General questions:
+- Item (name)
+ 
+### Meeting 2016-03-01
+
+Chair:
+Notes: ross
+ 
+Issues resolved, no PRs. Meeting done in IRC.
+ 
+
 
 ### Meeting 2016-02-23
 
