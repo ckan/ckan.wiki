@@ -1,4 +1,4 @@
-* Meeting times and hangout URL in the Meeting Pad: http://pad.okfn.org/p/ckan-meeting
+* Meeting times and hangout URL in the Meeting Pad: https://hack.allmende.io/ckan-meeting
 
 Everyone is welcome, just add an item to the pad if you want something raised.
 
