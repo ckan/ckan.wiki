@@ -1,0 +1,52 @@
+# Intro
+
+Here's how to adapt the [Installing CKAN from source](http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html#installing-ckan-from-source) instructions for when you want to run and develop CKAN using Vagrant.
+
+This is the setup that I use, as a long-time core contributor to CKAN, running OSX. (D Read)
+
+This config provides 'synced folders' so that you can edit the source code of CKAN (and any extensions) using your host machine's normal text editor, rather than the extra trouble of editing via ssh.
+
+Currently this runs on Ubuntu Trusty 14.04, but you can easily adapt it for other base boxes.
+
+# Instructions
+
+First set-up Vagrant and the files on your host machine
+```
+mkdir ckan-vagrant
+cd ckan-vagrant
+mkdir etc src
+cd src
+git clone https://github.com/ckan/ckan.git  # or git@github.com:ckan/ckan.git if you have ckan write permission
+vagrant init ubuntu/trusty64    # or choose another distro
+vim Vagrantfile
+  config.vm.network "forwarded_port", guest: 80, host: 6080
+  config.vm.network "forwarded_port", guest: 5000, host: 6050
+  config.vm.network "private_network", ip: "192.168.33.60"
+  config.vm.synced_folder "etc/", "/etc/ckan/default"
+  config.vm.synced_folder "src/", "/usr/lib/ckan/default/src"
+  config.vm.provider "virtualbox" do |vb|
+    vb.memory = "4096"
+  end
+
+vagrant up
+```
+Now the guest box is running. Let's ssh to it and set it up:
+```
+vagrant ssh
+sudo apt-get update
+# Follow http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html
+# BUT don't do step 2b: pip install -e 'git+https://github.com/ckan/ckan.git#egg=ckan'
+# because you already have CKAN source. Instead do this:
+pip install -e /usr/lib/ckan/default/src/ckan
+# And in development.ini set:
+ckan.site_url = http://127.0.0.1
+
+# Convenience to activate the virtualenv by default
+echo . /usr/lib/ckan/default/bin/activate >> ~/.bashrc
+```
+
+# Tips
+
+The CKAN source is accessed from your host machine in the 'src' directory you created at the start, so you can edit it using your normal editor and use git etc. You can also easily access development.ini in 'etc'.
+
+When you run `paster serve --reload` it serves it on port 5000 in the VM, which is forwarded to 6050 on your host machine, so use your normal browser on: http://localhost:6050/ . Alternatively you can use the private IP address: http://192.168.33.60:5000/ however I find that is flakey. And likewise if you deploy apache & nginx you can access it on http://localhost:6080/ or http://192.168.33.60/
