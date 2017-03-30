@@ -43,6 +43,8 @@ ckan.site_url = http://127.0.0.1
 
 # Convenience to activate the virtualenv by default
 echo . /usr/lib/ckan/default/bin/activate >> ~/.bashrc
+# Convenience to default --config value for paster commands
+echo export CKAN_INI=/etc/ckan/default/development.ini >> ~/.bashrc
 ```
 
 # Tips
