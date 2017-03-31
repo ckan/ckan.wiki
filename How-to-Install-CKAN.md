@@ -2,6 +2,9 @@ Links to wiki pages about installing different versions of CKAN on different ope
 
 [[CKAN hosting guidelines]]
 
+### Version 2.6
+[[How to Install CKAN 2.6.2 on Vagrant]]
+
 ### Version 2.5.2
 [[How to Install CKAN 2.5.2 on Windows 7]]
 
@@ -40,7 +43,5 @@ Links to wiki pages about installing different versions of CKAN on different ope
 [[How to Install CKAN 1.8 on Windows]]
 
 [[How to Install CKAN 1.7 on OS X 10.7 Lion]]
-
-[[How to Install CKAN on an Ubuntu 10.04 Vagrant Virtual Machine]]
 
 [[How to Install CKAN 1.6 on Windows XP Professional]]
