@@ -6,7 +6,7 @@ This is the setup that I use, as a long-time core contributor to CKAN, running O
 
 This config provides 'synced folders' so that you can edit the source code of CKAN (and any extensions) using your host machine's normal text editor, rather than the extra trouble of editing via ssh.
 
-Currently this runs on Ubuntu Trusty 14.04, but you can easily adapt it for other base boxes.
+Currently this runs on Ubuntu Trusty 14.04, but you can easily adapt it for other base boxes. I tested it with CKAN 2.6.2.
 
 # Instructions
 
