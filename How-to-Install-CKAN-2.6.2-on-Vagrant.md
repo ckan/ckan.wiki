@@ -39,7 +39,7 @@ sudo apt-get update
 # because you already have CKAN source. Instead do this:
 pip install -e /usr/lib/ckan/default/src/ckan
 # And in development.ini set:
-ckan.site_url = http://127.0.0.1
+ckan.site_url = http://192.168.33.60:5000
 
 # Convenience to activate the virtualenv by default
 echo . /usr/lib/ckan/default/bin/activate >> ~/.bashrc
