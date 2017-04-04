@@ -45,10 +45,12 @@ ckan.site_url = http://192.168.33.60:5000
 echo . /usr/lib/ckan/default/bin/activate >> ~/.bashrc
 # Convenience to default --config value for paster commands
 echo export CKAN_INI=/etc/ckan/default/development.ini >> ~/.bashrc
+# Convenience to stop nosetests outputting reams of unnecessary logging
+echo NOSE_NOLOGCAPTURE=1 >> ~/.bashrc
 ```
 
 # Tips
 
 The CKAN source is accessed from your host machine in the 'src' directory you created at the start, so you can edit it using your normal editor and use git etc. You can also easily access development.ini in 'etc'.
 
-When you run `paster serve --reload` it serves it on port 5000 in the VM, which is forwarded to 6050 on your host machine, so use your normal browser on: http://localhost:6050/ . Alternatively you can use the private IP address: http://192.168.33.60:5000/ however I find that is flakey. And likewise if you deploy apache & nginx you can access it on http://localhost:6080/ or http://192.168.33.60/
+When you run `paster serve --reload` it serves it on port 5000 in the VM, which is forwarded to 6050 on your host machine, so use your normal browser on: http://localhost:6050/ . Alternatively you can use the private IP address: http://192.168.33.60:5000/ however I find that it stops working occasionally. And likewise if you deploy apache & nginx you can access it on http://localhost:6080/ or http://192.168.33.60/
