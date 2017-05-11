@@ -4,6 +4,41 @@ Everyone is welcome, just add an item to the pad if you want something raised.
 
 ***
 
+#### 2017-05-11
+
+Plan for 2.7:
+
+* Check resourcing over next few weeks
+* Merge big DataStore PRs before branching ([#3414](https://github.com/ckan/ckan/pull/3414), [#3523](https://github.com/ckan/ckan/pull/3523), [#3444](https://github.com/ckan/ckan/pull/3444))
+* Decide on DataStore backends PR ([#3437](https://github.com/ckan/ckan/pull/3437)) after full review
+* Everyone to prioritize any PRs that should go into 2.7
+* Once most of the merges are done, branch off `dev-v2.7` and start the [release process](docs.ckan.org/en/latest/contributing/release-process.html)
+* Flask PRs ([#3239](https://github.com/ckan/ckan/pull/3239)) to be merged as soon as 2.7 is branched
+* Mark for deprecation anything in [#3536](https://github.com/ckan/ckan/issues/3536) as appropiate.
+
+#### 2017-04-11
+
+* [#3523](https://github.com/ckan/ckan/issues/3523) - ping heavy users of the DataStore (NHM), mailing list
+
+
+#### 2017-04-06
+
+Deprecations and next releases:
+
+There is a bunch of changes in the works that will remove API endpoints and change behaviour which are big enough to announce and deprecate on the next release (2.7) and properly remove on the next one (2.8 / 3.0).
+
+@TkTech to create an issue on the repo to start listing them and discuss what goes in.
+
+
+#### 2017-04-04
+
+Notes on release process
+* Great work Sergey and Konstantin! :tada:
+* Starting on CKAN 2.6 we no longer do a branch per patch release (eg `release-v2.6.2`), but rather we have a `dev-v2.x` branch where we do the backports and then create  a tag (eg `ckan-2.6.2`) there is the actual release. So I deleted the `release-v2.6.2` branch and moved all your cherry-picks to `dev-2.6`
+* I always wait until the last moment (before building the final packages) to create the git tags, to give time to do any final changes without having to delete and recreate the tags on the remote repo, which is not a good practice. I've deleted the 3 tags you had created so I could backport [#3488](https://github.com/ckan/ckan/pull/3488).
+
+
+
 ### Meeting 2017-01-05
 
 Chair: 
