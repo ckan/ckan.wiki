@@ -32,7 +32,7 @@ Please provide any feedback on this issue: https://github.com/ckan/ckan/issues/3
 
 ## Changelog
 
-* March 2026
+* March 2016
   - First version, Rationale, FAQ
 
 * June 2016
