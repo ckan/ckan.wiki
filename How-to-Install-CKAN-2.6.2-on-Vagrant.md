@@ -36,7 +36,7 @@ Now the guest box is running. Let's ssh to it and set it up:
 vagrant ssh
 sudo apt-get update
 # Follow http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html
-# BUT don't do step 2b: pip install -e 'git+https://github.com/ckan/ckan.git#egg=ckan'
+# BUT don't do step 2c: pip install -e 'git+https://github.com/ckan/ckan.git#egg=ckan'
 # because you already have CKAN source. Instead do this:
 pip install -e /usr/lib/ckan/default/src/ckan
 # And in development.ini set:
