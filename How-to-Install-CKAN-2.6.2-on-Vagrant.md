@@ -17,6 +17,7 @@ cd ckan-vagrant
 mkdir etc src
 cd src
 git clone https://github.com/ckan/ckan.git  # or git@github.com:ckan/ckan.git if you have ckan write permission
+cd ..
 vagrant init ubuntu/trusty64    # or choose another distro
 vim Vagrantfile
   config.vm.network "forwarded_port", guest: 80, host: 6080
