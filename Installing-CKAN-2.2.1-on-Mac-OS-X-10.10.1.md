@@ -25,22 +25,28 @@ This is based on the install instructions from https://github.com/ckan/ckan/wiki
    
    [Recommend the official documents](http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html)
 
-    >`mkdir -p ~/ckan/lib`<br>
-    >`sudo ln -s ~/ckan/lib /usr/lib/ckan`<br>
-    >`mkdir -p ~/ckan/etc`<br>
-    >`sudo ln -s ~/ckan/etc /etc/ckan`<br>
+    ```
+    mkdir -p ~/ckan/lib
+    sudo ln -s ~/ckan/lib /usr/lib/ckan
+    mkdir -p ~/ckan/etc
+    sudo ln -s ~/ckan/etc /etc/ckan
+    ```
 
     a. Create a Python [virtual environment](http://www.virtualenv.org) to install CKAN into, and activate it:
 
-    >`sudo mkdir -p /usr/lib/ckan/default`<br>
-    >`sudo chown 'whoami' /usr/lib/ckan/default`<br>
-    >`virtualenv --no-site-packages /usr/lib/ckan/default`<br>
-    >`. /usr/lib/ckan/default/bin/activate`<br>
+    ```
+    sudo mkdir -p /usr/lib/ckan/default
+    sudo chown `whoami` /usr/lib/ckan/default
+    virtualenv --no-site-packages /usr/lib/ckan/default
+    . /usr/lib/ckan/default/bin/activate
+    ```
 
     Important: activate virtualenv
 
-    >`. /usr/lib/ckan/default/bin/activate`<br>
-    >`(default) $ _`
+    ```
+    . /usr/lib/ckan/default/bin/activate
+    (default) $ _
+    ```
 
     b. Install the CKAN source code into your virtualenv. To install the latest stable release of CKAN(2.2.1), run:
 
