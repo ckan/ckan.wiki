@@ -3,6 +3,17 @@
 Everyone is welcome, just add an item to the pad if you want something raised.
 
 ***
+#### 2017-05-18
+
+Goce and Aleksandar from Viderum join to present the work being done on the migration to Boostrap 3 (#3547). Still a few things to iron out but it’s 80% there.
+We discussed what would be the migration strategy and agreed that Bootstrap 2 and 3 templates would need to coexist for a while to give current extensions and instances time to upgrade. The rough plan is:
+
+* Announce the change on 2.7 (but don’t include anything)
+* After 2.7 is branched, work on the compatibility mechanism. Suggestion is to have both sets of templates/assets for Bootstrap 2 and 3 and load one or the other depending on a config option (defaults to 3).
+* These two sets can be in core, as any new changes in templates should be applied to both sets during the transition period (within reason, will be judged on a case by case basis)
+* Once we have a compatibility mechanism working, merge this PR and make the Bootstrap 3 templates the default.
+* We keep the Bootstrap 2 templates/assets on 2.8 and 2.9
+* We remove them completely on 2.10
 
 #### 2017-05-11
 
