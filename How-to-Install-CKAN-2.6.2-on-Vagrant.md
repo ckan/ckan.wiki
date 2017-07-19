@@ -6,7 +6,9 @@ This is the setup that I use, as a long-time core contributor to CKAN, running O
 
 This config provides 'synced folders' so that you can edit the source code of CKAN (and any extensions) using your host machine's normal text editor, rather than the extra trouble of editing via ssh.
 
-Currently this runs on Ubuntu Trusty 14.04, but you can easily adapt it for other base boxes. I tested it with CKAN 2.6.2. I've also tested it on Ubuntu Xenial 16.04 and CKAN master.
+Distribution: these instructions are for Ubuntu Xenial 16.04, but you can easily adapt it for other base boxes. I've also tested it on Ubuntu Trusty 14.04.
+
+CKAN version: these instructions are for CKAN master (i.e. latest bleeding edge), but you can easily use 'git checkout' after the clone to use another branch. I've also tested this with CKAN 2.6.2.
 
 # Instructions
 
@@ -18,7 +20,7 @@ mkdir etc src
 cd src
 git clone https://github.com/ckan/ckan.git  # or git@github.com:ckan/ckan.git if you have ckan write permission
 cd ..
-vagrant init ubuntu/trusty64    # or choose another distro
+vagrant init ubuntu/xenial64    # or choose another distro
 vim Vagrantfile
   config.vm.network "forwarded_port", guest: 80, host: 6080
   config.vm.network "forwarded_port", guest: 5000, host: 6050
