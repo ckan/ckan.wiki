@@ -21,7 +21,7 @@ Install the packages
 
     yum install xml-commons git subversion mercurial postgresql-server postgresql-devel \
     postgresql python-devel libxslt libxslt-devel libxml2 libxml2-devel python-virtualenv \
-    gcc gcc-c++ make java-1.6.0-openjdk-devel java-1.6.0-openjdk tomcat tomcat-webapps \
+    gcc gcc-c++ make java-1.6.0-openjdk-devel java-1.6.0-openjdk redis tomcat tomcat-webapps \
     tomcat-admin-webapps xalan-j2 unzip policycoreutils-python mod_wsgi httpd 
 
 ## 2. Install CKAN
