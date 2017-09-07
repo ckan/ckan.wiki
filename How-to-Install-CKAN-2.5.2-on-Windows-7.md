@@ -6,18 +6,21 @@ This manual are based on the CKAN official installation manual: http://docs.ckan
 * solr-4.9.1
 * ckan-2.5.2
 
+(tested on sep 2017 and it worked using the latest version of packages, no need to be version specific here)
+
 ## Install Python Environment
 
   1. Install Python 2.7.11 for Windows:  https://www.python.org/downloads/
   2. Add `C:\Python27\Scripts;C:\Python27;` to the Windows path 
   3. Open a new DOS prompt and run
      - `easy_install pip`	 
-  4. Install the Windows distribution of psycopg2 for Python 2.7: http://www.stickpeople.com/projects/python/win-psycopg/  This is the Python library for PostgreSQL
+  4. Install the Windows distribution of psycopg2 for Python 2.7: http://www.stickpeople.com/projects/python/win-psycopg/  This is the Python library for PostgreSQL (tested on sep 2017 and it worked using the latest version of package via pip: `pip install psycopg` no need to download the exe)
   5. Run `pip install virtualenv`
   6. Install virtualenvwrapper-win https://github.com/davidmarble/virtualenvwrapper-win
 
 ## Setup PostgreSQL database
 
+### Using pgAdmin III
   1. Install the latest version of PostgreSQL for windows
   2. Run pgAdmin III (Start > Programs > PostgreSQL 9.5 (x86) > pgAdmin III)
   3. click in "Object browser" on PostgreSQL 9.5 (x86) and enter password previously set.
@@ -26,13 +29,33 @@ This manual are based on the CKAN official installation manual: http://docs.ckan
   6. Right click on "Databases" and select "New Database..."
   7. Name is "ckan_default" and Owner is "ckan_default". Encoding should be UTF8. Click Ok.
 
+### Using pgAdmin 4
+  1. Install the latest version of PostgreSQL for windows
+  2. Run pgAdmin 4 (Start > Programs > PostgreSQL 9.6 > pgAdmin 4)
+  3. Open the database on the sidebar on PostgreSQL 9.6 and enter password set during setup.
+  4. Open the Logins/Roles tree, right click on it and select create
+  5. Role name is "ckan_default", set a password on the second tab. On the privileges tab allow for table creation. Click Ok.
+  6. Open the Databases tree, right click and select create.
+  7. Name is "ckan_default" and Owner is "ckan_default". Encoding should be UTF8. Click Ok.
+
+
 ## Setup SOLR
 
-  1. Copy schema.xml from C:\src\ckan\config\solr to C:\solr-4.9.1\example\solr\collection1\conf
-  2. Open a new DOS prompt in C:\solr-4.9.1\example
-  3. Run java -jar start.jar
-  4. solr_url = http://127.0.0.1:8983/solr
+### Using solr 4.9
+  1. Download the latest version of solr
+  2. Copy schema.xml from C:\src\ckan\config\solr to C:\solr-4.9.1\example\solr\collection1\conf
+  3. Open a new DOS prompt in C:\solr-4.9.1\example
+  4. Run java -jar start.jar
+  5. solr_url = http://127.0.0.1:8983/solr
 
+
+### Using solr 6
+  1. Download the latest version of solr
+  2. Open a new DOS prompt in C:\solr-6.6\bin
+  3. Run solr.cmd start
+  4. Navigate http://127.0.0.1:8983/solr
+
+(there may be a step with the schema like above, but I havent found it)
   
 ## Install CKAN from source
 
