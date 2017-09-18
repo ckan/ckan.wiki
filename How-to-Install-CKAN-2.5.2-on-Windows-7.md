@@ -3,17 +3,15 @@ This manual are based on the CKAN official installation manual: http://docs.ckan
 ## Stacks
 * Python 2.7.11
 * PostgreSQL-9.5.3-1
-* solr-4.9.1
+* solr-4.9.1 (it does not work with later versions)
 * ckan-2.5.2
-
-(tested on sep 2017 and it worked using the latest version of packages, no need to be version specific here)
 
 ## Install Python Environment
 
   1. Install Python 2.7.11 for Windows:  https://www.python.org/downloads/
   2. Add `C:\Python27\Scripts;C:\Python27;` to the Windows path 
   3. Open a new DOS prompt and run
-     - `easy_install pip`	 
+     - `easy_install pip`	 (if pip was not installed)
   4. Install the Windows distribution of psycopg2 for Python 2.7: http://www.stickpeople.com/projects/python/win-psycopg/  This is the Python library for PostgreSQL (tested on sep 2017 and it worked using the latest version of package via pip: `pip install psycopg` no need to download the exe)
   5. Run `pip install virtualenv`
   6. Install virtualenvwrapper-win https://github.com/davidmarble/virtualenvwrapper-win
@@ -47,15 +45,6 @@ This manual are based on the CKAN official installation manual: http://docs.ckan
   3. Open a new DOS prompt in C:\solr-4.9.1\example
   4. Run java -jar start.jar
   5. solr_url = http://127.0.0.1:8983/solr
-
-
-### Using solr 6
-  1. Download the latest version of solr
-  2. Open a new DOS prompt in C:\solr-6.6\bin
-  3. Run solr.cmd start
-  4. Navigate http://127.0.0.1:8983/solr
-
-(there may be a step with the schema like above, but I havent found it)
   
 ## Install CKAN from source
 
