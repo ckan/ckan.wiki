@@ -1,4 +1,4 @@
-This manual is based on the [CKAN official installation manual](http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html): 
+## **_Note: This tutorial aims to help with installing old versions of CKAN, for latest version please follow [CKAN official installation manual](http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html)_**
 
 We will be using a fresh Debian 8 system with minimum installation options. Without user interface and no web server. This installation is only for testing or development purposes.
 
