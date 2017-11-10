@@ -110,15 +110,15 @@ A global overview of the branches / pull requests with the actual implementation
 | Feature                                | Status          |                                                 |
 |----------------------------------------|-----------------|-------------------------------------------------|
 | Redirects                              | Merged          | [#3194](https://github.com/ckan/ckan/pull/3194) |
-| Debug and testing settings for Flask   | Awaiting review | [#3206](https://github.com/ckan/ckan/pull/3206) |
-| Common request object                  | Awaiting review | [#3197](https://github.com/ckan/ckan/pull/3197) |
-| Common global object (g/c)             | Awaiting review | [#3203](https://github.com/ckan/ckan/pull/3203) |
-| Blueprints registration                | Awaiting review | [#3207](https://github.com/ckan/ckan/pull/3207) |
-| Common session object                  | Awaiting review | [#3208](https://github.com/ckan/ckan/pull/3208) |
-| Common logic before and after requests | Awaiting review | [#3212](https://github.com/ckan/ckan/pull/3212) |
-| I18n                                   | Awaiting review | [#3213](https://github.com/ckan/ckan/pull/3213) |
-| url_for                                | Awaiting review | [#3228](https://github.com/ckan/ckan/pull/3228) |
-| API Blueprint                          | Awaiting review | [#3239](https://github.com/ckan/ckan/pull/3239) |
+| Debug and testing settings for Flask   | Merged | [#3206](https://github.com/ckan/ckan/pull/3206) |
+| Common request object                  | Merged | [#3197](https://github.com/ckan/ckan/pull/3197) |
+| Common global object (g/c)             | Merged | [#3203](https://github.com/ckan/ckan/pull/3203) |
+| Blueprints registration                | Merged | [#3207](https://github.com/ckan/ckan/pull/3207) |
+| Common session object                  | Merged | [#3208](https://github.com/ckan/ckan/pull/3208) |
+| Common logic before and after requests | Merged | [#3212](https://github.com/ckan/ckan/pull/3212) |
+| I18n                                   | Merged | [#3213](https://github.com/ckan/ckan/pull/3213) |
+| url_for                                | Merged | [#3228](https://github.com/ckan/ckan/pull/3228) |
+| API Blueprint                          | Merged | [#3239](https://github.com/ckan/ckan/pull/3239) |
 
 
 ### App Dispatcher Middleware
@@ -533,12 +533,12 @@ See [#3213](https://github.com/ckan/ckan/pull/3213)
 
 | Name         | Status                                                                   | Comments
 |--------------|------------------------------------------------------------------------- |---------
-| admin        |                                                                          |
-| api          | Awaiting review ([#3229](https://github.com/ckan/ckan/pull/3239))        |
+| admin        | Review ([#3775](https://github.com/ckan/ckan/pull/3775))                 |
+| api          | Merged ([#3229](https://github.com/ckan/ckan/pull/3239))        |
 | error        |        | Check if this is needed in Flask. If it is it will require significant refactoring as it's very Pylons specific
-| feed         |        |
+| feed         | Merged ([#3870](https://github.com/ckan/ckan/pull/3870))       |
 | group        |        |
-| home         |        |
+| home         | Blocked ([#3891](https://github.com/ckan/ckan/pull/3891))       |
 | organization |        |
 | package      |        |
 | revision     |        |
