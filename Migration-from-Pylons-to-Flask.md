@@ -533,10 +533,10 @@ See [#3213](https://github.com/ckan/ckan/pull/3213)
 
 | Name         | Status                                                                   | Comments
 |--------------|------------------------------------------------------------------------- |---------
-| admin        | Review ([#3775](https://github.com/ckan/ckan/pull/3775))                 |
-| api          | Merged ([#3229](https://github.com/ckan/ckan/pull/3239))        |
+| admin        | :white_check_mark: Merged ([#3775](https://github.com/ckan/ckan/pull/3775))                 |
+| api          | :white_check_mark: Merged ([#3229](https://github.com/ckan/ckan/pull/3239))        |
 | error        |        | Check if this is needed in Flask. If it is it will require significant refactoring as it's very Pylons specific
-| feed         | Merged ([#3870](https://github.com/ckan/ckan/pull/3870))       |
+| feed         | :white_check_mark: Merged ([#3870](https://github.com/ckan/ckan/pull/3870))       |
 | group        |        |
 | home         | Blocked ([#3891](https://github.com/ckan/ckan/pull/3891))       |
 | organization |        |
