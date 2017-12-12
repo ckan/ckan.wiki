@@ -228,7 +228,7 @@ Replace the default `schema.xml` file with a symlink to the CKAN schema file inc
 ```bash
 sudo mv /etc/solr/conf/schema.xml /etc/solr/conf/schema.xml.bak
 
-sudo ln -s /usr/lib/ckan/default/src/ckan/ckan/config/solr/schema.xml /etc/solr/conf/schema.xml
+sudo ln -s ${ckpath}/src/ckan/ckan/config/solr/schema.xml /etc/solr/conf/schema.xml
 ```
 
 Now restart Solr:
@@ -250,7 +250,7 @@ Finally, change the `solr_url` setting in your CKAN config file to point to your
 Now that you have a configuration file that has the correct settings for your database, you can create the database tables:
 
 ```bash
-cd /usr/lib/ckan/default/src/ckan
+cd ${ckpath}/src/ckan
 
 paster --plugin=ckan db init -c /etc/ckan/default/development.ini
 ```
@@ -272,7 +272,7 @@ Follow the instructions in [DataStore extension](http://docs.ckan.org/en/latest/
 `who.ini` (the Repoze.who configuration file) needs to be accessible in the same directory as your CKAN config file, so create a symlink to it:
 
 ```bash
-ln -s /usr/lib/ckan/default/src/ckan/who.ini /etc/ckan/default/who.ini
+ln -s ${ckpath}/src/ckan/who.ini /etc/ckan/default/who.ini
 ```
 
 ## 9. Running and testing ckan
@@ -280,7 +280,7 @@ ln -s /usr/lib/ckan/default/src/ckan/who.ini /etc/ckan/default/who.ini
 You can now use the Paste development server to serve CKAN from the command-line. This is a simple and lightweight way to serve CKAN that is useful for development and testing:
 
 ```bash
-cd /usr/lib/ckan/default/src/ckan
+cd ${ckpath}/src/ckan
 
 paster serve --daemon /etc/ckan/default/development.ini
 ```
@@ -312,7 +312,7 @@ In order to facilitate the start and stop of the ckan application in your debian
 
 sudo service jetty8 start
 
-. /usr/lib/ckan/default/bin/activate
+. ${ckpath}/bin/activate
 
 paster serve /etc/ckan/default/development.ini
 ```
