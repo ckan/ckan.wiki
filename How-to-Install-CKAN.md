@@ -11,7 +11,7 @@ Links to wiki pages about installing different versions of CKAN on different ope
 [How to install CKAN 2.5.2 on CentOS 6.8](https://github.com/ckan/ckan/wiki/How-to-install-CKAN-2.5.2-on-CentOS-6.8)
 
 ### Version 2.5
-[How to install CKAN 2.5 from source on Debian 8 "Jessie"](https://github.com/ckan/ckan/wiki/How-to-install-CKAN-2.5-from-source-on-Debian-8-%22Jessie%22)
+[How to install CKAN 2.5 from source on Debian 8 "Jessie"](https://github.com/ckan/ckan/wiki/How-to-install-CKAN-2.5-from-source-on-Debian-8-%22Jessie%22-%5BDeprecated%5D)
 
 ### Version 2.3
 [How to install CKAN 2.3 from source on Mac OS X 10.9.5 with Macports](https://github.com/ckan/ckan/wiki/How-to-install-CKAN-2.3-from-source-on-Mac-OS-X-10.9.5-with-Macports)
