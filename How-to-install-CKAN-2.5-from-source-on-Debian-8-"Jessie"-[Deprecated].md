@@ -22,16 +22,17 @@ It is not necessary to install the openjdk-6-jdk package because Debian 8 comes 
 
 ## 2. Install CKAN into a Python virtual environment
 
-Create a Python virtual environment (virtualenv) to install CKAN into, and activate it. In the following command line text you have to substitute the 'username' with the name of the user that will run the CKAN application:
+Create a Python virtual environment (virtualenv) to install CKAN into, and activate it. In the following command line text you have to substitute the 'username' with the name of the user that will run the CKAN application, and choose your installation path by setting $ckpath.
 
 ```bash
-sudo mkdir -p /usr/lib/ckan/default
+ckpath=/usr/lib/ckan/default/
+sudo mkdir -p ${ckpath}
 
-sudo chown <username> /usr/lib/ckan/default
+sudo chown <username> ${ckpath}
 
-virtualenv --no-site-packages /usr/lib/ckan/default
+virtualenv --no-site-packages ${ckpath}
 
-. /usr/lib/ckan/default/bin/activate
+. ${ckpath}/bin/activate
 ```
 
 The final command above activates your virtualenv. The virtualenv has to remain active for the rest of the installation and deployment process, or commands will fail. You can tell when a virtualenv is active because its name appears in front of your shell prompt, and will look something like this:
@@ -65,7 +66,7 @@ Just remember that this version may contain bugs.
 Install the Python modules that CKAN requires into your virtualenv:
 
 ```bash
-pip install -r /usr/lib/ckan/default/src/ckan/requirements.txt
+pip install -r ${ckpath}/src/ckan/requirements.txt
 ```
 
 Deactivate and reactivate your virtualenv, to make sure you’re using the virtualenv’s copies of commands like paster rather than any system-wide installed copies:
@@ -73,7 +74,7 @@ Deactivate and reactivate your virtualenv, to make sure you’re using the virtu
 ```bash
 deactivate
 
-. /usr/lib/ckan/default/bin/activate
+. ${ckpath}/bin/activate
 ```
 
 ## 3. Setup a PostgreSQL database
@@ -135,7 +136,8 @@ sudo -u postgres createdb -O ckan_default ckan_default -E utf-8
 >listen_addresses = 'localhost,192.168.1.21'
 >```
 
->Add a line similar to the line below to the bottom of `pg_hba.conf` to allow the machine running Apache to connect to >PostgreSQL. Please change the IP address as desired according to your network settings.
+>Add a line similar to the line below to the bottom of `pg_hba.conf` to allow the machine running Apache to connect to 
+>PostgreSQL. Please change the IP address as desired according to your network settings.
 
 >```
 >host all all 192.168.1.22/32 md5
