@@ -19,6 +19,7 @@ Recommend: Ubuntu 14.04 64bit (deb package available). Redhat/Centos have also b
 #### DB server:
 * Tomcat/Jetty + Solr
 * Postgres 9.3 + 
+* Redis
 
 ### Notes:
 * The Web and DB can be on same server but we recommend separation for security reasons so DB is not publicly available.
