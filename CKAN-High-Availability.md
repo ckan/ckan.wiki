@@ -135,6 +135,10 @@ On the **slave** server:
 
 * Restart Jetty (Solr 6 or newer: restart Solr).
 
+Backend: Redis
+-------------
+CKAN 2.7+ requires a Redis cluster.
+
 [1]: http://wiki.postgresql.org/wiki/Replication,_Clustering,_and_Connection_Pooling
 [2]: http://www.postgresql.org/docs/9.1/static/warm-standby.html
 [3]: http://www.postgresql.org/docs/8.4/static/continuous-archiving.html
