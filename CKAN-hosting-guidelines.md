@@ -9,7 +9,7 @@
 - Dual core processors
 
 ### Software requirements:
-Recommend: Ubuntu 14.04 64bit (deb package available). Redhat/Centos have also been tested and all main linux distributions should work.
+Recommend: Ubuntu 16.04 64bit (deb package available). Redhat/Centos have also been tested and all main linux distributions should work.
 
 #### Web server:
 * Apache
