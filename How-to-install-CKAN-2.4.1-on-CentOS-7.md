@@ -65,7 +65,7 @@ Install `wget` and `policycoreutils-python`, which we'll need later.
 	# yum install wget policycoreutils-python
 Install and activate the Extra Packages for Enterprise Linux (EPEL) Repository (it may already be installed):
 
-	# rpm -Uvh http://dl.fedoraproject.org/pub/epel/6/x86_64/epel-release-6-8.noarch.rpm
+	# rpm -Uvh http://dl.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-7.5.noarch.rpm
 Install the required packages:
 
 	# yum install xml-commons git subversion mercurial postgresql-server postgresql-devel \
