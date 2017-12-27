@@ -191,7 +191,7 @@ Remove the provided schema from the two configured cores and link the schema fil
 	# ln -s /usr/lib/ckan/default/src/ckan/ckan/config/solr/schema.xml /etc/solr/core0/conf/schema.xml
 	# rm -f /etc/solr/core1/conf/schema.xml
 	# ln -s /usr/lib/ckan/default/src/ckan/ckan/config/solr/schema-1.4.xml /etc/solr/core1/conf/schema.xml
-Create a new file, called `/etc/tomcat6/Catalina/localhost/solr.xml`, with the following contents:
+Create a new file, called `/etc/tomcat/Catalina/localhost/solr.xml`, with the following contents:
 
 	<Context docBase="/usr/share/solr/apache-solr-1.4.1.war" debug="0" privileged="true" allowLinking="true" crossContext="true">
     <Environment name="solr/home" type="java.lang.String" value="/usr/share/solr" override="true" />
@@ -217,10 +217,10 @@ Make tomcat the owner of the Solr directories.
 
 Configure Tomcat to start on system boot.
 
-	# chkconfig tomcat6 on
+	# chkconfig tomcat on
 Start Tomcat
 
-	# service tomcat6 start
+	# service tomcat start
 If Tomcat installation was successful, you may find its web interface at: 
 
 	http://localhost:8080/
