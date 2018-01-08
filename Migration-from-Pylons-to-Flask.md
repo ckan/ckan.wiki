@@ -545,7 +545,7 @@ See [#3213](https://github.com/ckan/ckan/pull/3213)
 | storage      |        | Controller for pre CKAN 2.2 FileStore, should be easy to migrate but we might want to consider deprecating it.
 | tag          |        |
 | template     |        | Catch-all controllers that renders any template in the templates folder matching the URL. Probably deprecate or limit.
-| user         |        |
+| user         | :white_check_mark: Merged ([#3870](https://github.com/ckan/ckan/pull/3927))      |
 | util         |        |
 
 
