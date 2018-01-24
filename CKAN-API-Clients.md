@@ -10,7 +10,7 @@ A list of tools and libraries for the CKAN API:
   call a function to post a Python dict to an Action API function,
   get the response back also as a Python dict.
 
-- A [ckan-api-client] (https://github.com/opendatatrentino/ckan-api-client): an improved client for the Ckan API, providing a a low-level client, a high-level client, a synchronization client and it attempts to get work around some common issues with that API
+- A [ckan-api-client](https://github.com/opendatatrentino/ckan-api-client): an improved client for the Ckan API, providing a a low-level client, a high-level client, a synchronization client and it attempts to get work around some common issues with that API
 
 - [ckanclient](https://github.com/okfn/ckanclient): CKAN Python Client - deprecated in favour of ckanapi.
   Supports CKAN's legacy RESTful Model and Search APIs (v1 & v2),
