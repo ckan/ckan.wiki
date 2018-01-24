@@ -54,9 +54,9 @@ This manual are based on the CKAN official installation manual: http://docs.ckan
   3. Run `C:\src\ckan>git tag -l`
   4. Run `C:\src\ckan>git checkout tags/ckan-2.5.2`
   5. Create new virtual environment
-     - `mkvirtualenv --system-site-packages ckan2.5.2env`
+     - `mkvirtualenv --system-site-packages ckan`
   6. Activate your virtual environment 
-     - `workon ckan-2.5.2`
+     - `workon ckan`
   7. Edit file `C:\src\ckan\requirements.txt` by commenting out the line
 	 - `#psycopg2==2.4.5`
   8. Edit `C:\src\ckan\ckan\lib\fanstatic_resources.py`
