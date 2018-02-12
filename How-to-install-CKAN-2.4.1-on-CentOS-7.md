@@ -5,7 +5,7 @@ This guide is supposed that you have installed Java and python on your computer.
 
 Use the `rpm -qa | grep selinux`, `rpm -q policycoreutils`, and `rpm -qa | grep setroubleshoot` commands to confirm that you have installed SELinux packages. If not, install it.
 
-Verify that you have installed the following packages: selinux-policy-targeted, selinux-policy, libselinux, libselinux-python, libselinux-utils, policycoreutils, setroubleshoot, setroubleshoot-server, setroubleshoot-plugins. 
+Verify that you have installed the following packages: selinux-policy-targeted, selinux-policy, libselinux, libselinux-python, libselinux-utils, policycoreutils, setroubleshoot, setroubleshoot-server, setroubleshoot-plugins, iptables-services. 
   
 As the Linux root user, install the above packages you have not installed via the following command: 
  
