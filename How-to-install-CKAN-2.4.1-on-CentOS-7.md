@@ -226,7 +226,7 @@ If Tomcat installation was successful, you may find its web interface at:
 	http://localhost:8080/
 If Apache Solr installation was successful, you may find its web interface at: 
 
-	http://localhost:8080/solr
+	http://localhost:8080/solr/
 # 6. Create the Database Tables #
 Switch back to running as the `ckan` user, activate the isolated Python environment, and change to the CKAN source directory.
 
