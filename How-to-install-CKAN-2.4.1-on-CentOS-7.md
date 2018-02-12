@@ -329,7 +329,7 @@ Restart iptables
 	# service iptables restart
 # 13. Connect to CKAN #
 Open your browser and head to your domain, you should see CKAN running. For example, my domain is `default.yourdomain.com`.
-# 14. Create sysadmin account
+# 14. Create sysadmin account #
 Back to your terminal and enter to python virtualenv.
 	# su -s /bin/bash - ckan
 	# . default/bin/activate
