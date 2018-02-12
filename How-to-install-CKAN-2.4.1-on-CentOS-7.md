@@ -292,6 +292,8 @@ Create your site’s Apache config file at `/etc/httpd/conf.d/ckan_default.conf`
 			AllowOverride All
 			Order allow,deny
         	Allow from all
+       	       	# Require for apache 2.4.6
+       	       	Require all granted
     	</Directory>
 
     	ErrorLog /var/log/httpd/ckan_default.error.log
