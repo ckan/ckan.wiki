@@ -2,7 +2,7 @@
 
 Here's how to adapt the [Installing CKAN from source](http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html#installing-ckan-from-source) instructions for when you want to run and develop CKAN using Vagrant.
 
-This is the setup that I use, as a long-time core contributor to CKAN, running OSX. (D Read)
+This is the setup that I use, as a long-time core contributor to CKAN, running macOS. (D Read)
 
 This config provides 'synced folders' so that you can edit the source code of CKAN (and any extensions) using your host machine's normal text editor, rather than the extra trouble of editing via ssh.
 
@@ -12,7 +12,9 @@ CKAN version: these instructions are for CKAN master (i.e. latest bleeding edge)
 
 # Instructions
 
-First set-up Vagrant and the files on your host machine
+First you need to install [Vagrant](https://www.vagrantup.com/downloads.html) and [Virtualbox](https://www.virtualbox.org/wiki/Downloads).
+
+Now set-up Vagrant and the files for CKAN on your host machine:
 ```
 mkdir ckan-vagrant
 cd ckan-vagrant
@@ -21,7 +23,7 @@ cd src
 git clone https://github.com/ckan/ckan.git  # or git@github.com:ckan/ckan.git if you have ckan write permission
 cd ..
 vagrant init ubuntu/xenial64    # or choose another distro
-vim Vagrantfile
+vim Vagrantfile  # and insert these lines after "Vagrant.configure("2") do |config|"
   config.vm.network "forwarded_port", guest: 80, host: 6080
   config.vm.network "forwarded_port", guest: 5000, host: 6050
   config.vm.network "private_network", ip: "192.168.33.60"
@@ -33,7 +35,7 @@ vim Vagrantfile
 
 vagrant up
 ```
-Now the guest box is running. Let's ssh to it and set it up:
+Now the guest box is running. Let's ssh into it and set it up:
 ```
 vagrant ssh
 sudo apt-get update
@@ -43,7 +45,12 @@ sudo apt-get update
 pip install -e /usr/lib/ckan/default/src/ckan
 # And in development.ini set:
 ckan.site_url = http://192.168.33.60:5000
-
+# Test SOLR from your VM:
+curl http://localhost:8983/solr/
+```
+Once 'paster serve' is running, try it in your host browser:
+<http://192.168.33.60:5000/>
+```
 # Convenience to activate the virtualenv by default
 echo . /usr/lib/ckan/default/bin/activate >> ~/.bashrc
 # Convenience to default --config value for paster commands
