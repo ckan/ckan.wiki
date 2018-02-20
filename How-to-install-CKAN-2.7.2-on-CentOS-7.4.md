@@ -332,8 +332,8 @@ Restart iptables
 # 13. Connect to CKAN #
 
 You can now use the Paste development server to serve CKAN from the command-line. This is a simple and lightweight way to serve CKAN that is useful for development and testing:
-       # cd /usr/lib/ckan/default/src/ckan
 
+       # cd /usr/lib/ckan/default/src/ckan
        # paster serve /etc/ckan/default/development.ini
 
 Open http://127.0.0.1:5000/ in a web browser, and you should see the CKAN front page.
