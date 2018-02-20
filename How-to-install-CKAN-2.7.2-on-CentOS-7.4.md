@@ -330,7 +330,14 @@ Restart iptables
 
 	# service iptables restart
 # 13. Connect to CKAN #
-Open your browser and head to your domain, you should see CKAN running. For example, my domain is `default.yourdomain.com`.
+
+You can now use the Paste development server to serve CKAN from the command-line. This is a simple and lightweight way to serve CKAN that is useful for development and testing:
+       # cd /usr/lib/ckan/default/src/ckan
+
+       # paster serve /etc/ckan/default/development.ini
+
+Open http://127.0.0.1:5000/ in a web browser, and you should see the CKAN front page.
+
 # 14. Create sysadmin account #
 Back to your terminal and enter to python virtualenv.
 
