@@ -55,7 +55,7 @@ Download and install the necessary Python modules to run CKAN into the isolated 
 	(default)# pip install --ignore-installed -r default/src/ckan/pip-requirements-docs.txt
 Return back to root user by
 
-	(default)# exit()
+	(default)# exit
 or pressing `Ctrl+D`.
 # 3. Configure PostgreSQL #
 
