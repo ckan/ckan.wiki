@@ -23,14 +23,6 @@ Install the required packages:
 # 2. Install CKAN #
 First, create a CKAN User. The `ckan` user is created with a shell of `/sbin/nologin` and a home directory of `/usr/lib/ckan` to mirror what is shown in the [CKAN Deployment documentation](http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html "CKAN Deployment documentation").
 
-**NOTE**:If you’re installing CKAN for development and want it to be installed in your home directory, you can symlink the directories used in this documentation to your home directory. This way, you can copy-paste the example commands from this documentation without having to modify them, and still have CKAN installed in your home directory:
-
-mkdir -p ~/ckan/lib
-sudo ln -s ~/ckan/lib /usr/lib/ckan
-mkdir -p ~/ckan/etc
-sudo ln -s ~/ckan/etc /etc/ckan
-
-	
 	# useradd -m -s /sbin/nologin -d /usr/lib/ckan -c "CKAN User" ckan
 Open the newly created directory up for read access so that the content will eventually be able to be served out via httpd.
 
@@ -51,9 +43,10 @@ Install the recommended setuptools version.
 
         # pip install setuptools==36.1 
 
-
 Activate the newly installed Python environment.
+
 	# . default/bin/activate
+
 Download and install version 2.7.2 of CKAN.
 
 	(default)# pip install --ignore-installed -e git+https://github.com/okfn/ckan.git@ckan-2.7.2#egg=ckan
