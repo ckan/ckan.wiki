@@ -59,6 +59,19 @@ echo export CKAN_INI=/etc/ckan/default/development.ini >> ~/.bashrc
 echo export NOSE_NOLOGCAPTURE=1 >> ~/.bashrc
 ```
 
+# Note about SOLR
+
+I don't know why, but SOLR doesn't start-up properly, so when running tests I see:
+```
+  File "/vagrant/src/ckan/ckan/lib/search/index.py", line 300, in index_package
+    raise SearchIndexError(msg)
+SearchIndexError: Solr returned an error: (u'Solr responded with an error (HTTP 500): [Reason: None]\n<html><head><m
+```
+This is solved by restarting it:
+```
+sudo service jetty restart
+```
+
 # Tips
 
 The CKAN source is accessed from your host machine in the 'src' directory you created at the start, so you can edit it using your normal editor and use git etc. You can also easily access development.ini in 'etc'.
