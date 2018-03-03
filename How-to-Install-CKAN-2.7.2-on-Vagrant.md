@@ -53,6 +53,8 @@ Once 'paster serve' is running, try it in your host browser:
 ```
 # Convenience to activate the virtualenv by default
 echo . /usr/lib/ckan/default/bin/activate >> ~/.bashrc
+# Convenience to start in the source directory by default
+cd /vagrant/src/ckan >> ~/.bashrc
 # Convenience to default --config value for paster commands
 echo export CKAN_INI=/etc/ckan/default/development.ini >> ~/.bashrc
 # Convenience to stop nosetests outputting reams of unnecessary logging
