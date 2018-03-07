@@ -1,3 +1,17 @@
+## Install python package ##
+
+The WSGI file in the 9th step need the `paste.deploy` and `paste.script` package of python. You can verify via the following command:
+
+	# python
+	>>> from paste.deploy import loadapp
+	>>> from paste.script.util.logging_config import fileConfig
+If it does not return error massage, you can do nothing. If it does and you have installed `pip`, you can install the two packages via the following command:
+
+	pip install PasteDeploy
+	pip install PasteScript
+Hint: The `paste.deploy` and `paste.script` are different from `paste` package. You can exit the python environment with `Ctrl+D` or `exit` commond.
+ 
+Now you can start to install CKAN!
 ## 1. Install the required packages 
 Install and activate the CentOS Release Repository
 
@@ -27,11 +41,7 @@ First, create a CKAN User. The `ckan` user is created with a shell of `/sbin/nol
 Open the newly created directory up for read access so that the content will eventually be able to be served out via httpd.
 
 	# chmod 755 /usr/lib/ckan
-Modify the defaults and the current file context of the newly created directory such that it is able to be served out via httpd.
 
-	# semanage fcontext --add --ftype - --type httpd_sys_content_t "/usr/lib/ckan(/.*)?"
-	# semanage fcontext --add --ftype d --type httpd_sys_content_t "/usr/lib/ckan(/.*)?"
-	# restorecon -vR /usr/lib/ckan
 Switch to the `ckan` user.
 
 	# su -s /bin/bash - ckan
