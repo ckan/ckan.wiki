@@ -9,7 +9,7 @@
 ### Managed node requirements
 * [CentOS](https://www.centos.org/) (>= 7.3)
 
-## Deploying EPOS-MSL development instance
+## Deploying development instance
 
 Configure the virtual machine for development:
 ```bash
@@ -22,7 +22,7 @@ vagrant ssh epos-msl-controller
 cd ~/epos-msl
 ```
 
-Deploy EPOS-MSL to development virtual machine:
+Deploy to development virtual machine:
 ```bash
 ansible-playbook playbook.yml
 ```
@@ -32,8 +32,8 @@ Add following host to /etc/hosts (GNU/Linux or macOS) or %SystemRoot%\System32\d
 192.168.60.10 epos-msl.ckan.test
 ```
 
-## Upgrading EPOS-MSL instance
-Upgrading the EPOS-MSL development instance to the latest version can be done by running the Ansible playbooks again.
+## Upgrading instance
+Upgrading the development instance to the latest version can be done by running the Ansible playbooks again.
 
 On a Windows host first SSH into the Ansible controller virtual machine (skip this step on GNU/Linux or macOS):
 ```bash
@@ -46,7 +46,7 @@ Upgrade Ansible scripts:
 git pull
 ```
 
-Upgrade EPOS-MSL instance:
+Upgrade instance:
 ```bash
 ansible-playbook playbook.yml
 ```
