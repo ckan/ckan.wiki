@@ -52,4 +52,4 @@ ansible-playbook playbook.yml
 ```
 
 ## Author
-[Lazlo Westerhof](https://github.com/UtrechtUniversity/epos-msl)
+[Lazlo Westerhof](https://github.com/lwesterhof)
