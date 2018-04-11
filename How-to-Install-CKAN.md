@@ -4,6 +4,7 @@ Links to wiki pages about installing different versions of CKAN on different ope
 
 ### Version 2.7
 [[How to Install CKAN 2.7.2 on Vagrant]]
+[[How to Install CKAN 2.7.2 on CentOS7 with Ansible]]
 
 ### Version 2.6
 [[How to Install CKAN 2.6.2 on Vagrant]]
