@@ -1,4 +1,4 @@
-[Ansible](https://docs.ansible.com) scripts for automatic deployment of CKAN (together with some extensions which can be easily stripped).
+[Ansible](https://docs.ansible.com) scripts for automatic deployment of CKAN (together with some extensions which can be easily stripped): https://github.com/UtrechtUniversity/epos-msl
 
 ## Requirements
 ### Control machine requirements
@@ -50,3 +50,6 @@ Upgrade instance:
 ```bash
 ansible-playbook playbook.yml
 ```
+
+## Author
+[Lazlo Westerhof](https://github.com/UtrechtUniversity/epos-msl)
