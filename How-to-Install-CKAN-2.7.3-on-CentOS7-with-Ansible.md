@@ -1,4 +1,3 @@
-# epos-msl
 [Ansible](https://docs.ansible.com) scripts for automatic deployment of CKAN (together with some extensions which can be easily stripped).
 
 ## Requirements
