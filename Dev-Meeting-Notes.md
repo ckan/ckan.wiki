@@ -1,6 +1,11 @@
-* Meeting times and hangout URL in the Meeting Pad: https://hack.allmende.io/ckan-meeting
+**Note:** Meeting times and hangout URL in the Meeting Pad: https://hack.allmende.io/ckan-meeting
 
 Everyone is welcome, just add an item to the pad if you want something raised.
+
+***
+Old meeting notes are [here](https://github.com/ckan/ckan/wiki/Dev-Meeting-Notes-(Pre-2017))
+
+Even older meeting notes are [here](https://docs.google.com/document/u/1/d/1MRNmhqBthZILBF8oG1NkwmyofRfOXr3NRJA1CCuHVD4/pub)
 
 ***
 
