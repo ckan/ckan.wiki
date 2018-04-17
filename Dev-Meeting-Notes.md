@@ -3,6 +3,43 @@
 Everyone is welcome, just add an item to the pad if you want something raised.
 
 ***
+
+#### 2017-07-11
+
+* Security issue
+
+* 2.7
+    * This week (10th): Request testing
+    * Next one (17th): Announce, merge translations,
+    * Next one (24th): Release
+
+
+
+#### 2017-07-06
+
+* 2.7
+
+* Validation / Data Schema extension:
+    
+    https://github.com/frictionlessdata/ckanext-validation/issues/1
+
+
+#### 2017-06-22
+
+Plan for CKAN 2.7: [#3623](https://github.com/ckan/ckan/issues/3623)
+
+Proposed tasks split for next week:
+
+* 2 main outstanding PRs (getting them reviewed, merged and backported to 2.7):
+  - Docker: [#3596](https://github.com/ckan/ckan/pull/3596) - Ian
+  - RQ + Datastore: [#3627](https://github.com/ckan/ckan/pull/3627) - Adrià
+* Sec patches
+* Update beta.ckan.org to 2.7 - Konstantin
+* Build 2.7 beta package and upload - Konstantin or Sergey
+* Request for help testing - Adrià
+* Build patch release packages (split between all)
+
+
 #### 2017-05-18
 
 Goce and Aleksandar from Viderum join to present the work being done on the migration to Boostrap 3 (#3547). Still a few things to iron out but it’s 80% there.
