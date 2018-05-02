@@ -43,7 +43,7 @@ The WSGI file in the 9th step need the `paste.deploy` and `paste.script` package
 	# python
 	>>> from paste.deploy import loadapp
 	>>> from paste.script.util.logging_config import fileConfig
-If it does not return error massage, you can do nothing. If it does and you have installed `pip`, you can install the two packages via the following command:
+If it does not return error message, you can do nothing. If it does and you have installed `pip`, you can install the two packages via the following command:
 
 	pip install PasteDeploy
 	pip install PasteScript
