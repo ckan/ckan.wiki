@@ -9,7 +9,7 @@ Go to the [Apache Solr website](https://lucene.apache.org/solr/) and download So
 
 Download the package from the web and put it somewhere in your file-system, we are going to use the installer soon
 
-    wget http://it.apache.contactlab.it/lucene/solr/5.3.1/solr-5.3.1.zip
+    wget https://archive.apache.org/dist/lucene/solr/5.3.1/solr-5.3.1.zip
 
 when the download is finished, unzip the package and go to the `bin` directory
 
