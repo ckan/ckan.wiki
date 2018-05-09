@@ -1,4 +1,4 @@
-[Ansible](https://docs.ansible.com) scripts for automatic deployment of CKAN (together with some extensions which can be easily stripped): https://github.com/UtrechtUniversity/epos-msl
+[Ansible](https://docs.ansible.com) scripts for automatic deployment of CKAN (together with some extensions which can be easily stripped): https://github.com/UtrechtUniversity/epos-msl (or https://github.com/UtrechtUniversity/ilab-catalog)
 
 ## Requirements
 ### Control machine requirements
