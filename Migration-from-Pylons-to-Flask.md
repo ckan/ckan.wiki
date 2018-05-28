@@ -535,12 +535,12 @@ See [#3213](https://github.com/ckan/ckan/pull/3213)
 |--------------|------------------------------------------------------------------------- |---------
 | admin        | :white_check_mark: Merged ([#3775](https://github.com/ckan/ckan/pull/3775))                 |
 | api          | :white_check_mark: Merged ([#3229](https://github.com/ckan/ckan/pull/3239))        |
-| error        |        | Check if this is needed in Flask. If it is it will require significant refactoring as it's very Pylons specific
+| error        | Blocked([#4257](https://github.com/ckan/ckan/pull/4257))       | Check if this is needed in Flask. If it is it will require significant refactoring as it's very Pylons specific
 | feed         | :white_check_mark: Merged ([#3870](https://github.com/ckan/ckan/pull/3870))       |
-| group        |        |
-| home         | Blocked ([#3891](https://github.com/ckan/ckan/pull/3891))       |
-| organization |        |
-| package      |        |
+| group        | Blocked([#4143](https://github.com/ckan/ckan/pull/4143))      |
+| home         | :white_check_mark: Merged ([#3891](https://github.com/ckan/ckan/pull/3891))       |
+| organization | Blocked([#4143](https://github.com/ckan/ckan/pull/4143))       |
+| package      | Blocked([#4062](https://github.com/ckan/ckan/pull/4062))        |
 | revision     |        |
 | storage      |        | Controller for pre CKAN 2.2 FileStore, should be easy to migrate but we might want to consider deprecating it.
 | tag          |        |
