@@ -8,7 +8,7 @@ Please see <http://ckan.org/roadmap>
 
 ## Contributing
 
-See http://docs.ckan.org/
+See CKAN's [latest Contributing guidelines](http://docs.ckan.org/en/latest/contributing/index.html).
 
 ## Membership
 
