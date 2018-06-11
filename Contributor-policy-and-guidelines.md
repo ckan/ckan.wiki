@@ -1,8 +1,8 @@
 We recently wrote up our plans to make CKAN into a [sustainable independent international project](http://ckan.org/2013/10/18/project-ckan/) and the core development of CKAN should reflect this.
 
-Over the last few months we have been working hard to improve our [contribution guidelines] (http://docs.ckan.org/en/latest/contributing.html), our [documentation](http://docs.ckan.org/en/latest/) and test infrastructure to support greater community contributions and involvement. 
+Over the last few months we have been working hard to improve our [contribution guidelines](http://docs.ckan.org/en/latest/contributing/index.html), our [documentation](http://docs.ckan.org/en/latest/) and test infrastructure to support greater community contributions and involvement. 
 
-We made our [roadmap public] (https://trello.com/b/MkqvtXnH/ckan-roadmap-ideas-requests) and accessible and updated the information for [our processes] (https://github.com/okfn/ckan/wiki/Contributions,-Roadmap-and-Project-Membership).
+We made our [roadmap public](https://trello.com/b/MkqvtXnH/ckan-roadmap-ideas-requests) and accessible and updated the information for [our processes](https://github.com/okfn/ckan/wiki/Contributions,-Roadmap-and-Project-Membership).
 
 Now, we are detailing how to get involved and become a [CKAN Project](http://ckan.org/2013/10/18/project-ckan/) core contributor. Being a core contributor means taking responsibility for the quality and consistency of CKAN - ensuring things are well documented and tested, coming to the developer meetings and helping review pull requests.
 
