@@ -542,7 +542,7 @@ See [#3213](https://github.com/ckan/ckan/pull/3213)
 | organization | :white_check_mark: Merged ([#4143](https://github.com/ckan/ckan/pull/4143))       |
 | package      | :white_check_mark: Merged ([#4062](https://github.com/ckan/ckan/pull/4062))        |
 | revision     |        |
-| storage      |        | Controller for pre CKAN 2.2 FileStore, should be easy to migrate but we might want to consider deprecating it.
+| storage      | :white_check_mark: Merged  ([#4282](https://github.com/ckan/ckan/pull/4282) | Controller for pre CKAN 2.2 FileStore, should be easy to migrate but we might want to consider deprecating it. Removed.
 | tag          |  :white_check_mark: Merged ([#4362](https://github.com/ckan/ckan/pull/4362))      | Removed 
 | template     |        | Catch-all controllers that renders any template in the templates folder matching the URL. Probably deprecate or limit.
 | user         | :white_check_mark: Merged ([#3927](https://github.com/ckan/ckan/pull/3927))      |
