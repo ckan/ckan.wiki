@@ -77,11 +77,13 @@ and remove
 
 delete this element too
 
+```
    <initParams path="/update/**">
      <lst name="defaults">
        <str name="update.chain">add-unknown-fields-to-the-schema</str>
      </lst>
    </initParams>
+```
 
 and this
 
