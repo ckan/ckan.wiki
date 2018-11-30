@@ -473,7 +473,7 @@ See [#3197](https://github.com/ckan/ckan/pull/3197)
 
 #### Response object
 
-Contrary to Pylons, Flask does not have a global `response` object. If a view needs to modify the default response, eg by adding headers we need to create a new instance of a [response](http://flask.pocoo.org/docs/0.11/api/#response-objects) object.  If `pylons.response` is being used in other parts of the code where it doesn't make sense to return a response code (eg in `ckan.lib.base.render`) we will need to refactor it to have a different behaviour depending on whether Flask or Pylons is serving the request.
+Contrary to Pylons, Flask does not have a global `response` object. If a view needs to modify the default response, eg by adding headers we need to create a new instance of a [response](http://flask.pocoo.org/docs/1.0/api/#response-objects) object.  If `pylons.response` is being used in other parts of the code where it doesn't make sense to return a response code (eg in `ckan.lib.base.render`) we will need to refactor it to have a different behaviour depending on whether Flask or Pylons is serving the request.
 
 
 #### Sessions
