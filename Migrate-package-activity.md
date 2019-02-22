@@ -1,4 +1,4 @@
-migrate_package_activity.py does a database migration that is separate from the ones done by 'paster db upgrade'. migrate_package_activity.py should be run *before* upgrading to CKAN 2.9 or higher. You can also run it after upgrading to CKAN 2.9, but it must be run before upgrading any higher.
+migrate_package_activity.py does a database migration that is separate from the ones done by 'paster db upgrade'. migrate_package_activity.py should be run *before* upgrading to CKAN 2.9 or higher, and it is designed to be safely done while CKAN is running. (You could also run the migration after upgrading to CKAN 2.9, but it must be run before upgrading any higher.)
 
 ## What it does
 migrate_package_activity.py works out what the dataset looked like after every change, and stores them in the Activity Stream. These detailed views can be viewed in CKAN 2.9 or higher by admins and optionally the public too. They are shown in the Activity Stream pages:
