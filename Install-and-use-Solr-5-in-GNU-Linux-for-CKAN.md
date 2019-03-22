@@ -115,4 +115,9 @@ remove `managed-schema` and copy the `schema.xml` from ckan
 
 and restart solr
 
-    /etc/init.d/solr restart 
+    /etc/init.d/solr restart
+
+# Update CKAN config
+For CKAN 2.8+, update the solr_url
+
+    solr_url = http://127.0.0.1:8983/solr/ckan/
