@@ -6,9 +6,9 @@ This is the setup that I use, as a long-time core contributor to CKAN, running m
 
 This config provides 'synced folders' so that you can edit the source code of CKAN (and any extensions) using your host machine's normal text editor, rather than the extra trouble of editing via ssh.
 
-Distribution: these instructions are for Ubuntu Xenial 16.04, but you can easily adapt it for other base boxes. I've also tested it on Ubuntu Trusty 14.04.
+Distribution: these instructions are for Xenial 16.04, but you can easily adapt it for other base boxes. I've also tested it on Trusty 14.04. There is an issue currently getting SOLR started on Ubuntu Bionic 18.04.
 
-CKAN version: these instructions are for CKAN master (i.e. latest bleeding edge), but you can easily use 'git checkout' after the clone to use another branch. I've also tested this with CKAN 2.6.2.
+CKAN version: these instructions are for CKAN master (i.e. latest bleeding edge), but you can easily use 'git checkout' after the clone to use another branch. I've tested this on CKAN 2.8.2, 2.7.2 and 2.6.2.
 
 # Instructions
 
@@ -22,7 +22,7 @@ mkdir etc src
 cd src
 git clone https://github.com/ckan/ckan.git  # or git@github.com:ckan/ckan.git if you have ckan write permission
 cd ..
-vagrant init ubuntu/xenial64    # or choose another distro
+vagrant init ubuntu/xenial64    # or choose another distro e.g. ubuntu/bionic64
 vim Vagrantfile  # and insert these lines after "Vagrant.configure("2") do |config|"
   config.vm.network "forwarded_port", guest: 80, host: 6080
   config.vm.network "forwarded_port", guest: 5000, host: 6050
