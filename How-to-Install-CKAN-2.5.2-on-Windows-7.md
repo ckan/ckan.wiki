@@ -12,7 +12,7 @@ This manual are based on the CKAN official installation manual: http://docs.ckan
   2. Add `C:\Python27\Scripts;C:\Python27;` to the Windows path 
   3. Open a new DOS prompt and run
      - `easy_install pip`	 (if pip was not installed)
-  4. Install the Windows distribution of psycopg2 for Python 2.7: http://www.stickpeople.com/projects/python/win-psycopg/  This is the Python library for PostgreSQL (tested on sep 2017 and it worked using the latest version of package via pip: `pip install psycopg` no need to download the exe --- actually not sure about that)
+  4. Install the Windows distribution of psycopg2 for Python 2.7: http://www.stickpeople.com/projects/python/win-psycopg/  This is the Python library for PostgreSQL (tested on sep 2017 and it worked using the latest version of package via pip: `pip install psycopg2` no need to download the exe --- actually not sure about that)
   5. Run `pip install virtualenv`
   6. Install virtualenvwrapper-win https://github.com/davidmarble/virtualenvwrapper-win
 
