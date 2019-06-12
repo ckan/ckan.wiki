@@ -53,3 +53,13 @@ A list of tools and libraries for the CKAN API:
 ## R
 
 - [ckanr](https://github.com/ropensci/ckanr): R client for the CKAN API
+
+## Geospatial
+ - [QGIS Plugin](https://extensions.ckan.org/extension/qgis-ckan-browser/) to load and display spatial data in CKAN
+ - [Terria.js](https://terria.io/): open source framework for web-based geospatial catalogue explorers
+
+## Content Management Systems
+ - Wordpress
+    - [WP-CKAN](https://extensions.ckan.org/extension/wpckan/)
+ - Drupal
+    - [GovCMS](https://www.drupal.org/project/govcms_ckan)
