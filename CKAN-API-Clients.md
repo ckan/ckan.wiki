@@ -63,3 +63,11 @@ A list of tools and libraries for the CKAN API:
     - [WP-CKAN](https://extensions.ckan.org/extension/wpckan/)
  - Drupal
     - [GovCMS](https://www.drupal.org/project/govcms_ckan)
+
+## Extract, Transform & Load (ETL) Tools
+ - Hitachi Pentaho Kettle
+   - [OpenGov Implementation](https://extensions.ckan.org/extension/pentaho-ckan/)
+   - [Localdata Fork](https://github.com/localidata/CKAN-Resource-Updater-for-Pentaho-Data-Integration) 
+ - Safe FME
+   - [OpenGov Implementation](https://github.com/OpenGov-OpenData/CKAN-DataStore-Writer-for-FME-Software)
+   - [Australia Open Council Data Implementation](https://github.com/OpenCouncilData/FME-CKAN)
