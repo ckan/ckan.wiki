@@ -1,7 +1,7 @@
-# Introduction
+## Introduction
 This page describes steps invovlved in setting up CLIX Data Repository using CKAN software.
 
-# Basic Installation
+## Basic Installation
 1. Fork Github repo of CKAN into your personal github account
 2. Change to branch with tag - 2.8.2
 3. Create a new branch to make changes spcific to CLIX installation and maintanence
