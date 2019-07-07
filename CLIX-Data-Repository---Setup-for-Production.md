@@ -8,7 +8,27 @@ This page describes steps invovlved in setting up CLIX Data Repository using CKA
 4. Follow steps 1 to 4 from [Installation Instructions](https://docs.ckan.org/en/2.8/maintaining/installing/install-from-docker-compose.html)
 5. For local deployment, change 'CKAN_SITE_URL' in .env file to anything of your choice like http://ckan-dev:5000
 6. Run 'docker-compose up -d --build' from inside /contrib/docker folder 
-# Install and modify plugins
+
+## Install and modify plugins
+1. Following are plugins required: [ckan-geoview](https://github.com/ckan/ckanext-geoview), [ckan-ddi](https://github.com/liip/ckanext-ddi), [ckan-harvester](https://github.com/ckan/ckanext-harvest), [ckan-pages](https://github.com/ckan/ckanext-pages)
+2. Fork plugins into your personal github account
+3. Create a new branch to make changes specific to CLIX installation and maintenence
+4. For each container follow step 6 from [Installation Instructions](https://docs.ckan.org/en/2.8/maintaining/installing/install-from-docker-compose.html)
+5. For each of the plugins, follow their individual configuration instructions on their github pages
+6. For ddi plugin:
+   * replace path/to/my/config.yml (= ckanext.ddi.config_file) with config.yml file in [examples](https://github.com/liip/ckanext-ddi/tree/master/examples) folder (we may have to change this yml file in future to accomodate our custom ddi metadata fields)
+   * after installing ddi plugin, we will not be able to see 'Dataset' page due to broken url link error. It is actually coming from broken code for 'Import Dataset from DDI/XML' button, which is used for importing DDI XML files into our repository. This is not an important feature for our purposes. So we discard this button. To do that go to this [template file](https://github.com/liip/ckanext-ddi/blob/master/ckanext/ddi/templates/package/search.html) in ckanext installation files inside the container and delete this code snippet:
+     ```python
+     <div class="page_primary_action">
+      {% link_for _('Import Dataset from DDI/XML'), controller='ckanext.ddi.controllers:ImportFromXml', action='import_form', class_='btn btn-primary', icon='plus-sign-alt' %}</div>
+     ```
+ 7. For harvest plugin:
+    * Enter ckan plugin as root user - docker exec -it ckan -U 0 /bin/bash -c "export TERM=xterm; exec bash"
+    * run 'apt update' 
+    * run 'apt install redis-server'
+    * change config file accordingly - ckan.harvest.mq.type = redis
+## CLIX specifc changes to Base installation 
+  
 
 
 
