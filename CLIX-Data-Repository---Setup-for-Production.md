@@ -28,22 +28,23 @@ This page describes steps invovlved in setting up CLIX Data Repository using CKA
     * run 'apt install redis-server'
     * change config file accordingly - ckan.harvest.mq.type = redis
 ### CLIX specifc changes to Base installation 
-Following are some of the changes to site for clix puposes apart from the one available through web interface intself
+Following are some of the changes to site for clix puposes apart from the one available through web interface intself (whenever code inside ckan container is changed, have to restart ckan container to reflect changes on site)
 1. Upload CLIX log file(Clix-logo-600x1401_ckan.png) from home directory of personal [ckan github repo](https://github.com/Pardhu448/ckan)
-2. To change home page image and caption, make to following code snippet in [template file](https://github.com/ckan/ckan/blob/master/ckan/templates/home/snippets/promoted.html) 
+2. To change home page image and caption, make following changes to code snippet in [template file](https://github.com/ckan/ckan/blob/master/ckan/templates/home/snippets/promoted.html) 
   ```python   
-<pre><span style="background-color:#2AA198">{</span>% block home_image %<span style="background-color:#2AA198">}</span>
-    &lt;section class=&quot;featured media-overlay hidden-xs&quot;&gt;
-      &lt;h2 class=&quot;media-heading&quot;&gt;{% block home_image_caption %}{{ _(&quot;CLIX Data Repository&quot;) }}{% endblock %}&lt;/h2&gt;
+{% block home_image %}
+    <section class="featured media-overlay hidden-xs">
+      <h2 class="media-heading">{% block home_image_caption %}{{ _("CLIX Data Repository") }}{% endblock %}</h2>
       {% block home_image_content %}
-        &lt;a class=&quot;media-image&quot; href=&quot;#&quot;&gt;
-          &lt;img class=&quot;img-responsive&quot; src=&quot;{{ h.url_for_static(&apos;/base/images/clix_datarepo_homeimage.png&apos;) }}&quot; alt=&quot;Placeholder&quot; width=&quot;420&quot; height=&quot;220&quot; /&gt;
-        &lt;/a&gt;
+        <a class="media-image" href="#">
+          <img class="img-responsive" src="{{ h.url_for_static('/base/images/clix_datarepo_homeimage.png') }}" alt="Placeholder" width="420" height="220" />
+        </a>
       {% endblock %}
-    &lt;/section&gt;
+    </section>
   {% endblock %}
-</pre>
+
 ```
+3. 
     
 
   
