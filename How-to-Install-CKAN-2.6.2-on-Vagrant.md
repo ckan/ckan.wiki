@@ -1,1 +1,1 @@
-See [How to Install CKAN 2.7.2 on Vagrant](How-to-Install-CKAN-2.7.2-on-Vagrant)
+See [[How to Install CKAN on Vagrant]]
