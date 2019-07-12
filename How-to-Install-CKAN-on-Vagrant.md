@@ -42,7 +42,9 @@ sudo apt-get update
 # Follow http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html
 # BUT don't do step 2c: pip install -e 'git+https://github.com/ckan/ckan.git#egg=ckan'
 # because you already have CKAN source. Instead do this:
-pip install -e /usr/lib/ckan/default/src/ckan
+cd /usr/lib/ckan/default/src/ckan
+pip install -e .
+python setup.py develop
 # And in development.ini set:
 ckan.site_url = http://192.168.33.60:5000
 # Test SOLR from your VM:
