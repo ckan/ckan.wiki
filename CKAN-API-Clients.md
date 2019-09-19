@@ -42,6 +42,7 @@ A list of tools and libraries for the CKAN API:
 
 ## Command-line
 
+- [ckanapi](https://github.com/open-data/ckanapi): Official client for CKAN core.
 - [dpm](http://github.com/okfn/dpm/):
   data package manager command-line client and Python library.
 
