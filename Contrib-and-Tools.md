@@ -36,3 +36,4 @@ Useful to automatically correct/maintain/enrich dataset metadata
 * ve2 : http://lab.linkeddata.deri.ie/ve2/
 * (POC by Richard) : https://github.com/cygri/make-void
 * (POC by Pierre-Yves) : http://labs.mondeca.com/vocabuse/
+* (sec scanner by WP Hacked Help) : https://secure.wphackedhelp.com/
