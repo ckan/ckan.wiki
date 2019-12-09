@@ -1,0 +1,120 @@
+*Note*: this page is a work in progress, it will get updated as the migration progresses
+
+***
+
+## Contents
+* [Step-by-step workflow](#step-by-step-workflow)
+
+
+## Step-by-step workflow
+1. Create a separate WIP branch(`py3`, `next`, `future`, etc.)
+   
+   While CKAN itself uses the `master` branch as dev and new releases turn into branches at some point, it seems that the community expects `master` branch of extensions to be stable. Nobody wants to get CKAN broken by doing `git pull origin master` from the extension folder, so don't put unstable code into the `master` branch.
+
+2. Move `ckanext/ext/plugin.py` into the `ckanext/ext/plugin/__init__.py`. 
+   
+   This won't break anything, as the import path for the plugin won't be changed. Why you need this? Because you'll likely have some logic that should be conditionally applied based on CKAN/Python version. While you can just use `six.PY3` and `ckan.plugins.toolkit.requires_ckan_version`, you'll probably get lost in the woods of conditional imports, method calls, etc. Instead, I suggest to make main plugin(`__init__.py`) that contains all the shared logic and has only one conditional import - depending on the CKAN version, you'll import either `ckanext/ext/plugin/flask_plugin.py` or `ckanext/ext/plugin/pylons_plugin.py`, each of those sub-plugins contains only version-specific logic and imports. 
+  But you need to update relative paths, as now file-tree has changed. enable `absolute_imports` for python modules, and check, whether you registering any new directories(templates, resources, translations). For example, you'll likely make following change: 
+   ```python
+   p.toolkit.add_template_directory(config, "templates")
+   # -> 
+   p.toolkit.add_template_directory(config, "../templates")
+   ```
+3. Remove the version-dependent code from the original plugin(`IMapper`/`IBlueprint`)
+4. Create `ckanext/ext/plugin/flask_plugin.py` and `ckanext/ext/plugin/pylons_plugin.py`. Each of those files contains version-specific plugin-mixin(just ordinary CKAN plugin). In our case, `flask_plugin` adds new routes via blueprint, and `pytlons_plugin` is doing it via before_map from IMapper.
+5. Depending on current CKAN version, import one of the sub-plugins into main plugin 
+   ```python
+   try:
+       tk.requires_ckan_version("2.9")
+   except CkanVersionException:
+       from ckanext.ext.plugin.pylons_plugin import MixinPlugin
+   else:
+       from ckanext.ext.plugin.flask_plugin import MixinPlugin
+   ```
+6. Add version-specific plugin as a mixin to the main plugin class
+   ```python
+   class MyPlugin(MixinPlugin, p.SingletonPlugin):
+     ...
+   ```
+7. If plugin registers CLI commands, add `ckanext/ext/cli.py` with relevant logic. 
+
+   Follow  #5112  as manual for registering CLI commands.
+8. Create `webassets.yml` for resources **(there is no documentation for `webassets` yet:( )**
+  
+   Basically, there are two main cases here. If you were not using `resource.config`, you probably have some files, like `ckanext/ext/fanstatic/script.js` and `ckanext/ext/fanstatic/style.css`. If you are registering fanstatic directories, those files are included inside `base.html`(or any other template) as following:
+   ```
+   {% block scripts %}
+     {{ super() }}
+     {% resource 'ckanext-ext/script.js' %}
+   {% endblock scripts %}
+   {% block styles %}
+     {{ super() }}
+     {% resource 'ckanext-ext/style.css' %}
+   {% endblock styles %}
+   ```
+  
+   Instead, you need to create `ckanext/ext/fanstatic/webassets.yml` with the following content:
+   ```yaml
+   ext_script:  # name of the asset
+     filters: rjsmin # preprocessor for files. Optional
+     output: ckanext-ext/extension.js  # actual path, where the generated file will be stored
+     contents: # list of files that are included in the asset
+       - script.js
+   ext_style:  # name of asset
+     output: ckanext-ext/extension.css  # actual path, where generated file will be stored
+     contents: # list of files that are included into asset
+       - style.css
+   ```
+   And include those assets into the template:
+   ```
+   {% block scripts %}
+     {{ super() }}
+     {% asset 'ckanext-ext/ext_script' %}
+   {% endblock scripts %}
+   {% block styles %}
+     {{ super() }}
+     {% asset 'ckanext-ext/ext_style' %}
+   {% endblock styles %}
+   ```
+
+   Make sure, that you've created separate groups for js and CSS files - currently, it's not possible to create an asset(bundle) that contains both types. It becomes more relevant if you've used `resource.config`. In this case, it's probably can look like:
+   ```
+   [groups]
+   ext = script.js
+         style.css
+   ```
+   And inside the template:
+   ```
+   {% block scripts %}
+     {{ super() }}
+     {% resource 'ckanext-ext/ext' %}
+   {% endblock scripts %}
+   ```
+
+   In the case of `fanstatic`, it was possible to mix CSS and js into a single asset(named `ext`). For `webassets` you have to split those files into two independent groups(`ext_script` and `ext_style`). So, after migration from `resource.config` to the `webassets.yml`, you'll still have to update template:
+   ```
+   {% block scripts %}
+     {{ super() }}
+     {% asset 'ckanext-ext/ext_script' %}
+   {% endblock scripts %}
+   {% block styles %}
+     {{ super() }}
+     {% asset 'ckanext-ext/ext_style' %}
+   {% endblock styles %}
+   ```
+9. Optionally. Create pylons/flask subfolders for templates. Or, at least, make sure you are not using any global variables(especially `c`) in templates and use correct url_for arguments(controller-action for <2.8, and dot-named routes for newer CKAN versions). 
+
+  You are likely will receive an error in CKAN <2.9, if you are using an `asset` tag, as it wasn't registered yet. This can be solved via creating separate snippets for fanstatic's resource (`ckanext/ext/templates/ext/snippets/ext_resource.html` and `ckanext/ext/templates/ext/snippets/ext_asset.html`) and then including one of those files depending on CKAN version:
+   ```
+   {% block scripts %}
+      {% set type = 'asset' if h.ckan_version() > '2.9' else 'resource' %}
+      {% include 'ext/snippets/ext_' ~ type ~ '.html' %}
+   {% endblock scripts %}
+   ```
+10. Replace `paste.deploy.converters` and `paste.config` with `ckan.plugins.toolkit`
+
+    Actually, you can leave `paste` inside `pylons_plugin.py` if it will be imported only for CKAN <= 2.8
+
+11. Futurize code! (`pip install future; futurize ckanext -w`)
+
+    Not sure about this step, but extensions should work well with different versions of CKAN and python, so using `if` + `six` may be too cumbersome and there will be more chances to miss something. In addition, it(theoretically) will be much easier to make clean-up for the future, when the extension's maintainer decides to drop Python2 support.
