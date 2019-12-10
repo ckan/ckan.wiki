@@ -21,7 +21,7 @@
    p.toolkit.add_template_directory(config, "../templates")
    ```
 3. Remove the version-dependent code from the original plugin(`IMapper`/`IBlueprint`)
-4. Create `ckanext/ext/plugin/flask_plugin.py` and `ckanext/ext/plugin/pylons_plugin.py`. Each of those files contains version-specific plugin-mixin(just ordinary CKAN plugin). In our case, `flask_plugin` adds new routes via blueprint, and `pytlons_plugin` is doing it via before_map from IMapper.
+4. Create `ckanext/ext/plugin/flask_plugin.py` and `ckanext/ext/plugin/pylons_plugin.py`. Each of those files contains version-specific plugin-mixin(just ordinary CKAN plugin). In our case, `flask_plugin` adds new routes via blueprint, and `pylons_plugin` is doing it via before_map from IMapper.
 5. Depending on current CKAN version, import one of the sub-plugins into main plugin 
    ```python
    try:
@@ -38,7 +38,7 @@
    ```
 7. If plugin registers CLI commands, add `ckanext/ext/cli.py` with relevant logic. 
 
-   Follow  #5112  as manual for registering CLI commands.
+   Follow  [#5112](https://github.com/ckan/ckan/wiki/Migration-guide-for-extensions/_edit)  as manual for registering CLI commands.
 8. Create `webassets.yml` for resources **(there is no documentation for `webassets` yet:( )**
   
    Basically, there are two main cases here. If you were not using `resource.config`, you probably have some files, like `ckanext/ext/fanstatic/script.js` and `ckanext/ext/fanstatic/style.css`. If you are registering fanstatic directories, those files are included inside `base.html`(or any other template) as following:
