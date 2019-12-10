@@ -104,13 +104,21 @@
    ```
 9. Optionally. Create pylons/flask subfolders for templates. Or, at least, make sure you are not using any global variables(especially `c`) in templates and use correct url_for arguments(controller-action for <2.8, and dot-named routes for newer CKAN versions). 
 
-  You are likely will receive an error in CKAN <2.9, if you are using an `asset` tag, as it wasn't registered yet. This can be solved via creating separate snippets for fanstatic's resource (`ckanext/ext/templates/ext/snippets/ext_resource.html` and `ckanext/ext/templates/ext/snippets/ext_asset.html`) and then including one of those files depending on CKAN version:
-   ```
-   {% block scripts %}
-      {% set type = 'asset' if h.ckan_version() > '2.9' else 'resource' %}
-      {% include 'ext/snippets/ext_' ~ type ~ '.html' %}
-   {% endblock scripts %}
-   ```
+   * You are likely will receive an error in CKAN <2.9, if you are using an `asset` tag, as it wasn't registered yet. This can be solved via creating separate snippets for fanstatic's resource (`ckanext/ext/templates/ext/snippets/ext_resource.html` and `ckanext/ext/templates/ext/snippets/ext_asset.html`) and then including one of those files depending on CKAN version:
+     ```
+     {% block scripts %}
+        {% set type = 'asset' if h.ckan_version() > '2.9' else 'resource' %}
+        {% include 'ext/snippets/ext_' ~ type ~ '.html' %}
+     {% endblock scripts %}
+     ```
+   * `package` controller was divided into `dataset` and `resource` blueprints. Update `link_for` and `url_for`:
+     ```
+     {# BEFORE #}
+     {% link_for _('Datasets'), controller='package', action='search' %}
+     {# AFTER #}
+     {% link_for _('Datasets'), controller='dataset' if h.ckan_version() > '2.9' else 'package', action='search' %}
+     ```
+   
 10. Replace `paste.deploy.converters` and `paste.config` with `ckan.plugins.toolkit`
 
     Actually, you can leave `paste` inside `pylons_plugin.py` if it will be imported only for CKAN <= 2.8
