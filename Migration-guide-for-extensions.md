@@ -1,12 +1,24 @@
 *Note*: this page is a work in progress, it will get updated as the migration progresses
 
-***
-
 ## Contents
-* [Step-by-step workflow](#step-by-step-workflow)
+* [Modernization](#modernization)
+* [Python 3 preparation](#step-by-step-workflow)
 
+## Modernization
 
-## Step-by-step workflow
+Even before you think about Python 3, there are often plenty of things to modernize in your extension, which can be done on Python 2 and CKAN 2.8:
+
+* If you have any controllers (pylons), they need converting to IBlueprint.
+* Travis CI should run tests on CKAN 2.6, 2.7, 2.8 (last three releases) and master. Perhaps the easiest thing is to compare your travis setup to a modern extension e.g. [ckanext-xloader](https://github.com/ckan/ckanext-xloader).
+
+It's worth testing and releasing these modernizations before moving onto Python 3 work.
+
+## Python 3 preparation
+
+These are things we know need to change to run on Python 3 (with the forthcoming CKAN 2.9 release). But we don't think they are sufficient - to test the actual functionality of course we need to wait until core CKAN runs Python 3.
+
+Ensure python2 compatibility throughout.
+
 1. Create a separate WIP branch(`py3`, `next`, `future`, etc.)
    
    While CKAN itself uses the `master` branch as dev and new releases turn into branches at some point, it seems that the community expects `master` branch of extensions to be stable. Nobody wants to get CKAN broken by doing `git pull origin master` from the extension folder, so don't put unstable code into the `master` branch.
@@ -126,3 +138,6 @@
 11. Futurize code! (`pip install future; futurize ckanext -w`)
 
     Not sure about this step, but extensions should work well with different versions of CKAN and python, so using `if` + `six` may be too cumbersome and there will be more chances to miss something. In addition, it(theoretically) will be much easier to make clean-up for the future, when the extension's maintainer decides to drop Python2 support.
+
+TODO when when core runs py3:
+* Travis to run tests on python3
