@@ -52,7 +52,20 @@ Ensure python2 compatibility throughout.
    ```
 7. If plugin registers CLI commands, add `ckanext/ext/cli.py` with relevant logic. 
 
-   Follow  [#5112](https://github.com/ckan/ckan/wiki/Migration-guide-for-extensions/_edit)  as manual for registering CLI commands.
+   CKAN is using [Click](https://click.palletsprojects.com/en/7.x/) for CLI commands. One can integrate new command into existing ecosystem via `IClick` interface:
+
+   ```python
+   class ExtPlugin(p.SingletonPlugin)
+            p.implements(p.IClick)
+            # IClick
+            def get_commands(self):
+                """Call me via: `ckan hello`"""
+                import click
+                @click.command()
+                def hello():
+                    click.echo('Hello, World!')
+                return [hello]
+   ```
 8. Create `webassets.yml` for resources **(there is no documentation for `webassets` yet:( )**
   
    Basically, there are two main cases here. If you were not using `resource.config`, you probably have some files, like `ckanext/ext/fanstatic/script.js` and `ckanext/ext/fanstatic/style.css`. If you are registering fanstatic directories, those files are included inside `base.html`(or any other template) as following:
