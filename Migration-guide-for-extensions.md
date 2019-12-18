@@ -52,7 +52,7 @@ Ensure python2 compatibility throughout.
    ```
 7. If plugin registers CLI commands, add `ckanext/ext/cli.py` with relevant logic. 
 
-   CKAN is using [Click](https://click.palletsprojects.com/en/7.x/) for CLI commands. One can integrate new command into existing ecosystem via `IClick` interface:
+   CKAN is using [Click](https://click.palletsprojects.com/en/7.x/) for CLI commands. One can integrate new command into existing ecosystem via `IClick` interface (new in CKAN 2.9):
 
    ```python
    class ExtPlugin(p.SingletonPlugin)
