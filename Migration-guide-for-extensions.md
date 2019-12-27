@@ -10,8 +10,12 @@ This describes migrating CKAN extensions to Python 3, to be paired with the fort
 
 Even before you think about Python 3, there are often plenty of things to modernize in your extension, which can be done on Python 2 and CKAN 2.8:
 
-* If your extension has any controllers (pylons), they need converting to IBlueprint.
-* Travis CI should run tests on CKAN 2.6, 2.7, 2.8 (last three releases) and master. Perhaps the easiest thing is to compare your travis setup to a modern extension e.g. [ckanext-xloader](https://github.com/ckan/ckanext-xloader).
+* If your extension has any controllers (`IMapper` + `BaseController`), they need converting to blueprints (`IBlueprint`).
+* Travis CI updated (compare with, for example [ckanext-xloader](https://github.com/ckan/ckanext-xloader) ). CI should:
+    * run tests on CKAN 2.6, 2.7, 2.8 (last three releases) and master
+    * run Flake 8 tests that will flag any basic Python 3 compatibility issues
+* Check if any extension requirement is Python 2 only. Replace if so.
+* All imports through the ckan.plugins.toolkit. Use [ckantoolkit](https://github.com/ckan/ckantoolkit) if necessary.
 
 Once you've done these modernizations, it's a good moment to test, merge and release them, before moving onto Python 3 work. This benefits us in the lean tradition of small batch sizes bringing forward downstream work and users finding any issues as early as possible.
 
