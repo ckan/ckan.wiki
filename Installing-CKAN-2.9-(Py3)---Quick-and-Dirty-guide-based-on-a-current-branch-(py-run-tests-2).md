@@ -1,4 +1,4 @@
-## ### Based on fresh Ubuntu 16.04 VM with no previous CKAN installation
+### Based on fresh Ubuntu 16.04 VM with no previous CKAN installation
 
 ### **Package Install**
 
