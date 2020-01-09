@@ -24,12 +24,17 @@ pip install --upgrade pip
 ### **download repo source**
 
 sudo git clone -b py3-run-tests-2 https://github.com/DataShades/ckan.git /usr/lib/ckan/default/src/ckan
-(repository: https://github.com/DataShades/ckan.git)
- branch: py-run-tests-2
+
+repository: https://github.com/DataShades/ckan.git
+ 
+branch: py-run-tests-2
 
 ### **install source**
 
-cd /usr/lib/ckan/default/src/ckan; PATH=.:${PATH}
+cd /usr/lib/ckan/default/src/ckan; 
+
+PATH=.:${PATH}
+
 sudo /usr/lib/ckan/default//bin/python setup.py develop
 
 ### **install requirements**
