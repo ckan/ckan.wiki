@@ -159,10 +159,17 @@ Ensure python2 compatibility throughout.
     Remove imports of `nose.tools`
     Add: `import pytest`
 
-    Prefix test classes or methods with these things:
+    Common things can be done with these decorators, added to test classes or methods:
     ```
-    @pytest.mark.usefixtures(u"reset_env")  # instead of calling helpers.reset_db() or model.repo.rebuild_db()
-    @pytest.mark.ckan_config("ckan.plugins", "test_feed_plugin")  # instead of plugins.load() /unload)
+    @pytest.mark.usefixtures(u"clean_db")  # instead of calling helpers.reset_db() or model.repo.rebuild_db()
+    @pytest.mark.usefixtures(u"clean_index")  # instead of search.clear_all()
+    @pytest.mark.usefixtures(u"reset_env")  # if you set any environment variables
+    ```
+
+    If you need a plugin, you need these two decorators:
+    ```
+    @pytest.mark.ckan_config("ckan.plugins", "test_feed_plugin")  # instead of plugins.load() /unload
+    @pytest.mark.usefixtures("with_plugins")
     ```
 
     Creating fixtures:
