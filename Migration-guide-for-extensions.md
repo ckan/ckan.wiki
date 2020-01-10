@@ -154,7 +154,46 @@ Ensure python2 compatibility throughout.
 
     Actually, you can leave `paste` inside `pylons_plugin.py` if it will be imported only for CKAN <= 2.8
 
-11. Futurize code! (`pip install future; futurize ckanext -w`)
+11. Change `nose` to pytest - (related [PR](https://github.com/ckan/ckan/pull/4996)).
+
+    Remove imports of `nose.tools`
+    Add: `import pytest`
+
+    Prefix test classes or methods with these things:
+    ```
+    @pytest.mark.usefixtures(u"reset_env")  # instead of calling helpers.reset_db() or model.repo.rebuild_db()
+    @pytest.mark.ckan_config("ckan.plugins", "test_feed_plugin")  # instead of plugins.load() /unload)
+    ```
+
+    Creating fixtures:
+    ```
+    @classmethod
+    def setup_class(self):
+        ... 
+
+    ->
+
+    @pytest.fixture(autouse=True)
+        setup_test_search_index()
+    def initial_data(self, clean_db, clean_index):
+        ...
+    ``` 
+
+    Asserts:
+    ```
+    assert_equal(x, y) -> assert x == y
+    eq_(x, y)          -> assert x == y
+    assert_in(x, y)    -> assert x in y
+
+    assert_raises(exc, func, *args)     -> with pytest.raises(exc):
+                                               func(*args)
+
+    with assert_raises(exc) as cm:      -> with pytest.raises(RuntimeError) as excinfo:
+       func(*args)                             func(*args)
+    assert 'error msg' in cm.exception     assert 'error msg' in str(excinfo.value)
+    ```
+
+12. Futurize code! (`pip install future; futurize ckanext -w`)
 
     Not sure about this step, but extensions should work well with different versions of CKAN and python, so using `if` + `six` may be too cumbersome and there will be more chances to miss something. In addition, it(theoretically) will be much easier to make clean-up for the future, when the extension's maintainer decides to drop Python2 support.
 
