@@ -10,11 +10,11 @@ This describes migrating CKAN extensions to Python 3, to be paired with the fort
 
 Even before you think about Python 3, there are often plenty of things to modernize in your extension, which can be done on Python 2 and CKAN 2.8:
 
-* If your extension has any controllers (`IMapper` + `BaseController`), they need converting to blueprints (`IBlueprint`).
+* If your extension has any controllers (`IMapper` + `BaseController`), they need converting to blueprints (`IBlueprint`). (They will still work in CKAN 2.9, but not 3.0)
 * Travis CI updated (compare with, for example [ckanext-xloader](https://github.com/ckan/ckanext-xloader) ). CI should:
     * run tests on CKAN 2.6, 2.7, 2.8 (last three releases) and master
     * run Flake 8 tests that will flag any basic Python 3 compatibility issues
-* Check if any extension requirement is Python 2 only. Replace if so.
+* Check if any extension dependency is Python 2 only. Replace if so.
 * All imports through the ckan.plugins.toolkit. Use [ckantoolkit](https://github.com/ckan/ckantoolkit) if necessary.
 
 Once you've done these modernizations, it's a good moment to test, merge and release them, before moving onto Python 3 work. This benefits us in the lean tradition of small batch sizes bringing forward downstream work and users finding any issues as early as possible.
@@ -23,9 +23,9 @@ Once you've done these modernizations, it's a good moment to test, merge and rel
 
 These are things we know need to change to run on Python 3 (with the forthcoming CKAN 2.9 release). But we don't think they are sufficient - to test the actual functionality of course we need to wait until core CKAN runs Python 3.
 
-Ensure python2 compatibility throughout.
+Aim to keep Python 2 compatibility as well, for existing CKAN 2.8 users have a smoother upgrade path.
 
-1. Create a separate WIP branch(`py3`, `next`, `future`, etc.)
+1. Create a separate WIP branch (e.g. call it `py3`)
    
    While CKAN itself uses the `master` branch as dev and new releases turn into branches at some point, it seems that the community expects `master` branch of extensions to be stable. Nobody wants to get CKAN broken by doing `git pull origin master` from the extension folder, so don't put unstable code into the `master` branch.
 
@@ -39,7 +39,7 @@ Ensure python2 compatibility throughout.
    p.toolkit.add_template_directory(config, "../templates")
    ```
 3. Remove the version-dependent code from the original plugin(`IMapper`/`IBlueprint`)
-4. Create `ckanext/ext/plugin/flask_plugin.py` and `ckanext/ext/plugin/pylons_plugin.py`. Each of those files contains version-specific plugin-mixin(just ordinary CKAN plugin). In our case, `flask_plugin` adds new routes via blueprint, and `pylons_plugin` is doing it via before_map from IMapper.
+4. Create `ckanext/ext/plugin/flask_plugin.py` and `ckanext/ext/plugin/pylons_plugin.py`. Each of those files contains version-specific plugin-mixin (just ordinary CKAN plugin). In our case, `flask_plugin` adds new routes via blueprint, and `pylons_plugin` is doing it via before_map from IMapper.
 5. Depending on current CKAN version, import one of the sub-plugins into main plugin 
    ```python
    try:
