@@ -45,7 +45,7 @@ sudo apt-get update
 cd /usr/lib/ckan/default/src/ckan
 pip install -e .
 python setup.py develop
-# And in development.ini set:
+# And in ckan.ini set:
 ckan.site_url = http://192.168.33.60:5000
 # Test SOLR from your VM:
 curl http://localhost:8983/solr/
@@ -58,7 +58,7 @@ echo . /usr/lib/ckan/default/bin/activate >> ~/.bashrc
 # Convenience to start in the source directory by default
 echo cd /vagrant/src/ckan >> ~/.bashrc
 # Convenience to default --config value for paster commands
-echo export CKAN_INI=/etc/ckan/default/development.ini >> ~/.bashrc
+echo export CKAN_INI=/etc/ckan/default/ckan.ini >> ~/.bashrc
 # Convenience to stop nosetests outputting reams of unnecessary logging
 echo export NOSE_NOLOGCAPTURE=1 >> ~/.bashrc
 ```
@@ -78,6 +78,6 @@ sudo service jetty restart
 
 # Tips
 
-The CKAN source is accessed from your host machine in the 'src' directory you created at the start, so you can edit it using your normal editor and use git etc. You can also easily access development.ini in 'etc'.
+The CKAN source is accessed from your host machine in the 'src' directory you created at the start, so you can edit it using your normal editor and use git etc. You can also easily access ckan.ini in 'etc'.
 
 When you run `paster serve --reload` it serves it on port 5000 in the VM, which is forwarded to 6050 on your host machine, so use your normal browser on: http://localhost:6050/ . Alternatively you can use the private IP address: http://192.168.33.60:5000/ however I find that it stops working occasionally. And likewise if you deploy apache & nginx you can access it on http://localhost:6080/ or http://192.168.33.60/
