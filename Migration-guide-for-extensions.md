@@ -156,10 +156,6 @@ Aim to keep Python 2 compatibility as well, for existing CKAN 2.8 users have a s
 
 11. Change `nose` to pytest - (related [PR](https://github.com/ckan/ckan/pull/4996)).
 
-    NB I'm don't think we can run the same test code under both nose and pytest, so I suggest we have two sets of tests in a repo, to maintain compatibility with older CKAN versions, at least for a short period:
-      * `ckanext/myextension/tests-py2` - python 2 tests for nose (need to specify this in travis-run.sh)
-      * `ckanext/myextension/tests` - python 3 tests for pytest
-
     Remove imports of `nose.tools`
     Add: `import pytest`
 
