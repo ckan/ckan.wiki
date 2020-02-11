@@ -147,3 +147,9 @@ or
     sudo service solr restart
 
 Check there are no errors when you browse: http://localhost:8983/solr/#/ckan
+
+### Config ini file
+
+Make sure your `solr_url` in development.ini or production.ini is is pointing to:
+
+    solr_url = http://127.0.0.1:8983/solr/ckan
