@@ -53,7 +53,7 @@ ckan.site_url = http://192.168.33.60:5000
 #   Step 5 - Instead of this step, install SOLR 6 (without jetty) using these instructions:
 https://github.com/ckan/ckan/wiki/Install-and-use-Solr-6.5-with-CKAN
 # Test SOLR from your VM:
-curl http://localhost:8983/solr/
+curl http://localhost:8983/solr/ckan
 # Now complete the rest of the CKAN 'install from source' instructions
 ```
 Once 'paster serve' is running, try it in your host browser:
@@ -79,7 +79,11 @@ SearchIndexError: Solr returned an error: (u'Solr responded with an error (HTTP 
 ```
 This is solved by restarting it:
 ```
-sudo service jetty restart
+sudo service solr restart
+```
+or if you are using jetty:
+```
+sudo service jetty9 restart
 ```
 
 # Tips
