@@ -156,6 +156,14 @@ Aim to keep Python 2 compatibility as well, for existing CKAN 2.8 users have a s
 
 11. Change `nose` to pytest - (related [PR](https://github.com/ckan/ckan/pull/4996)).
 
+    To continue testing under CKAN 2.8 and earlier (for at least a few months), and since that needs nose instead of pytest, copy the existing tests into a 'nose' sub-directory:
+
+        mkdir ckanext/xloader/tests/nose
+        cp ./ckanext/xloader/tests/* ./ckanext/xloader/tests/nose/
+        git add ckanext/xloader/tests/nose/*
+
+    You may wish to follow the Travis set-up done here: https://github.com/ckan/ckanext-dcat/pull/173/files
+
     Remove imports of `nose.tools`
     Add: `import pytest`
 
@@ -184,7 +192,21 @@ Aim to keep Python 2 compatibility as well, for existing CKAN 2.8 users have a s
         setup_test_search_index()
     def initial_data(self, clean_db, clean_index):
         ...
-    ``` 
+    ```
+
+    Mocking actions:
+    ```
+    @helpers.mock_action("datapusher_submit")
+    def test_submit(mock_datapusher_submit):
+        assert not mock_datapusher_submit.called
+    
+    ->
+    
+    def test_submit(monkeypatch):
+        func = mock.Mock()
+        monkeypatch.setitem(_actions, 'datapusher_submit', func)
+        func.assert_not_called()
+    ```
 
     Asserts:
     ```
