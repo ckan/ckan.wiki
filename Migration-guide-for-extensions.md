@@ -201,7 +201,9 @@ Aim to keep Python 2 compatibility as well, for existing CKAN 2.8 users have a s
         assert not mock_datapusher_submit.called
     
     ->
-    
+
+    from ckan.logic import _actions
+
     def test_submit(monkeypatch):
         func = mock.Mock()
         monkeypatch.setitem(_actions, 'datapusher_submit', func)
