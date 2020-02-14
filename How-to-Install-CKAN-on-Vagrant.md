@@ -6,7 +6,7 @@ This is the setup that I use, as a long-time core contributor to CKAN, running m
 
 This config provides 'synced folders' so that you can edit the source code of CKAN (and any extensions) using your host machine's normal text editor, rather than the extra trouble of editing via ssh.
 
-Distribution: these instructions are for Xenial 16.04, but you can easily adapt it for other base boxes. I've also tested it on Trusty 14.04. There is an issue currently getting SOLR started on Ubuntu Bionic 18.04.
+Distribution: these instructions are for Ubuntu Bionic 18.04, but you can easily adapt it for other base boxes. I've also tested it on Trusty 14.04 and Xenial 16.04 and for these you can follow the normal ckan SOLR install instructions using solr-jetty package.
 
 CKAN version: these instructions are for CKAN master (i.e. latest bleeding edge), but you can easily use 'git checkout' after the clone to use another branch. I've tested this on CKAN 2.8.2, 2.7.2 and 2.6.2.
 
@@ -22,7 +22,7 @@ mkdir etc src
 cd src
 git clone https://github.com/ckan/ckan.git  # or git@github.com:ckan/ckan.git if you have ckan write permission
 cd ..
-vagrant init ubuntu/xenial64    # or choose another distro e.g. ubuntu/bionic64
+vagrant init ubuntu/bionic64    # or choose another distro e.g. ubuntu/xenial64
 vim Vagrantfile  # and insert these lines after "Vagrant.configure("2") do |config|"
   config.vm.network "forwarded_port", guest: 80, host: 6080
   config.vm.network "forwarded_port", guest: 5000, host: 6050
@@ -40,15 +40,21 @@ Now the guest box is running. Let's ssh into it and set it up:
 vagrant ssh
 sudo apt-get update
 # Follow http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html
-# BUT don't do step 2c: pip install -e 'git+https://github.com/ckan/ckan.git#egg=ckan'
-# because you already have CKAN source. Instead do this:
+# BUT there are changes to steps 1, 2c and 5 - see below
+#   Step 1 - don't install solr-jetty. If necessary, uninstall like this:
+sudo apt-get remove solr-jetty jetty9
+#   Step 2c - don't do: pip install -e 'git+https://github.com/ckan/ckan.git#egg=ckan'
+#             because you already have CKAN source. Instead do this:
 cd /usr/lib/ckan/default/src/ckan
 pip install -e .
 python setup.py develop
 # And in ckan.ini set:
 ckan.site_url = http://192.168.33.60:5000
+#   Step 5 - Instead of this step, install SOLR 6 (without jetty) using these instructions:
+https://github.com/ckan/ckan/wiki/Install-and-use-Solr-6.5-with-CKAN
 # Test SOLR from your VM:
 curl http://localhost:8983/solr/
+# Now complete the rest of the CKAN 'install from source' instructions
 ```
 Once 'paster serve' is running, try it in your host browser:
 <http://192.168.33.60:5000/>
