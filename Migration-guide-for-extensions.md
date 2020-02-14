@@ -162,6 +162,8 @@ Aim to keep Python 2 compatibility as well, for existing CKAN 2.8 users have a s
         cp ./ckanext/xloader/tests/* ./ckanext/xloader/tests/nose/
         git add ckanext/xloader/tests/nose/*
 
+    Add file conftest.py so that pytest's ``--ckan-ini`` option works in your extension e.g. https://github.com/ckan/ckanext-dcat/blob/c1af554f048a28077aa1364a2edf4401793bea97/conftest.py
+
     You may wish to follow the Travis set-up done here: https://github.com/ckan/ckanext-dcat/pull/173/files
 
     Remove imports of `nose.tools`
