@@ -26,12 +26,12 @@ Download the package from the web and put it somewhere in your file-system, we a
     wget https://archive.apache.org/dist/lucene/solr/6.5.1/solr-6.5.1.tgz
 
 
-when the download is finished, unzip the package and go to the `bin` directory
+When the download is finished, unzip the package and go to the `bin` directory
 
     unzip solr-6.5.1.tgz
     cd solr-6.5.1/bin
 
-as `root`, we need to create the install directory and execute the file `install_solr_service.sh`. This script accepts arguments if we need to install the daemon to listen ad different port or with another user. 
+SOLR has an install script: `install_solr_service.sh` which copies the files to `/opt/solr-6.5.1`, creates a symlink to it from `/opt/solr`, creates the 'solr' user, installs it as a service (puts the init script under `/etc/init.d/solr`) and runs this service in the background, listening on port 8983. You can supply options to change from these defaults:
 
     Usage: install_solr_service.sh path_to_solr_distribution_archive OPTIONS
     
@@ -54,14 +54,9 @@ as `root`, we need to create the install directory and execute the file `install
     
      NOTE: Must be run as the root user
     
+To accept the defaults, simple do:
 
-If we want to install everything to `/opt/solr`
-   
     sudo install_solr_service.sh ../../solr-6.5.1.tgz
-
-note that we use the `.tgz` file as argument to the script, change the path if you need.
-
-Now the script installs the binaries under `/opt/solr`, it puts the init script under `/etc/init.d/solr` and eventually create the `solr` user.
 
 Check it started ok:
 
@@ -70,9 +65,6 @@ Check it started ok:
            Loaded: loaded (/etc/init.d/solr; generated)
            Active: active (exited) since Fri 2020-02-07 11:36:20 UTC; 20s ago
              Docs: man:systemd-sysv-generator(8)
-          Process: 8964 ExecStop=/etc/init.d/solr stop (code=exited, status=1/FAILURE)
-          Process: 9035 ExecStart=/etc/init.d/solr start (code=exited, status=0/SUCCESS)
-
 
 # Create and configure the core
 
@@ -147,6 +139,54 @@ or
     sudo service solr restart
 
 Check there are no errors when you browse: http://localhost:8983/solr/#/ckan
+
+In addition you can ask it to list the cores from the command-line:
+
+```
+curl -s http://localhost:8983/solr/admin/cores?action=STATUS |     python -c 'import sys;import xml.dom.minidom;s=sys.stdin.read();print(xml.dom.minidom.parseString(s).toprettyxml())'
+<?xml version="1.0" ?>
+<response>
+
+
+	<lst name="responseHeader">
+		<int name="status">0</int>
+		<int name="QTime">0</int>
+	</lst>
+	<lst name="initFailures"/>
+	<lst name="status">
+		<lst name="ckan">
+			<str name="name">ckan</str>
+			<str name="instanceDir">/var/solr/data/ckan</str>
+			<str name="dataDir">/var/solr/data/ckan/data/</str>
+			<str name="config">solrconfig.xml</str>
+			<str name="schema">schema.xml</str>
+			<date name="startTime">2020-02-21T10:32:06.953Z</date>
+			<long name="uptime">17615792</long>
+			<lst name="index">
+				<int name="numDocs">1</int>
+				<int name="maxDoc">1</int>
+				<int name="deletedDocs">0</int>
+				<long name="indexHeapUsageBytes">-1</long>
+				<long name="version">2736</long>
+				<int name="segmentCount">1</int>
+				<bool name="current">true</bool>
+				<bool name="hasDeletions">false</bool>
+				<str name="directory">org.apache.lucene.store.NRTCachingDirectory:NRTCachingDirectory(MMapDirectory@/var/solr/data/ckan/data/index lockFactory=org.apache.lucene.store.NativeFSLockFactory@5780f666; maxCacheMB=48.0 maxMergeSizeMB=4.0)</str>
+				<str name="segmentsFile">segments_di</str>
+				<long name="segmentsFileSizeInBytes">167</long>
+				<lst name="userData">
+					<str name="commitTimeMSec">1582295752835</str>
+				</lst>
+				<date name="lastModified">2020-02-21T14:35:52.835Z</date>
+				<long name="sizeInBytes">10402</long>
+				<str name="size">10.16 KB</str>
+			</lst>
+		</lst>
+	</lst>
+
+
+</response>
+```
 
 ### Config ini file
 
