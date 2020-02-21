@@ -167,8 +167,21 @@ Aim to keep Python 2 compatibility as well, for existing CKAN 2.8 users have a s
 
     You may wish to follow the Travis set-up done here: https://github.com/ckan/ckanext-dcat/pull/173/files
 
-    Remove imports of `nose.tools`
-    Add: `import pytest`
+    Remove imports of `nose.tools`. Add: `import pytest`
+
+    Asserts:
+    ```
+    assert_equal(x, y) -> assert x == y
+    eq_(x, y)          -> assert x == y
+    assert_in(x, y)    -> assert x in y
+
+    assert_raises(exc, func, *args)     -> with pytest.raises(exc):
+                                               func(*args)
+
+    with assert_raises(exc) as cm:      -> with pytest.raises(RuntimeError) as excinfo:
+       func(*args)                             func(*args)
+    assert 'error msg' in cm.exception     assert 'error msg' in str(excinfo.value)
+    ```
 
     Common things can be done with these decorators, added to test classes or methods:
     ```
@@ -213,19 +226,6 @@ Aim to keep Python 2 compatibility as well, for existing CKAN 2.8 users have a s
         func.assert_not_called()
     ```
 
-    Asserts:
-    ```
-    assert_equal(x, y) -> assert x == y
-    eq_(x, y)          -> assert x == y
-    assert_in(x, y)    -> assert x in y
-
-    assert_raises(exc, func, *args)     -> with pytest.raises(exc):
-                                               func(*args)
-
-    with assert_raises(exc) as cm:      -> with pytest.raises(RuntimeError) as excinfo:
-       func(*args)                             func(*args)
-    assert 'error msg' in cm.exception     assert 'error msg' in str(excinfo.value)
-    ```
 
 12. Futurize code! (`pip install future; futurize ckanext -w`)
 
