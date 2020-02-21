@@ -16,6 +16,7 @@ Even before you think about Python 3, there are often plenty of things to modern
     * run Flake 8 tests that will flag any basic Python 3 compatibility issues
 * Check if any extension dependency is Python 2 only. Replace if so.
 * All imports through the ckan.plugins.toolkit. Use [ckantoolkit](https://github.com/ckan/ckantoolkit) if necessary.
+* Add to the README a [compatibility table](https://github.com/davidread/ckanext-downloadall#requirements), to be ultra clear about the status of the work to add CKAN 2.9 compatibility.
 
 Once you've done these modernizations, it's a good moment to test, merge and release them, before moving onto Python 3 work. This benefits us in the lean tradition of small batch sizes bringing forward downstream work and users finding any issues as early as possible.
 
