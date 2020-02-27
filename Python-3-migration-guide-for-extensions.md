@@ -71,7 +71,7 @@ Aim to keep Python 2 compatibility as well, for existing CKAN 2.8 users have a s
                     click.echo('Hello, World!')
                 return [hello]
    ```
-8. Create `webassets.yml` for resources **(there is no documentation for `webassets` yet:( )**
+8. Create `webassets.yml` for resources ([Documentation](https://github.com/ckan/ckan/wiki/Python-3-migration-guide-for-extensions)
   
    Basically, there are two main cases here. If you were not using `resource.config`, you probably have some files, like `ckanext/ext/fanstatic/script.js` and `ckanext/ext/fanstatic/style.css`. If you are registering fanstatic directories, those files are included inside `base.html`(or any other template) as following:
    ```
