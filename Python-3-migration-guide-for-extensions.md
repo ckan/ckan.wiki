@@ -3,35 +3,47 @@ This describes migrating CKAN extensions to Python 3, to be paired with the fort
 *Note*: this page is a work in progress, it will get updated as [CKAN 2.9 is completed](https://github.com/ckan/ckan/projects/3) and we pool info on getting extensions running. Please contribute.
 
 ## Contents
-* [Modernization](#modernization)
-* [Python 3 preparation](#step-by-step-workflow)
+- [Code modernization](#code-modernization)
+- [Python 3 preparation](#python-3-preparation)
+  * [Create a separate WIP branch](#create-a-separate-wip-branch)
+  * [Create mixin plugin implementations for Pylons / Flask](#create-mixin-plugin-implementations-for-pylons---flask)
+  * [Command line commands](#command-line-commands)
+  * [Web assets (JS and CSS)](#web-assets--js-and-css-)
+  * [Templates](#templates)
+  * [Test suite](#test-suite)
+  * [Running tests for Python 2 and 3 on Travis](#running-tests-for-python-2-and-3-on-travis)
+  * [Fix Python 3 issues / futurize code](#fix-python-3-issues---futurize-code)
 
-## Modernization
+## Code modernization
 
-Even before you think about Python 3, there are often plenty of things to modernize in your extension, which can be done on Python 2 and CKAN 2.8:
+Even before you starting the actual Python 3 update, there are often plenty of things to modernize in your extension, which can be done on Python 2 and CKAN 2.8:
 
 * If your extension has any controllers (`IMapper` + `BaseController`), they need converting to blueprints (`IBlueprint`). (They will still work in CKAN 2.9, but not 3.0)
+* Replace any imports like `paste.*` and `pylons.*` with `ckan.plugins.toolkit`. Use the toolkit whenever possible (or use [ckantoolkit](https://github.com/ckan/ckantoolkit) if the method or object is not on the core toolkit)
+* Check if any extension dependency is Python 2 only. Replace if so.
 * Travis CI updated (compare with, for example [ckanext-xloader](https://github.com/ckan/ckanext-xloader) ). CI should:
     * run tests on CKAN 2.6, 2.7, 2.8 (last three releases) and master
     * run Flake 8 tests that will flag any basic Python 3 compatibility issues
-* Check if any extension dependency is Python 2 only. Replace if so.
-* All imports through the ckan.plugins.toolkit. Use [ckantoolkit](https://github.com/ckan/ckantoolkit) if necessary.
 * Add to the README a [compatibility table](https://github.com/davidread/ckanext-downloadall#requirements), to be ultra clear about the status of the work to add CKAN 2.9 compatibility.
 
 Once you've done these modernizations, it's a good moment to test, merge and release them, before moving onto Python 3 work. This benefits us in the lean tradition of small batch sizes bringing forward downstream work and users finding any issues as early as possible.
 
 ## Python 3 preparation
 
-These are things we know need to change to run on Python 3 (with the forthcoming CKAN 2.9 release). But we don't think they are sufficient - to test the actual functionality of course we need to wait until core CKAN runs Python 3.
+These are things we know need to change to run on Python 3 (with the forthcoming CKAN 2.9 release). Remember that to ensure Python 3 compatibility the extension test suite should be run against it, so make sure to cover the last points here.
 
-Aim to keep Python 2 compatibility as well, for existing CKAN 2.8 users have a smoother upgrade path.
+Aim to keep Python 2 compatibility as well, so existing CKAN 2.8 users have a smoother upgrade path.
 
-1. Create a separate WIP branch (e.g. call it `py3`)
-   
-   While CKAN itself uses the `master` branch as dev and new releases turn into branches at some point, it seems that the community expects `master` branch of extensions to be stable. Nobody wants to get CKAN broken by doing `git pull origin master` from the extension folder, so don't put unstable code into the `master` branch.
+### Create a separate WIP branch
 
-2. Move `ckanext/ext/plugin.py` into the `ckanext/ext/plugin/__init__.py`. 
-   
+   For instance call it `py3`. While CKAN itself uses the `master` branch as dev and new releases turn into branches at some point, it seems that the community expects `master` branch of extensions to be stable. Nobody wants to get CKAN broken by doing `git pull origin master` from the extension folder, so don't put unstable code into the `master` branch.
+
+### Create mixin plugin implementations for Pylons / Flask
+
+The goal here is allow conditional loading of version-specific interfaces and methods depending on the CKAN version run. To achieve this, follow this process:
+
+1. Move `ckanext/ext/plugin.py` into the `ckanext/ext/plugin/__init__.py`. 
+
    This won't break anything, as the import path for the plugin won't be changed. Why you need this? Because you'll likely have some logic that should be conditionally applied based on CKAN/Python version. While you can just use `six.PY3` and `ckan.plugins.toolkit.requires_ckan_version`, you'll probably get lost in the woods of conditional imports, method calls, etc. Instead, I suggest to make main plugin(`__init__.py`) that contains all the shared logic and has only one conditional import - depending on the CKAN version, you'll import either `ckanext/ext/plugin/flask_plugin.py` or `ckanext/ext/plugin/pylons_plugin.py`, each of those sub-plugins contains only version-specific logic and imports. 
   But you need to update relative paths, as now file-tree has changed. enable `absolute_imports` for python modules, and check, whether you registering any new directories(templates, resources, translations). For example, you'll likely make following change: 
    ```python
@@ -39,9 +51,9 @@ Aim to keep Python 2 compatibility as well, for existing CKAN 2.8 users have a s
    # -> 
    p.toolkit.add_template_directory(config, "../templates")
    ```
-3. Remove the version-dependent code from the original plugin(`IMapper`/`IBlueprint`)
-4. Create `ckanext/ext/plugin/flask_plugin.py` and `ckanext/ext/plugin/pylons_plugin.py`. Each of those files contains version-specific plugin-mixin (just ordinary CKAN plugin). In our case, `flask_plugin` adds new routes via blueprint, and `pylons_plugin` is doing it via before_map from IMapper.
-5. Depending on current CKAN version, import one of the sub-plugins into main plugin 
+2. Remove the version-dependent code from the original plugin(`IMapper`/`IBlueprint`)
+3. Create `ckanext/ext/plugin/flask_plugin.py` and `ckanext/ext/plugin/pylons_plugin.py`. Each of those files contains version-specific plugin-mixin (just ordinary CKAN plugin). In our case, `flask_plugin` adds new routes via blueprint, and `pylons_plugin` is doing it via before_map from IMapper.
+4. Depending on current CKAN version, import one of the sub-plugins into main plugin 
    ```python
    try:
        tk.requires_ckan_version("2.9")
@@ -50,14 +62,17 @@ Aim to keep Python 2 compatibility as well, for existing CKAN 2.8 users have a s
    else:
        from ckanext.ext.plugin.flask_plugin import MixinPlugin
    ```
-6. Add version-specific plugin as a mixin to the main plugin class
+5. Add version-specific plugin as a mixin to the main plugin class
    ```python
    class MyPlugin(MixinPlugin, p.SingletonPlugin):
      ...
    ```
-7. If plugin registers CLI commands, add `ckanext/ext/cli.py` with relevant logic. 
+### Command line commands
 
-   CKAN is using [Click](https://click.palletsprojects.com/en/7.x/) for CLI commands. One can integrate new command into existing ecosystem via `IClick` interface (new in CKAN 2.9):
+
+If a plugin registers CLI commands, add `ckanext/ext/cli.py` with relevant logic. 
+
+CKAN>=2.9 uses [Click](https://click.palletsprojects.com/en/7.x/) for CLI commands. One can integrate new command into existing ecosystem via `IClick` interface (new in CKAN 2.9):
 
    ```python
    class ExtPlugin(p.SingletonPlugin)
@@ -71,9 +86,13 @@ Aim to keep Python 2 compatibility as well, for existing CKAN 2.8 users have a s
                     click.echo('Hello, World!')
                 return [hello]
    ```
-8. Create `webassets.yml` for resources ([Documentation](https://github.com/ckan/ckan/wiki/Python-3-migration-guide-for-extensions)
-  
-   Basically, there are two main cases here. If you were not using `resource.config`, you probably have some files, like `ckanext/ext/fanstatic/script.js` and `ckanext/ext/fanstatic/style.css`. If you are registering fanstatic directories, those files are included inside `base.html`(or any other template) as following:
+
+### Web assets (JS and CSS)
+
+Create `webassets.yml` for resources ([Documentation](https://github.com/ckan/ckan/wiki/Python-3-migration-guide-for-extensions)
+
+Basically, there are two main cases here. If you were not using `resource.config`, you probably have some files, like `ckanext/ext/fanstatic/script.js` and `ckanext/ext/fanstatic/style.css`. If you are registering fanstatic directories, those files are included inside `base.html`(or any other template) as following:
+
    ```
    {% block scripts %}
      {{ super() }}
@@ -84,7 +103,7 @@ Aim to keep Python 2 compatibility as well, for existing CKAN 2.8 users have a s
      {% resource 'ckanext-ext/style.css' %}
    {% endblock styles %}
    ```
-  
+
    Instead, you need to create `ckanext/ext/fanstatic/webassets.yml` with the following content:
    ```yaml
    ext_script:  # name of the asset
@@ -134,16 +153,22 @@ Aim to keep Python 2 compatibility as well, for existing CKAN 2.8 users have a s
      {% asset 'ckanext-ext/ext_style' %}
    {% endblock styles %}
    ```
-9. Optionally. Create pylons/flask subfolders for templates. Or, at least, make sure you are not using any global variables(especially `c`) in templates and use correct url_for arguments(controller-action for <2.8, and dot-named routes for newer CKAN versions). 
 
-   * You are likely will receive an error in CKAN <2.9, if you are using an `asset` tag, as it wasn't registered yet. This can be solved via creating separate snippets for fanstatic's resource (`ckanext/ext/templates/ext/snippets/ext_resource.html` and `ckanext/ext/templates/ext/snippets/ext_asset.html`) and then including one of those files depending on CKAN version:
+### Templates
+
+   Optionally, create pylons/flask subfolders for templates if necessary. Or, at least, make sure you are not using any global variables(especially `c`) in templates and use correct url_for arguments (controller-action for <=2.8, and dot-named routes for newer CKAN versions). 
+
+You will receive an error in CKAN <2.9, if you are using an `asset` tag, as it wasn't registered yet. This can be solved via creating separate snippets for fanstatic's resource (`ckanext/ext/templates/ext/snippets/ext_resource.html` and `ckanext/ext/templates/ext/snippets/ext_asset.html`) and then including one of those files depending on CKAN version:
+
      ```
      {% block scripts %}
         {% set type = 'asset' if h.ckan_version() > '2.9' else 'resource' %}
         {% include 'ext/snippets/ext_' ~ type ~ '.html' %}
      {% endblock scripts %}
      ```
-   * `package` controller was divided into `dataset` and `resource` blueprints. Update `link_for` and `url_for`:
+
+The `package` controller was divided into `dataset` and `resource` blueprints. Update `link_for` and `url_for`:
+
      ```
      {# BEFORE #}
      {% link_for _('Datasets'), controller='package', action='search' %}
@@ -151,87 +176,79 @@ Aim to keep Python 2 compatibility as well, for existing CKAN 2.8 users have a s
      {% link_for _('Datasets'), controller='dataset' if h.ckan_version() > '2.9' else 'package', action='search' %}
      ```
    
-10. Replace `paste.deploy.converters` and `paste.config` with `ckan.plugins.toolkit`
-
-    Actually, you can leave `paste` inside `pylons_plugin.py` if it will be imported only for CKAN <= 2.8
-
-11. Change `nose` to pytest - (related [PR](https://github.com/ckan/ckan/pull/4996)).
-
-    To continue testing under CKAN 2.8 and earlier (for at least a few months), and since that needs nose instead of pytest, copy the existing tests into a 'nose' sub-directory:
-
-        mkdir ckanext/xloader/tests/nose
-        cp ./ckanext/xloader/tests/* ./ckanext/xloader/tests/nose/
-        git add ckanext/xloader/tests/nose/*
-
-    Add file conftest.py so that pytest's ``--ckan-ini`` option works in your extension e.g. https://github.com/ckan/ckanext-dcat/blob/c1af554f048a28077aa1364a2edf4401793bea97/conftest.py
-
-    You may wish to follow the Travis set-up done here: https://github.com/ckan/ckanext-dcat/pull/173/files
-
-    Remove imports of `nose.tools`. Add: `import pytest`
-
-    Asserts:
-    ```
-    assert_equal(x, y) -> assert x == y
-    eq_(x, y)          -> assert x == y
-    assert_in(x, y)    -> assert x in y
-
-    assert_raises(exc, func, *args)     -> with pytest.raises(exc):
-                                               func(*args)
-
-    with assert_raises(exc) as cm:      -> with pytest.raises(RuntimeError) as excinfo:
-       func(*args)                             func(*args)
-    assert 'error msg' in cm.exception     assert 'error msg' in str(excinfo.value)
-    ```
-
-    Common things can be done with these decorators, added to test classes or methods:
-    ```
-    @pytest.mark.usefixtures(u"clean_db")  # instead of calling helpers.reset_db() or model.repo.rebuild_db()
-    @pytest.mark.usefixtures(u"clean_index")  # instead of search.clear_all()
-    @pytest.mark.usefixtures(u"reset_env")  # if you set any environment variables
-    ```
-
-    If you need a plugin, you need these two decorators:
-    ```
-    @pytest.mark.ckan_config("ckan.plugins", "test_feed_plugin")  # instead of plugins.load() /unload
-    @pytest.mark.usefixtures("with_plugins")
-    ```
-
-    Creating fixtures:
-    ```
-    @classmethod
-    def setup_class(self):
-        ... 
-
-    ->
-
-    @pytest.fixture(autouse=True)
-        setup_test_search_index()
-    def initial_data(self, clean_db, clean_index):
-        ...
-    ```
-
-    Mocking actions:
-    ```
-    @helpers.mock_action("datapusher_submit")
-    def test_submit(mock_datapusher_submit):
-        assert not mock_datapusher_submit.called
-    
-    ->
-
-    from ckan.logic import _actions
-
-    def test_submit(monkeypatch):
-        func = mock.Mock()
-        monkeypatch.setitem(_actions, 'datapusher_submit', func)
-        func.assert_not_called()
-    ```
+### Test suite
 
 
-12. Futurize code! (`pip install future; futurize ckanext -w`)
+CKAN>=2.9 uses pytest instead of nose (related [PR](https://github.com/ckan/ckan/pull/4996)).
 
-    Not sure about this step, but extensions should work well with different versions of CKAN and python, so using `if` + `six` may be too cumbersome and there will be more chances to miss something. In addition, it(theoretically) will be much easier to make clean-up for the future, when the extension's maintainer decides to drop Python2 support.
+To continue testing under CKAN 2.8 and earlier, and since that needs nose instead of pytest, copy the existing tests into a 'nose' sub-directory:
 
-13. Run tests for Python 2 and 3 on Travis
+    mkdir ckanext/xloader/tests/nose
+    cp ./ckanext/xloader/tests/* ./ckanext/xloader/tests/nose/
+    git add ckanext/xloader/tests/nose/*
+
+Add file conftest.py so that pytest's ``--ckan-ini`` option works in your extension e.g. https://github.com/ckan/ckanext-dcat/blob/c1af554f048a28077aa1364a2edf4401793bea97/conftest.py
+
+Remove imports of `nose.tools`. Add: `import pytest`
+
+Asserts:
+```
+assert_equal(x, y) -> assert x == y
+eq_(x, y)          -> assert x == y
+assert_in(x, y)    -> assert x in y
+
+assert_raises(exc, func, *args)     -> with pytest.raises(exc):
+                                           func(*args)
+
+with assert_raises(exc) as cm:      -> with pytest.raises(RuntimeError) as excinfo:
+   func(*args)                             func(*args)
+assert 'error msg' in cm.exception     assert 'error msg' in str(excinfo.value)
+```
+
+Common things can be done with these decorators, added to test classes or methods:
+```
+@pytest.mark.usefixtures(u"clean_db")  # instead of calling helpers.reset_db() or model.repo.rebuild_db()
+@pytest.mark.usefixtures(u"clean_index")  # instead of search.clear_all()
+@pytest.mark.usefixtures(u"reset_env")  # if you set any environment variables
+```
+
+If you need a plugin, you need these two decorators:
+```
+@pytest.mark.ckan_config("ckan.plugins", "test_feed_plugin")  # instead of plugins.load() /unload
+@pytest.mark.usefixtures("with_plugins")
+```
+
+Creating fixtures:
+```
+@classmethod
+def setup_class(self):
+    ... 
+
+->
+
+@pytest.fixture(autouse=True)
+    setup_test_search_index()
+def initial_data(self, clean_db, clean_index):
+    ...
+```
+
+Mocking actions:
+```
+@helpers.mock_action("datapusher_submit")
+def test_submit(mock_datapusher_submit):
+    assert not mock_datapusher_submit.called
+
+->
+
+from ckan.logic import _actions
+
+def test_submit(monkeypatch):
+    func = mock.Mock()
+    monkeypatch.setitem(_actions, 'datapusher_submit', func)
+    func.assert_not_called()
+```
+
+### Running tests for Python 2 and 3 on Travis
 
 The goal is to end up with a setup like this:
 
@@ -316,3 +333,9 @@ else
 fi
 ```
 
+### Fix Python 3 issues / futurize code 
+
+Running the tests on Python 3 will probably make surface diffrent compatibility issues. Common instances are `bytes` vs `str` handling, use of `basestring`, relative imports etc.
+Depending on the volume of these changes you might prefer to use conditional execution patterns like `if six.PY2:` or use the [future](https://pypi.org/project/future/) module:  `pip install future; futurize ckanext -w`
+
+Keep at it until all tests are green! :rocket:
