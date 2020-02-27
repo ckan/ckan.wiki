@@ -17,9 +17,9 @@ This describes migrating CKAN extensions to Python 3, to be paired with the fort
 
 ## Issue template
 
-You can copy this template in a new issue in the extension repository that you are migrating to help you keep track of the different steps. Note that on some extensions most of the heavy lifting might have already been done by @smot
-ornyuk!
+You can copy this template in a new issue in the extension repository that you are migrating to help you keep track of the different steps. Note that on some extensions most of the heavy lifting might have already been done by @smotornyuk!
 
+Also note that not all might be relevant to your extension.
 
 ```
 
