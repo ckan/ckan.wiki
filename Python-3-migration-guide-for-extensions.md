@@ -231,5 +231,88 @@ Aim to keep Python 2 compatibility as well, for existing CKAN 2.8 users have a s
 
     Not sure about this step, but extensions should work well with different versions of CKAN and python, so using `if` + `six` may be too cumbersome and there will be more chances to miss something. In addition, it(theoretically) will be much easier to make clean-up for the future, when the extension's maintainer decides to drop Python2 support.
 
-TODO when when core runs py3:
-* Travis to run tests on python3
+13. Run tests for Python 2 and 3 on Travis
+
+The goal is to end up with a setup like this:
+
+![Travis](https://i.postimg.cc/tC0WJpPr/Screenshot-2020-02-27-ckan-ckanext-harvest-Travis-CI.png)
+
+That is:
+
+* Flake 8 stage to flag incompatibilities with Python 3
+* Nose tests run on CKAN <= 2.8
+* pytest tests run on CKAN >= 2.8, both on Python 2 and Python 3
+
+Here's an example `.travis.yml` that you can modify to your needs:
+
+```yaml
+language: python
+dist: trusty
+group: deprecated-2017Q4
+services:
+    - redis
+    - postgresql
+
+install: bash bin/travis-build.bash
+
+script: bash bin/travis-run.bash
+
+stages:
+  - Flake8
+  - Tests
+
+jobs:
+  include:
+    - stage: Flake8
+      python: 2.7 
+      env: FLAKE8=True
+      install:
+        - pip install flake8==3.5.0
+        - pip install pycodestyle==2.3.0
+      script:
+        - flake8 --version
+        # stop the build if there are Python syntax errors or undefined names
+        - flake8 . --count --select=E901,E999,F821,F822,F823 --show-source --statistics --exclude ckan
+        # exit-zero treats all errors as warnings.  The GitHub editor is 127 chars wide
+        - flake8 . --count --max-line-length=127 --statistics --exclude ckan --exit-zero
+    - stage: Tests
+      python: "2.7"
+      env: CKANVERSION=master
+    - python: "3.6"
+      env: CKANVERSION=master
+    - python: "2.7"
+      env: CKANVERSION=2.8
+    - python: "2.7"
+      env: CKANVERSION=2.7
+    - python: "2.7"
+      env: CKANVERSION=2.6
+
+cache:
+  directories:
+    - $HOME/.cache/pip
+
+```
+
+You should then adapt the scripts for building ([travis-build.bash](https://github.com/ckan/ckanext-harvest/blob/master/bin/travis-build.bash)) and running ([travis-run.bash](https://github.com/ckan/ckanext-harvest/blob/master/bin/travis-run.bash)) to your extension needs.
+
+The more important thing to consider is use the `$CKAN_MINOR_VERSION` and `$PYTHON_MAJOR_VERSION` to conditionally execute Python 2 / CKAN <= 2.8 or Python 3 / CKAN >= 2.9 commands. For instance:
+
+```bash
+if (( $CKAN_MINOR_VERSION >= 9 )) && (( $PYTHON_MAJOR_VERSION == 2 ))
+then
+    pip install -r requirements-py2.txt
+else
+    pip install -r requirements.txt
+fi
+```
+or
+
+```bash
+if (( $CKAN_MINOR_VERSION >= 9 ))
+then
+    ckan -c test.ini harvester initdb
+else
+    paster harvester initdb -c test.ini
+fi
+```
+
