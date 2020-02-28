@@ -28,7 +28,7 @@ Download the package from the web and put it somewhere in your file-system, we a
 
 When the download is finished, unzip the package and go to the `bin` directory
 
-    unzip solr-6.5.1.tgz
+    tar -zxvf solr-6.5.1.tgz
     cd solr-6.5.1/bin
 
 SOLR has an install script: `install_solr_service.sh` which copies the files to `/opt/solr-6.5.1`, creates a symlink to it from `/opt/solr`, creates the 'solr' user, installs it as a service (puts the init script under `/etc/init.d/solr`) and runs this service in the background, listening on port 8983. You can supply options to change from these defaults:
