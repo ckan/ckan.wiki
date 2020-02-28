@@ -46,9 +46,9 @@ Tasks:
 
 Even before you starting the actual Python 3 update, there are often plenty of things to modernize in your extension, which can be done on Python 2 and CKAN 2.8:
 
-* If your extension has any controllers (`IMapper` + `BaseController`), they need converting to blueprints (`IBlueprint`). (They will still work in CKAN 2.9, but not 3.0)
+* If your extension has any controllers (`IMapper` + `BaseController`), they need converting to blueprints (`IBlueprint`). (Controllers will still work in CKAN 2.9, but not 3.0)
 * Replace any imports like `paste.*` and `pylons.*` with `ckan.plugins.toolkit`. Use the toolkit whenever possible (or use [ckantoolkit](https://github.com/ckan/ckantoolkit) if the method or object is not on the core toolkit)
-* Check if any extension dependency is Python 2 only. Replace if so.
+* Check if any python libraries that your extension depends on is Python 2 only. Replace if so.
 * Travis CI updated (compare with, for example [ckanext-xloader](https://github.com/ckan/ckanext-xloader) ). CI should:
     * run tests on CKAN 2.6, 2.7, 2.8 (last three releases) and master
     * run Flake 8 tests that will flag any basic Python 3 compatibility issues
@@ -72,7 +72,7 @@ The goal here is allow conditional loading of version-specific interfaces and me
 
 1. Move `ckanext/ext/plugin.py` into the `ckanext/ext/plugin/__init__.py`. 
 
-   This won't break anything, as the import path for the plugin won't be changed. Why you need this? Because you'll likely have some logic that should be conditionally applied based on CKAN/Python version. While you can just use `six.PY3` and `ckan.plugins.toolkit.requires_ckan_version`, you'll probably get lost in the woods of conditional imports, method calls, etc. Instead, I suggest to make main plugin(`__init__.py`) that contains all the shared logic and has only one conditional import - depending on the CKAN version, you'll import either `ckanext/ext/plugin/flask_plugin.py` or `ckanext/ext/plugin/pylons_plugin.py`, each of those sub-plugins contains only version-specific logic and imports. 
+   This won't break anything, as the import path for the plugin won't be changed. Why do you need this? Because you'll likely have some logic that should be conditionally applied based on CKAN/Python version. While you can just use `six.PY3` and `ckan.plugins.toolkit.requires_ckan_version`, you'll probably get lost in the woods of conditional imports, method calls, etc. Instead, I suggest to make main plugin(`__init__.py`) that contains all the shared logic and has only one conditional import - depending on the CKAN version, you'll import either `ckanext/ext/plugin/flask_plugin.py` or `ckanext/ext/plugin/pylons_plugin.py`, each of those sub-plugins contains only version-specific logic and imports. 
   But you need to update relative paths, as now file-tree has changed. enable `absolute_imports` for python modules, and check, whether you registering any new directories(templates, resources, translations). For example, you'll likely make following change: 
    ```python
    p.toolkit.add_template_directory(config, "templates")
@@ -95,8 +95,8 @@ The goal here is allow conditional loading of version-specific interfaces and me
    class MyPlugin(MixinPlugin, p.SingletonPlugin):
      ...
    ```
-### Command line commands
 
+### Command line commands
 
 If a plugin registers CLI commands, add `ckanext/ext/cli.py` with relevant logic. 
 
@@ -184,7 +184,7 @@ Basically, there are two main cases here. If you were not using `resource.config
 
 ### Templates
 
-   Optionally, create pylons/flask subfolders for templates if necessary. Or, at least, make sure you are not using any global variables(especially `c`) in templates and use correct url_for arguments (controller-action for <=2.8, and dot-named routes for newer CKAN versions). 
+   Optionally, create pylons/flask subfolders for templates if necessary. Or, at least, make sure you are not using any global variables(especially `c`) in templates and use correct `url_for` arguments (controller-action for <=2.8, and dot-named routes for newer CKAN versions). 
 
 You will receive an error in CKAN <2.9, if you are using an `asset` tag, as it wasn't registered yet. This can be solved via creating separate snippets for fanstatic's resource (`ckanext/ext/templates/ext/snippets/ext_resource.html` and `ckanext/ext/templates/ext/snippets/ext_asset.html`) and then including one of those files depending on CKAN version:
 
@@ -363,7 +363,7 @@ fi
 
 ### Fix Python 3 issues / futurize code 
 
-Running the tests on Python 3 will probably make surface diffrent compatibility issues. Common instances are `bytes` vs `str` handling, use of `basestring`, relative imports etc.
+Running the tests on Python 3 will probably make surface different compatibility issues. Common instances are `bytes` vs `str` handling, use of `basestring`, relative imports etc.
 Depending on the volume of these changes you might prefer to use conditional execution patterns like `if six.PY2:` or use the [future](https://pypi.org/project/future/) module:  `pip install future; futurize ckanext -w`
 
 Keep at it until all tests are green! :rocket:
