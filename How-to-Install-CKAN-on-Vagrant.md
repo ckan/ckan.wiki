@@ -56,8 +56,14 @@ https://github.com/ckan/ckan/wiki/Install-and-use-Solr-6.5-with-CKAN
 curl http://localhost:8983/solr/ckan
 # Now complete the rest of the CKAN 'install from source' instructions
 ```
-Once 'paster serve' is running, try it in your host browser:
-<http://192.168.33.60:5000/>
+When you run the development server, flask/werkzeug doesn't serve to requests over the Vagrant network from your host box, so you need an extra -H 0.0.0.0:
+
+    ckan -c /etc/ckan/default/ckan.ini run -H 0.0.0.0
+
+(For CKAN 2.8 and earlier, just use 'paster serve' as normal)
+
+Now try it in your host browser: <http://192.168.33.60:5000/>
+
 ```
 # Convenience to activate the virtualenv by default
 echo . /usr/lib/ckan/default/bin/activate >> ~/.bashrc
