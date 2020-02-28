@@ -71,11 +71,19 @@ When successful it will have created all the configuration files and directories
 
     cd /var/solr/data/ckan/conf
 
-open `solrconfig.xml` and insert following line into the root `<config>` element:
+Now edit solrconfig.xml to make it compatible with SOLR6 syntax. Simply run these commands:
+```
+sed -i '/<config>/a <schemaFactory class="ClassicIndexSchemaFactory"/>' solrconfig.xml
+sed -i '/<initParams path="\/update\/\*\*">/,/<\/initParams>/ s/.*/<!--&-->/' solrconfig.xml
+sed -i '/<processor class="solr.AddSchemaFieldsUpdateProcessorFactory">/,/<\/processor>/ s/.*/<!--&-->/' solrconfig.xml
+```
+which will do 3 things:
+
+1. Insert the following line into the root `<config>` element:
 
     <schemaFactory class="ClassicIndexSchemaFactory"/>
 
-Delete this element:
+2. Delete this element:
 
     <initParams path="/update/**">
       <lst name="defaults">
@@ -83,7 +91,7 @@ Delete this element:
       </lst>
     </initParams>
 
-and also delete this element:
+3. Also delete this element:
 
     <processor class="solr.AddSchemaFieldsUpdateProcessorFactory">
       <str name="defaultFieldType">strings</str>
@@ -106,11 +114,11 @@ and also delete this element:
       </lst>
     </processor>
     
-Next, remove the `managed-schema` file
+Next, remove the `managed-schema` file:
 
     rm managed-schema
 
-and copy or symlink the `schema.xml` from CKAN:
+And copy or symlink the `schema.xml` from CKAN:
 
     cp /somewhere/over/the/rainbow/ckan/conf/solr/schema.xml .
 
