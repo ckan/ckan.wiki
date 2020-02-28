@@ -235,7 +235,12 @@ To continue testing under CKAN 2.8 and earlier, and since that needs nose instea
     cp ./ckanext/xloader/tests/* ./ckanext/xloader/tests/nose/
     git add ckanext/xloader/tests/nose/*
 
-Add file conftest.py so that pytest's ``--ckan-ini`` option works in your extension e.g. https://github.com/ckan/ckanext-dcat/blob/c1af554f048a28077aa1364a2edf4401793bea97/conftest.py
+and tell pytest to ignore the nose tests by adding a section to setup.cfg:
+
+    [tool:pytest]
+    norecursedirs = ckanext/xloader/tests/nose
+
+Add file conftest.py to your extension's top-level directory, so that pytest's ``--ckan-ini`` option works in your extension e.g. https://github.com/ckan/ckanext-dcat/blob/c1af554f048a28077aa1364a2edf4401793bea97/conftest.py
 
 Remove imports of `nose.tools`. Add: `import pytest`
 
