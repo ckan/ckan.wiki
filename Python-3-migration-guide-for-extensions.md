@@ -49,9 +49,7 @@ Even before you starting the actual Python 3 update, there are often plenty of t
 * If your extension has any controllers (`IMapper` + `BaseController`), they need converting to blueprints (`IBlueprint`). (Controllers will still work in CKAN 2.9, but not 3.0)
 * Replace any imports like `paste.*` and `pylons.*` with `ckan.plugins.toolkit`. Use the toolkit whenever possible (or use [ckantoolkit](https://github.com/ckan/ckantoolkit) if the method or object is not on the core toolkit)
 * Check if any python libraries that your extension depends on is Python 2 only. Replace if so.
-* Travis CI updated (compare with, for example [ckanext-xloader](https://github.com/ckan/ckanext-xloader) ). CI should:
-    * run tests on CKAN 2.6, 2.7, 2.8 (last three releases) and master
-    * run Flake 8 tests that will flag any basic Python 3 compatibility issues
+* Travis CI updated - use the Travis config from [Running tests for Python 2 and 3 on Travis](#running-tests-for-python-2-and-3-on-travis), but comment out the Python 3 tests for now.
 * Add to the README a [compatibility table](https://github.com/davidread/ckanext-downloadall#requirements), to be ultra clear about the status of the work to add CKAN 2.9 compatibility.
 
 Once you've done these modernizations, it's a good moment to test, merge and release them, before moving onto Python 3 work. This benefits us in the lean tradition of small batch sizes bringing forward downstream work and users finding any issues as early as possible.
