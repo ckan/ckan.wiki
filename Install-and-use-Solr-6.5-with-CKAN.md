@@ -190,6 +190,6 @@ curl -s http://localhost:8983/solr/admin/cores?action=STATUS |     python -c 'im
 
 ### Config ini file
 
-Make sure your `solr_url` in development.ini or production.ini is is pointing to:
+Make sure your `solr_url` in ckan.ini or development.ini or production.ini is pointing to the ckan core (the default value is for a single core setup):
 
     solr_url = http://127.0.0.1:8983/solr/ckan
