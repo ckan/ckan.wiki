@@ -38,32 +38,13 @@ SOLR's install script: `install_solr_service.sh` will:
 * installs SOLR as a service (puts the init script under `/etc/init.d/solr`)
 * runs this service in the background, listening on port 8983.
 
-You can supply options to change from these defaults:
-
-    Usage: install_solr_service.sh path_to_solr_distribution_archive OPTIONS
-    
-      The first argument to the script must be a path to a Solr distribution archive, such as solr-6.5.0.tgz
-        (only .tgz or .zip are supported formats for the archive)
-    
-      Supported OPTIONS include:
-    
-        -d     Directory for live / writable Solr files, such as logs, pid files, and index data; defaults to /var/solr
-    
-        -i     Directory to extract the Solr installation archive; defaults to /opt/
-                 The specified path must exist prior to using this script.
-    
-        -p     Port Solr should bind to; default is 8983
-    
-        -s     Service name; defaults to solr
-    
-        -u     User to own the Solr files and run the Solr process as; defaults to solr
-                 This script will create the specified user account if it does not exist.
-    
-     NOTE: Must be run as the root user
-    
-To accept the defaults, simple do:
+Run the install script with the default settings:
 
     sudo bash ./install_solr_service.sh solr-6.5.1.tgz
+
+Or you can customize the service name, installation directories, port, and owner using options passed to the installation script. To see available options, simply do:
+
+    sudo bash ./install_solr_service.sh -help
 
 Check it started ok:
 
@@ -73,20 +54,20 @@ Check it started ok:
            Active: active (exited) since Fri 2020-02-07 11:36:20 UTC; 20s ago
              Docs: man:systemd-sysv-generator(8)
 
-# Create and configure the core
+# Create and configure the ckan core
 
-Switch to the `solr` user and go to the `bin` directory 
+Switch to the `solr` user and go to the `bin` directory:
 
     sudo su solr
     cd /opt/solr/bin
 
-now create the `ckan` core
+Now create the `ckan` core:
 
     ./solr create -c ckan
 
 If this command fails because "Failed to determine the port of a local Solr instance, cannot create ckan!" then it's because the main 'solr' service has errors. Check logs for errors: /var/solr/logs/solr.log and /var/solr/logs/solr-8983-console.log
 
-When successful it will have created all the configuration files and directories. At this point, we can see the core listed in our solr admin http://localhost:8983/solr and we can proceed to edit the configuration files
+When successful it will have created all the configuration files and directories. At this point, we can see the core listed in our solr admin http://localhost:8983/solr/ and we can proceed to edit the configuration files
 
     cd /var/solr/data/ckan/conf
 
