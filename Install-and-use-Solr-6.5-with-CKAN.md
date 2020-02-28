@@ -23,15 +23,22 @@ Go to the [Apache Solr website](https://lucene.apache.org/solr/) and download So
 
 Download the package from the web and put it somewhere in your file-system, we are going to use the installer soon
 
+    cd /tmp
     wget https://archive.apache.org/dist/lucene/solr/6.5.1/solr-6.5.1.tgz
 
+When the download is finished, unzip the package's install script:
 
-When the download is finished, unzip the package and go to the `bin` directory
+    tar xzf solr-6.5.1.tgz solr-6.5.1/bin/install_solr_service.sh --strip-components=2
 
-    tar -zxvf solr-6.5.1.tgz
-    cd solr-6.5.1/bin
+SOLR's install script: `install_solr_service.sh` will:
 
-SOLR has an install script: `install_solr_service.sh` which copies the files to `/opt/solr-6.5.1`, creates a symlink to it from `/opt/solr`, creates the 'solr' user, installs it as a service (puts the init script under `/etc/init.d/solr`) and runs this service in the background, listening on port 8983. You can supply options to change from these defaults:
+* copy SOLR's files to `/opt/solr-6.5.1`
+* creates a symlink to it from `/opt/solr`
+* creates the 'solr' user
+* installs SOLR as a service (puts the init script under `/etc/init.d/solr`)
+* runs this service in the background, listening on port 8983.
+
+You can supply options to change from these defaults:
 
     Usage: install_solr_service.sh path_to_solr_distribution_archive OPTIONS
     
@@ -56,7 +63,7 @@ SOLR has an install script: `install_solr_service.sh` which copies the files to 
     
 To accept the defaults, simple do:
 
-    sudo install_solr_service.sh ../../solr-6.5.1.tgz
+    sudo bash ./install_solr_service.sh solr-6.5.1.tgz
 
 Check it started ok:
 
