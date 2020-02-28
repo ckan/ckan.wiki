@@ -96,4 +96,4 @@ sudo service jetty9 restart
 
 The CKAN source is accessed from your host machine in the 'src' directory you created at the start, so you can edit it using your normal editor and use git etc. You can also easily access ckan.ini in 'etc'.
 
-When you run `paster serve --reload` it serves it on port 5000 in the VM, which is forwarded to 6050 on your host machine, so use your normal browser on: http://localhost:6050/ . Alternatively you can use the private IP address: http://192.168.33.60:5000/ however I find that it stops working occasionally. And likewise if you deploy apache & nginx you can access it on http://localhost:6080/ or http://192.168.33.60/
+When you run `ckan run -H 0.0.0.0` / `paster serve --reload` it serves it on port 5000 in the VM, which is forwarded to 6050 on your host machine, so use your normal browser on: http://localhost:6050/ . Alternatively you can use the private IP address: http://192.168.33.60:5000/ however I find that it stops working occasionally. And likewise if you deploy apache & nginx you can access it on http://localhost:6080/ or http://192.168.33.60/
