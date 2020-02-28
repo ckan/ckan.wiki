@@ -242,7 +242,7 @@ Common things can be done with these decorators, added to test classes or method
 
 If you need a plugin, you need these two decorators:
 ```
-@pytest.mark.ckan_config("ckan.plugins", "test_feed_plugin")  # instead of plugins.load() /unload
+@pytest.mark.ckan_config("ckan.plugins", "test_feed_plugin datastore")  # instead of plugins.load() /unload
 @pytest.mark.usefixtures("with_plugins")
 ```
 
