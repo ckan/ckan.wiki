@@ -126,6 +126,10 @@ or
 
     ln -s /usr/lib/ckan/default/src/ckan/ckan/config/solr/schema.xml schema.xml
 
+Exit from being the 'solr' user:
+
+    exit
+
 Finally, restart solr
 
     /etc/init.d/solr restart
