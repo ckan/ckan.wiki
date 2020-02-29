@@ -7,13 +7,13 @@ This describes migrating CKAN extensions to Python 3, to be paired with the fort
 - [Code modernization](#code-modernization)
 - [Python 3 preparation](#python-3-preparation)
   * [Create a separate WIP branch](#create-a-separate-wip-branch)
-  * [Create mixin plugin implementations for Pylons / Flask](#create-mixin-plugin-implementations-for-pylons---flask)
+  * [Create mixin plugin implementations for Pylons / Flask](#create-mixin-plugin-implementations-for-pylons--flask)
   * [Command line commands](#command-line-commands)
   * [Web assets (JS and CSS)](#web-assets--js-and-css-)
   * [Templates](#templates)
   * [Test suite](#test-suite)
   * [Running tests for Python 2 and 3 on Travis](#running-tests-for-python-2-and-3-on-travis)
-  * [Fix Python 3 issues / futurize code](#fix-python-3-issues---futurize-code)
+  * [Fix Python 3 issues / futurize code](#fix-python-3-issues--futurize-code)
 
 ## Issue template
 
@@ -37,13 +37,13 @@ Tasks:
   * [ ] Release modernized version ([docs](https://github.com/ckan/ckan/wiki/Python-3-migration-guide-for-extensions#release-modernized-version))
 - [ ] Python 3 preparation ([docs](https://github.com/ckan/ckan/wiki/Python-3-migration-guide-for-extensions#python-3-preparation))
   * [ ] Create a separate WIP branch ([docs](https://github.com/ckan/ckan/wiki/Python-3-migration-guide-for-extensions#create-a-separate-wip-branch))
-  * [ ] Create mixin plugin implementations for Pylons / Flask ([docs](https://github.com/ckan/ckan/wiki/Python-3-migration-guide-for-extensions#create-mixin-plugin-implementations-for-pylons---flask))
+  * [ ] Create mixin plugin implementations for Pylons / Flask ([docs](https://github.com/ckan/ckan/wiki/Python-3-migration-guide-for-extensions#create-mixin-plugin-implementations-for-pylons--flask))
   * [ ] Command line commands ([docs](https://github.com/ckan/ckan/wiki/Python-3-migration-guide-for-extensions#command-line-commands))
   * [ ] Web assets ([docs](JS and CSS) [docs](https://github.com/ckan/ckan/wiki/Python-3-migration-guide-for-extensions#web-assets--js-and-css-))
   * [ ] Templates ([docs](https://github.com/ckan/ckan/wiki/Python-3-migration-guide-for-extensions#templates))
   * [ ] Test suite ([docs](https://github.com/ckan/ckan/wiki/Python-3-migration-guide-for-extensions#test-suite))
   * [ ] Running tests for Python 2 and 3 on Travis ([docs](https://github.com/ckan/ckan/wiki/Python-3-migration-guide-for-extensions#running-tests-for-python-2-and-3-on-travis))
-  * [ ] Fix Python 3 issues / futurize code ([docs](https://github.com/ckan/ckan/wiki/Python-3-migration-guide-for-extensions#fix-python-3-issues---futurize-code))
+  * [ ] Fix Python 3 issues / futurize code ([docs](https://github.com/ckan/ckan/wiki/Python-3-migration-guide-for-extensions#fix-python-3-issues--futurize-code))
 
 ```
 
