@@ -90,7 +90,10 @@ Aim to keep Python 2 compatibility as well, so existing CKAN 2.8 users have a sm
 
 The goal here is allow conditional loading of version-specific interfaces and methods depending on the CKAN version run. To achieve this, follow this process:
 
-1. Move `ckanext/ext/plugin.py` into the `ckanext/ext/plugin/__init__.py`. 
+1. Move `ckanext/ext/plugin.py` into the `ckanext/ext/plugin/__init__.py`. e.g.:
+   
+       mkdir ckanext/xloader/plugin/
+       git mv ckanext/xloader/plugin.py ckanext/xloader/plugin/__init__.py
 
    This won't break anything, as the import path for the plugin won't be changed. Why do you need this? Because you'll likely have some logic that should be conditionally applied based on CKAN/Python version. While you can just use `six.PY3` and `ckan.plugins.toolkit.requires_ckan_version`, you'll probably get lost in the woods of conditional imports, method calls, etc. Instead, I suggest to make main plugin(`__init__.py`) that contains all the shared logic and has only one conditional import - depending on the CKAN version, you'll import either `ckanext/ext/plugin/flask_plugin.py` or `ckanext/ext/plugin/pylons_plugin.py`, each of those sub-plugins contains only version-specific logic and imports. 
   But you need to update relative paths, as now file-tree has changed. enable `absolute_imports` for python modules, and check, whether you registering any new directories(templates, resources, translations). For example, you'll likely make following change: 
