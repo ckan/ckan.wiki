@@ -81,38 +81,38 @@ which will do 3 things:
 
 1. Insert the following line into the root `<config>` element:
 
-    <schemaFactory class="ClassicIndexSchemaFactory"/>
+       <schemaFactory class="ClassicIndexSchemaFactory"/>
 
 2. Delete this element:
 
-    <initParams path="/update/**">
-      <lst name="defaults">
-        <str name="update.chain">add-unknown-fields-to-the-schema</str>
-      </lst>
-    </initParams>
+       <initParams path="/update/**">
+         <lst name="defaults">
+           <str name="update.chain">add-unknown-fields-to-the-schema</str>
+         </lst>
+       </initParams>
 
 3. Also delete this element:
 
-    <processor class="solr.AddSchemaFieldsUpdateProcessorFactory">
-      <str name="defaultFieldType">strings</str>
-      <lst name="typeMapping">
-        <str name="valueClass">java.lang.Boolean</str>
-        <str name="fieldType">booleans</str>
-      </lst>
-      <lst name="typeMapping">
-        <str name="valueClass">java.util.Date</str>
-        <str name="fieldType">tdates</str>
-      </lst>
-      <lst name="typeMapping">
-        <str name="valueClass">java.lang.Long</str>
-        <str name="valueClass">java.lang.Integer</str>
-        <str name="fieldType">tlongs</str>
-      </lst>
-      <lst name="typeMapping">
-        <str name="valueClass">java.lang.Number</str>
-        <str name="fieldType">tdoubles</str>
-      </lst>
-    </processor>
+       <processor class="solr.AddSchemaFieldsUpdateProcessorFactory">
+         <str name="defaultFieldType">strings</str>
+         <lst name="typeMapping">
+           <str name="valueClass">java.lang.Boolean</str>
+           <str name="fieldType">booleans</str>
+         </lst>
+         <lst name="typeMapping">
+           <str name="valueClass">java.util.Date</str>
+           <str name="fieldType">tdates</str>
+         </lst>
+         <lst name="typeMapping">
+           <str name="valueClass">java.lang.Long</str>
+           <str name="valueClass">java.lang.Integer</str>
+           <str name="fieldType">tlongs</str>
+         </lst>
+         <lst name="typeMapping">
+           <str name="valueClass">java.lang.Number</str>
+           <str name="fieldType">tdoubles</str>
+         </lst>
+       </processor>
     
 Next, remove the `managed-schema` file:
 
@@ -190,6 +190,6 @@ curl -s http://localhost:8983/solr/admin/cores?action=STATUS |     python -c 'im
 
 ### Config ini file
 
-Make sure your `solr_url` in ckan.ini or development.ini or production.ini is pointing to the ckan core (the default value is for a single core setup):
+Make sure your `solr_url` in ckan.ini or development.ini or production.ini is pointing to the `ckan` core (the default value is for a single core setup):
 
     solr_url = http://127.0.0.1:8983/solr/ckan
