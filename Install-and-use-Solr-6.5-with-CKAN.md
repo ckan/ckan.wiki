@@ -17,6 +17,16 @@ If you are on Ubuntu 18.04 it comes with Java 8 and Java 11, defaulting to 11. S
         OpenJDK Runtime Environment (build 1.8.0_242-8u242-b08-0ubuntu3~18.04-b08)
         OpenJDK 64-Bit Server VM (build 25.242-b08, mixed mode)
 
+# Get rid of any other running copies of SOLR
+
+If you installed solr-jetty you need to uninstall it. e.g. for Ubuntu 18.04 (bionic):
+
+    sudo apt-get remove solr-jetty jetty9
+
+Check nothing is listening on the port any more:
+
+    sudo netstat -peanut | grep 8983
+
 # Download and Install Solr
 
 Go to the [Apache Solr website](https://lucene.apache.org/solr/) and download Solr, in this tutorial we are going to use the `.tgz` format, but it works with `.zip` as well.
