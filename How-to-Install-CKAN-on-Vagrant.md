@@ -68,7 +68,7 @@ Now try it in your host browser: <http://192.168.33.60:5000/>
 # Convenience to activate the virtualenv by default
 echo . /usr/lib/ckan/default/bin/activate >> ~/.bashrc
 # Convenience to start in the source directory by default
-echo cd /vagrant/src/ckan >> ~/.bashrc
+echo cd /usr/lib/ckan/default/src/ckan >> ~/.bashrc
 # Convenience to default --config value for paster commands
 echo export CKAN_INI=/etc/ckan/default/ckan.ini >> ~/.bashrc
 # Convenience to stop nosetests outputting reams of unnecessary logging
