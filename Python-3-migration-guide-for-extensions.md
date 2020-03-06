@@ -2,6 +2,11 @@ This describes migrating CKAN extensions to Python 3, to be paired with the fort
 
 *Note*: this page is a work in progress, it will get updated as [CKAN 2.9 is completed](https://github.com/ckan/ckan/projects/3) and we pool info on getting extensions running. Please contribute.
 
+| The following extensions have already been migrated and can be used as reference: |
+|---|
+| [ckanext-harvest](https://github.com/ckan/ckanext-harvest) |
+| [ckanext-dcat](https://github.com/ckan/ckanext-dcat) |
+
 ## Contents
 - [Issue template](#issue-template)
 - [Code modernization](#code-modernization)
