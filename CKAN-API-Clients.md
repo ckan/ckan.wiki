@@ -35,6 +35,7 @@ A list of tools and libraries for the CKAN API:
 
 - [Ckan_client-J](https://github.com/okfn/ckanclient-j) (Java client)
 - [Jackan](http://opendatatrentino.github.io/jackan) Java client with api v3 support and Apache 2.0 license. Comes with integration tests. 
+- [ckan-java-api](https://github.com/mine-k-projects/ckan-java-api) Java Client - Ckan Action API full compatibility  
 
 ## Perl
 
