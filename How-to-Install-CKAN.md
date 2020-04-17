@@ -2,6 +2,9 @@ Links to wiki pages about installing different versions of CKAN on different ope
 
 [[CKAN hosting guidelines]]
 
+### Version 2.8
+[[How to Install CKAN 2.8.3 on Debian]]
+
 ### Version 2.7
 [[How to Install CKAN 2.7.3 on CentOS7 with Ansible]]
 
