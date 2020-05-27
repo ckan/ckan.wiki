@@ -101,7 +101,7 @@ Install Apache (a web server), modsgi (an Apache module that adds WSGIsupport to
 
 Note: For python 2 change this to: ``sudo apt-get install apache2 libapache2-mod-wsgi libapache2-mod-rpaf``
 
-Create your site's Apache config file at |apache_config_file|, with the following contents:
+Create your site's Apache config file at /etc/apache2/sites-available/ckan_default.conf, with the following contents:
 
     <VirtualHost 127.0.0.1:8080>
         ServerName default.ckanhosted.com
