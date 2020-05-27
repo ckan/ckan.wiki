@@ -157,7 +157,7 @@ To prevent conflicts, disable your default nginx and apache sites.  Finally, ena
 ## 4. Install Supervisor for the uwsgi or gunicorn servers
 
 
-Install Supervisor_ (a Process Control System) used to control starting, stopping the 
+Install Supervisor (a Process Control System) used to control starting, stopping the 
 uwsgi or gunicorn servers::
 
   sudo apt-get install supervisor
