@@ -95,7 +95,7 @@ Run: ``/usr/lib/ckan/default/bin/uwsgi -i /etc/ckan/default/ckan-uwsgi.ini``
 ### c. Apache
 
 
-Install Apache_ (a web server), modsgi (an Apache module that adds WSGIsupport to Apache), and modrpaf_ (an Apache module that sets the right IP address when there is a proxy forwarding to Apache)::
+Install Apache (a web server), modsgi (an Apache module that adds WSGIsupport to Apache), and modrpaf (an Apache module that sets the right IP address when there is a proxy forwarding to Apache)
 
   sudo apt-get install apache2 libapache2-mod-wsgi-py3 libapache2-mod-rpaf
 
@@ -106,7 +106,7 @@ Create your site's Apache config file at |apache_config_file|, with the followin
     <VirtualHost 127.0.0.1:8080>
         ServerName default.ckanhosted.com
         ServerAlias www.default.ckanhosted.com
-        WSGIScriptAlias / |apache.wsgi|
+        WSGIScriptAlias / /etc/ckan/default/apache.wsgi
 
         # Pass authorization info on (needed for rest api).
         WSGIPassAuthorization On
@@ -142,16 +142,16 @@ Open ``/etc/apache2/ports.conf``. We need to replace the default port 80 with th
 
      Replace this line: ``Listen 80`` with this one: ``Listen 8080``
 
-Finally create a softlink for Apache to the WSGI script  ``ln -s |wsgi.py| |apache.wsgi|``
+Finally create a softlink for Apache to the WSGI script  ``ln -s /etc/ckan/default/wsgi.py /etc/ckan/default/apache.wsgi``
 
 To prevent conflicts, disable your default nginx and apache sites.  Finally, enable your CKAN site in Apache:
 
     sudo a2ensite ckan_default
     sudo a2dissite 000-default
     sudo rm -vi /etc/nginx/sites-enabled/default
-    sudo ln -s |nginx_config_file| /etc/nginx/sites-enabled/ckan_default
-    |reload_apache|
-    |restart_nginx|
+    sudo ln -s /etc/nginx/sites-available/ckan /etc/nginx/sites-enabled/ckan_default
+    sudo service apache reload
+    sudo service nginx restart
 
 
 ## 4. Install Supervisor for the uwsgi or gunicorn servers
@@ -230,14 +230,9 @@ Create the  ``/etc/supervisor/conf.d/ckan-uwsgi.conf`` file
     stopsignal=QUIT
 
 
-
-
-
 ## 5. Create the Nginx config file
 
-
-Create your site's Nginx config file at |nginx_config_file|, with the
-following contents:
+Create your site's NGINX config file at /etc/nginx/sites-available/ckan, with the following contents:
 
     proxy_cache_path /tmp/nginx_cache levels=1:2 keys_zone=cache:30m max_size=250m;
     proxy_temp_path /tmp/nginx_proxy 1 2;
@@ -259,7 +254,7 @@ following contents:
 
     }
 
-Now restart the nginx server: |restart_nginx|
+Now restart the nginx server: ``sudo systemctl restart nginx``
 
 
 ## 6. Access your CKAN site
