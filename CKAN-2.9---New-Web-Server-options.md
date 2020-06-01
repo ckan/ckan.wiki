@@ -232,7 +232,7 @@ Create the  ``/etc/supervisor/conf.d/ckan-uwsgi.conf`` file
 
 ## 5. Create the Nginx config file
 
-Create your site's NGINX config file at /etc/nginx/sites-available/ckan, with the following contents:
+Create your site's NGINX config file at /etc/nginx/sites-available/ckan.conf, with the following contents:
 
     proxy_cache_path /tmp/nginx_cache levels=1:2 keys_zone=cache:30m max_size=250m;
     proxy_temp_path /tmp/nginx_proxy 1 2;
