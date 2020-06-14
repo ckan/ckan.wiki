@@ -3,7 +3,7 @@
 ***
 
 
-Once you've installed CKAN from source by following the instructions in you can follow these instructions to deploy your CKAN site using a rudimentary web server, so that it's availableto the Internet.
+Once you've installed CKAN from source by following the instructions in you can follow these instructions to deploy your CKAN site using a rudimentary web server, so that it's available to the Internet.
 
 Because CKAN uses WSGI, a standard interface between web servers and Python web applications, CKAN can be used with a number of different web server and deployment configurations including:
 
@@ -12,6 +12,8 @@ Because CKAN uses WSGI, a standard interface between web servers and Python web 
 3. NGINX with the modwsgi Apache module
 
 This guide explains how to deploy CKAN using a WSGI web server and proxied with NGINX on an Ubuntu server. These instructions have been tested on Ubuntu 18.04.
+
+The preferred option is **NGINX **with **uwsgi** 
 
 
 
