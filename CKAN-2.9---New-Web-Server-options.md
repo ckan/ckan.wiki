@@ -13,7 +13,7 @@ Because CKAN uses WSGI, a standard interface between web servers and Python web 
 
 This guide explains how to deploy CKAN using a WSGI web server and proxied with NGINX on an Ubuntu server. These instructions have been tested on Ubuntu 18.04.
 
-The preferred option is **NGINX **with **uwsgi** 
+The preferred option is **NGINX** with **uwsgi** 
 
 
 
