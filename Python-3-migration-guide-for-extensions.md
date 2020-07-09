@@ -7,7 +7,6 @@ This describes migrating CKAN extensions to Python 3, to be paired with the fort
 | [ckanext-scheming](https://github.com/ckan/ckanext-scheming) |
 | [ckanext-harvest](https://github.com/ckan/ckanext-harvest) |
 | [ckanext-dcat](https://github.com/ckan/ckanext-dcat) |
-| [ckanext-dcat](https://github.com/ckan/ckanext-dcat) |
 | [ckanext-authz-service](https://github.com/datopian/ckanext-authz-service) |
 
 ## Contents
