@@ -250,20 +250,10 @@ The `package` controller was divided into `dataset` and `resource` blueprints. U
 ### Test suite
 
 
-CKAN>=2.9 uses pytest instead of nose (related [PR](https://github.com/ckan/ckan/pull/4996)).
+CKAN>=2.9 uses pytest instead of nose (related [PR](https://github.com/ckan/ckan/pull/4996)). 
 
-To continue testing under CKAN 2.8 and earlier, and since that needs nose instead of pytest, copy the existing tests into a 'nose' sub-directory:
+To only have one single test suite, old nose tests need to be rewritten to pytest. The extension needs to install the [pytest-ckan](https://github.com/datopian/pytest-ckan) plugin so CKAN versions older than 2.9 can access the CKAN pytest fixtures and helpers.
 
-    mkdir ckanext/xloader/tests/nose
-    cp ./ckanext/xloader/tests/* ./ckanext/xloader/tests/nose/
-    git add ckanext/xloader/tests/nose/*
-
-and tell pytest to ignore the nose tests by adding a section to setup.cfg:
-
-    [tool:pytest]
-    norecursedirs = ckanext/xloader/tests/nose
-
-Add file conftest.py to your extension's top-level directory, so that pytest's ``--ckan-ini`` option works in your extension e.g. https://github.com/ckan/ckanext-dcat/blob/c1af554f048a28077aa1364a2edf4401793bea97/conftest.py
 
 Remove imports of `nose.tools`. Add: `import pytest`
 
@@ -333,7 +323,7 @@ The goal is to end up with a setup like this:
 That is:
 
 * Flake 8 stage to flag incompatibilities with Python 3
-* Nose tests run on CKAN <= 2.8
+* pytest tests run on CKAN <= 2.8, on Python 2
 * pytest tests run on CKAN >= 2.8, both on Python 2 and Python 3
 
 Here's an example `.travis.yml` that you can modify to your needs:
