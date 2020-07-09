@@ -2,13 +2,26 @@ This describes migrating CKAN extensions to Python 3, to be paired with the fort
 
 *Note*: this page is a work in progress, it will get updated as [CKAN 2.9 is completed](https://github.com/ckan/ckan/projects/3) and we pool info on getting extensions running. Please contribute.
 
-| The following extensions have already been migrated and can be used as reference: |
-|---|
-| [ckanext-scheming](https://github.com/ckan/ckanext-scheming) |
-| [ckanext-harvest](https://github.com/ckan/ckanext-harvest) |
-| [ckanext-dcat](https://github.com/ckan/ckanext-dcat) |
-| [ckanext-authz-service](https://github.com/datopian/ckanext-authz-service) |
+This table lists most commonly used extensions and their status regarding the Python 3 migration. You can check the already migrated ones for examples:
 
+| Extension | Python 3 support | Python 3 PR by @smotornyuk |                                                                                                                                                                                                                                                         
+|---| --- | --- |                                                                                                                                                                                                                                                                                                    
+| [ckanext-scheming](https://github.com/ckan/ckanext-scheming) | :heavy_check_mark: | - |                                                                                                                                                                                                                            
+| [ckanext-harvest](https://github.com/ckan/ckanext-harvest) | :heavy_check_mark: | - |                                                                                                                                                                                                                              
+| [ckanext-dcat](https://github.com/ckan/ckanext-dcat) | :heavy_check_mark: | - |                                                                                                                                                                                                                                    
+| [ckanext-xloader](https://github.com/ckan/ckanext-xloader) | :disappointed: |  |                                                                                                                                                                                                                                   
+| [ckanext-spatial](https://github.com/ckan/ckanext-spatial) | :disappointed: | [#238](https://github.com/ckan/ckanext-spatial/pull/238) |                                                                                                                                                                           
+| [ckanext-pages](https://github.com/ckan/ckanext-pages) | :disappointed: | |                                                                                                                                                                                                                                        
+| [ckanext-geoview](https://github.com/ckan/ckanext-geoview) | :disappointed: | [#68](https://github.com/ckan/ckanext-geoview/pull/68) |                                                                                                                                                                             
+| [ckanext-googleanalytics](https://github.com/ckan/ckanext-googleanalytics) | :disappointed: | |                                                                                                                                                                                                                    
+| [ckanext-qa](https://github.com/ckan/ckanext-qa) | :disappointed: | |                                                                                                                                                                                                                                              
+| [ckanext-showcase](https://github.com/ckan/ckanext-showcase) | :disappointed: | [#75](https://github.com/ckan/ckanext-showcase/pull/75) |                                                                                                                                                                          
+| [ckanext-pdfview](https://github.com/ckan/ckanext-pdfview) | :disappointed: | [#36](https://github.com/ckan/ckanext-pdfview/pull/36) |                                                                                                                                                                             
+| [ckanext-hierarchy](https://github.com/ckan/ckanext-hierarchy) | :disappointed: | [#45](https://github.com/ckan/ckanext-hierarchy/pull/45) |                                                                                                                                                                       
+| [ckanext-archiver](https://github.com/ckan/ckanext-archiver) | :disappointed: | [#73](https://github.com/ckan/ckanext-archiver/pull/73) |                                                                                                                                                                          
+| [ckanext-fluent](https://github.com/ckan/ckanext-fluent) | :disappointed: | [#32](https://github.com/ckan/ckanext-fluent/pull/32) |                                                                                                                                                                                
+                                                                                                                                                                                                           
+                                                                                                                   
 ## Contents
 - [Issue template](#issue-template)
 - [Code modernization](#code-modernization)
