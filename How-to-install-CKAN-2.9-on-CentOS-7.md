@@ -294,5 +294,98 @@ ckan -c /etc/ckan/default/ckan.ini db init
 
 
 ## 6. Set up the DataStore
-> Setting up the DataStore is optional. However, if you do skip this step, the DataStore features will not be available and the DataStore tests will fail.
+
+> Setting up the [DataStore](https://docs.ckan.org/en/2.9/maintaining/datastore.html) is optional. However, if you do skip this step, the DataStore features will not be available and the DataStore tests will fail.
+
+
+## 7. You’re (almost) done!
+
+You can now run CKAN from the command-line. This is a simple and lightweight way to serve CKAN that is useful for development and testing:
+
+```
+kan -c /etc/ckan/default/ckan.ini run --host 0.0.0.0
+```
+
+Open http://127.0.0.1:5000/ in a web browser, and you should see the CKAN front page.
+
+This command will probably fail (https://github.com/ckan/ckan/issues/5235) , as it does for me due to some unsolved issues, so you can continue to the next step to set up a `uWSGI` service to run ckan.
+
+
+## 8. Setup uWSGI service for CKAN
+
+We already installed installed uwsgi above, if you do not did, you can install it using `pip`
+
+Copy the default uwsgi from repository to ckan configs 
+
+```
+cp /usr/lib/ckan/default/src/ckan/wsgi.py /etc/ckan/default/
+cp /usr/lib/ckan/default/src/ckan/ckan-uwsgi.ini /etc/ckan/default/
+```
+
+Edit the `ckan-uwsgi.ini`: 
+
+```
+vi /etc/ckan/default/ckan-uwsgi.ini
+```
+I changed some properties from default, such as `uid` and `guid` to `ckan` instead data-www
+
+```ini
+[uwsgi]
+
+http            =  0.0.0.0:8080
+uid             =  ckan
+guid            =  ckan
+wsgi-file       =  /etc/ckan/default/wsgi.py
+virtualenv      =  /usr/lib/ckan/default
+module          =  wsgi:application
+master          =  true
+pidfile         =  /tmp/%n.pid
+harakiri        =  50
+max-requests    =  5000
+vacuum          =  true
+callable        =  application
+buffer-size     =  32768
+```
+
+
+- Create a systemd service to control uwsgi (do the same as supervisor in ubuntu) ref: https://uwsgi-docs.readthedocs.io/en/latest/Systemd.html
+
+```
+vi /etc/systemd/system/ckan.service
+```
+
+Paste and edit(if needed) 
+
+```ini
+[Unit]
+Description=CKAN 2.9
+After=syslog.target
+
+[Service]
+ExecStart=/usr/lib/ckan/default/bin/uwsgi --ini /etc/ckan/default/ckan-uwsgi.ini
+# Requires systemd version 211 or newer
+RuntimeDirectory=ckan
+Restart=always
+KillSignal=SIGQUIT
+Type=notify
+StandardError=syslog
+NotifyAccess=all
+
+[Install]
+WantedBy=multi-user.target
+```
+
+
+```
+systemctl enable ckan
+systemctl start ckan
+systemctl status ckan -l
+```
+
+to check logs:
+
+```
+journalctl -u ckan.service #-f to tail
+
+```
 
