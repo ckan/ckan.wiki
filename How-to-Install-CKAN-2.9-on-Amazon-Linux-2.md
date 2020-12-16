@@ -207,28 +207,29 @@ Install Dependencies First
 	- DB Initialization and Create tables:
 			
 	(default) ckan -c /etc/ckan/default/ckan.ini db init
-	`2020-12-15 23:24:30,051 INFO  [ckan.cli] Using configuration file /etc/ckan/default/ckan.ini`
-	`2020-12-15 23:24:30,051 INFO  [ckan.config.environment] Loading static files from public`
-	`2020-12-15 23:24:30,099 INFO  [ckan.config.environment] Loading templates from /home/ec2-user/ckan/lib/default/src/ckan/ckan/templates`
-	`2020-12-15 23:24:30,398 INFO  [ckan.config.environment] Loading templates from /home/ec2-user/ckan/lib/default/src/ckan/ckan/templates`
-	`2020-12-15 23:24:30,695 INFO  [ckan.cli.db] Initialize the Database`
-	`2020-12-15 23:24:30,844 INFO  [ckan.model] CKAN database version remains as: ccd38ad5fced (head)`
-	`2020-12-15 23:24:30,844 INFO  [ckan.model] Database initialised`
-	`Initialising DB: SUCCESS`
+
+	_2020-12-15 23:24:30,051 INFO  [ckan.cli] Using configuration file /etc/ckan/default/ckan.ini_
+	_2020-12-15 23:24:30,051 INFO  [ckan.config.environment] Loading static files from public_
+	_2020-12-15 23:24:30,099 INFO  [ckan.config.environment] Loading templates from /home/ec2-user/ckan/lib/default/src/ckan/ckan/templates_
+	_2020-12-15 23:24:30,398 INFO  [ckan.config.environment] Loading templates from /home/ec2-user/ckan/lib/default/src/ckan/ckan/templates_
+	_2020-12-15 23:24:30,695 INFO  [ckan.cli.db] Initialize the Database_
+	_2020-12-15 23:24:30,844 INFO  [ckan.model] CKAN database version remains as: ccd38ad5fced (head)_
+	_2020-12-15 23:24:30,844 INFO  [ckan.model] Database initialised_
+	_Initialising DB: SUCCESS_
 
 	- Test Run your ckan
 
 	(default) cd /usr/lib/ckan/default/src/ckan
 	(default) ckan -c /etc/ckan/default/ckan.ini run
 
-	2020-12-16 01:08:11,782 INFO  [ckan.cli] Using configuration file /etc/ckan/default/ckan.ini
-	2020-12-16 01:08:11,783 INFO  [ckan.config.environment] Loading static files from public
-	2020-12-16 01:08:11,825 INFO  [ckan.config.environment] Loading templates from /home/ec2-user/ckan/lib/default/src/ckan/ckan/templates
-	2020-12-16 01:08:12,155 INFO  [ckan.config.environment] Loading templates from /home/ec2-user/ckan/lib/default/src/ckan/ckan/templates
-	2020-12-16 01:08:12,505 INFO  [ckan.cli.server] Running server localhost on port 5000
-	2020-12-16 01:08:13,510 INFO  [ckan.cli] Using configuration file /etc/ckan/default/ckan.ini
-	....
-	....
+	_2020-12-16 01:08:11,782 INFO  [ckan.cli] Using configuration file /etc/ckan/default/ckan.ini_
+	_2020-12-16 01:08:11,783 INFO  [ckan.config.environment] Loading static files from public_
+	_2020-12-16 01:08:11,825 INFO  [ckan.config.environment] Loading templates from /home/ec2-user/ckan/lib/default/src/ckan/ckan/templates_
+	_2020-12-16 01:08:12,155 INFO  [ckan.config.environment] Loading templates from /home/ec2-user/ckan/lib/default/src/ckan/ckan/templates_
+	_2020-12-16 01:08:12,505 INFO  [ckan.cli.server] Running server localhost on port 5000_
+	_2020-12-16 01:08:13,510 INFO  [ckan.cli] Using configuration file /etc/ckan/default/ckan.ini_
+	_...._
+	_...._
 
 Access it on http://localhost:5000
 
