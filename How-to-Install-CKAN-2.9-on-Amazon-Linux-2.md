@@ -207,14 +207,14 @@ Install Dependencies First
 	- DB Initialization and Create tables:
 			
 	(default) ckan -c /etc/ckan/default/ckan.ini db init
-	2020-12-15 23:24:30,051 INFO  [ckan.cli] Using configuration file /etc/ckan/default/ckan.ini
-	2020-12-15 23:24:30,051 INFO  [ckan.config.environment] Loading static files from public
-	2020-12-15 23:24:30,099 INFO  [ckan.config.environment] Loading templates from /home/ec2-user/ckan/lib/default/src/ckan/ckan/templates
-	2020-12-15 23:24:30,398 INFO  [ckan.config.environment] Loading templates from /home/ec2-user/ckan/lib/default/src/ckan/ckan/templates
-	2020-12-15 23:24:30,695 INFO  [ckan.cli.db] Initialize the Database
-	2020-12-15 23:24:30,844 INFO  [ckan.model] CKAN database version remains as: ccd38ad5fced (head)
-	2020-12-15 23:24:30,844 INFO  [ckan.model] Database initialised
-	Initialising DB: SUCCESS
+	`2020-12-15 23:24:30,051 INFO  [ckan.cli] Using configuration file /etc/ckan/default/ckan.ini`
+	`2020-12-15 23:24:30,051 INFO  [ckan.config.environment] Loading static files from public`
+	`2020-12-15 23:24:30,099 INFO  [ckan.config.environment] Loading templates from /home/ec2-user/ckan/lib/default/src/ckan/ckan/templates`
+	`2020-12-15 23:24:30,398 INFO  [ckan.config.environment] Loading templates from /home/ec2-user/ckan/lib/default/src/ckan/ckan/templates`
+	`2020-12-15 23:24:30,695 INFO  [ckan.cli.db] Initialize the Database`
+	`2020-12-15 23:24:30,844 INFO  [ckan.model] CKAN database version remains as: ccd38ad5fced (head)`
+	`2020-12-15 23:24:30,844 INFO  [ckan.model] Database initialised`
+	`Initialising DB: SUCCESS`
 
 	- Test Run your ckan
 
