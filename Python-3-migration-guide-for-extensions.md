@@ -233,7 +233,7 @@ You will receive an error in CKAN <2.9, if you are using an `asset` tag, as it w
 
      ```
      {% block scripts %}
-        {% set type = 'asset' if h.ckan_version() > '2.9' else 'resource' %}
+        {% set type = 'asset' if h.ckan_version().split('.')[1] | int >= 9 else 'resource' %}
         {% include 'ext/snippets/ext_' ~ type ~ '.html' %}
      {% endblock scripts %}
      ```
@@ -244,7 +244,7 @@ The `package` controller was divided into `dataset` and `resource` blueprints. U
      {# BEFORE #}
      {% link_for _('Datasets'), controller='package', action='search' %}
      {# AFTER #}
-     {% link_for _('Datasets'), controller='dataset' if h.ckan_version() > '2.9' else 'package', action='search' %}
+     {% link_for _('Datasets'), controller='dataset' if h.ckan_version().split('.')[1] | int >= 9 else 'package', action='search' %}
      ```
    
 ### Test suite
