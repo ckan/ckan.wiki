@@ -48,12 +48,12 @@ Inside the nginx.conf, I removed the snippet
 ``        }``  
 ``    }``   
 ========= remove this segment above =========  
-and insert the following snippet in its place:
+and insert the following snippet in its place:  
 ========= **insert this segment instead** (indenting isn't important in Nginx config) =========  
 ``server {``  
-``    listen      80;  ``
-``    location / {  ``
-``        proxy_pass http://127.0.0.1:5000;  ``
+``    listen      80;  ``  
+``    location / {  ``  
+``        proxy_pass http://127.0.0.1:5000;  ``  
 ``    }``  
 ``}``  
 ========= end of segment =========  
