@@ -147,7 +147,7 @@ Edit the ckan.ini file in the following areas and change the password for PSQL a
 ### Now, we need to make edits to solrconfig.xml for Solr v7.7:  
 from https://github.com/smotornyuk/ckan/blob/6cc90328de5f01f78b4ddacb256c57fda9e59bc0/doc/maintaining/installing/solr.rst  
 3 parts of solrconfig.xml needs updating:  
-Open /etc/solr/conf/solrconfig.xml and update next sections:  
+``vi /var/solr/data/ckan/conf/solrconfig.xml``  
 ======================edit solrconfig.xml ==========================  
 ### change 1. # add two lines after ``<int name"rows">10</int>``  
 
