@@ -192,15 +192,18 @@ from ec2-user:
 ``vi /var/lib/pgsql/11/data/pg_hba.conf``  
 ====================edit pg_hba.conf ========================  
 pgsql needs to accept md5 for IPv4 connections and not the default setting (I think default is ident)  
-``# IPv4 local connections:  ``
+``# IPv4 local connections:  ``  
 ``host    all             all             127.0.0.1/32            md5  ``  
 ===================end of editing pg_hba ====================  
 ``exit``--> go back to ec2-user  
 ``sudo systemctl restart postgresql-11``--> necessary everytime u change pg_hba  
 
+### Finishing up:  
 ``sudo su -s /bin/bash - ckan``  
 ``ln -s /usr/lib/ckan/default/ckan/who.ini /etc/ckan/default/who.ini``  
 ``ckan -c /etc/ckan/default/ckan.ini db init``  
 ``ckan -c /etc/ckan/default/ckan.ini run --host 0.0.0.0``  
 
-It has been a long installation process, but you should now have everything running. try creating a dataset and then visit Solr admin page to verify that Solr works as it should.  
+It has been a long installation process, but you should now have everything running.  
+Try visiting ckan at http://ec2-instance-ipv4 and it should load.  
+Try creating a dataset and then visit Solr admin page to verify that Solr works as it should.  
