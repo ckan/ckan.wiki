@@ -1,4 +1,4 @@
-just wanna share my **complete** installation steps on installing the configuration above, which i think is useful if anyone is concerned about using EOL versions of software, since i've learned much from this community. I used conda environment because it is more familiar to me. Also, if there is any steps that i could have done differently or is unnecessary, appreciate any inputs, since I'm still learning.  
+just wanna share my complete installation steps on installing the configuration above, which i think is useful if anyone is concerned about using EOL versions of software, since i've learned much from this community. I used conda environment because it is more familiar to me. Also, if there is any steps that i could have done differently or is unnecessary, appreciate any inputs, since I'm still learning.  
 
 I wanted to install Solr8.4 using the PR that @smotornyuk created at https://github.com/ckan/ckan/pull/5143, but i couldn't figure out some of the steps described.
 
