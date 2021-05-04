@@ -82,7 +82,10 @@ Replace any imports like `paste.*` and `pylons.*` with `ckan.plugins.toolkit`. U
 
 ### Dependencies must be python 3 compatible
 
-Check if any python libraries that your extension depends on is Python 2 only. Replace if so.
+Check if any python libraries that your extension depends on is Python 2 only. Replace if so. You can use [caniusepython3](https://pypi.org/project/caniusepython3/) from your virtualenv to identify any blocking dependencies.
+
+    $ caniusepython3 -r requirements.txt
+
 
 ### Update Travis CI config
 
