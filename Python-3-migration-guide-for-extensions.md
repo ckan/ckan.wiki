@@ -78,7 +78,12 @@ If your extension has any controllers (`IMapper` + `BaseController`), they need 
 
 ### Import from core ckan using toolkit
 
-Replace any imports like `paste.*` and `pylons.*` with `ckan.plugins.toolkit`. Use the toolkit whenever possible (or use [ckantoolkit](https://github.com/ckan/ckantoolkit) if the method or object is not on the core toolkit)
+Replace any imports like `paste.*` and `pylons.*` with `ckan.plugins.toolkit`. Use the toolkit whenever possible (or use [ckantoolkit](https://github.com/ckan/ckantoolkit) if the method or object is not on the core toolkit).
+
+A simple test is to grep for any occurrences of `paste` or `pylons` in import statements.
+
+    $ git grep -w 'paste\|pylons'
+
 
 ### Dependencies must be python 3 compatible
 
