@@ -134,13 +134,15 @@ The goal here is allow conditional loading of version-specific interfaces and me
 3. Create `ckanext/ext/plugin/flask_plugin.py` and `ckanext/ext/plugin/pylons_plugin.py`. Each of those files contains version-specific plugin-mixin (just ordinary CKAN plugin). In our case, `flask_plugin` adds new routes via blueprint, and `pylons_plugin` is doing it via before_map from IMapper.
 4. Depending on current CKAN version, import one of the sub-plugins into main plugin 
    ```python
+   import ckan.plugins as p
+
    try:
-       tk.requires_ckan_version("2.9")
-   except CkanVersionException:
+       p.toolkit.requires_ckan_version("2.9")
+   except p.toolkit.CkanVersionException:
        from ckanext.ext.plugin.pylons_plugin import MixinPlugin
    else:
        from ckanext.ext.plugin.flask_plugin import MixinPlugin
-   ```
+   ``` 
 5. Add version-specific plugin as a mixin to the main plugin class
    ```python
    class MyPlugin(MixinPlugin, p.SingletonPlugin):
