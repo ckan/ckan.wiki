@@ -281,6 +281,7 @@ with assert_raises(exc) as cm:      -> with pytest.raises(RuntimeError) as excin
 assert 'error msg' in cm.exception     assert 'error msg' in str(excinfo.value)
 ```
 
+The old [`FunctionalTestBase`](https://docs.ckan.org/en/2.9/contributing/testing.html?highlight=functionaltestbase#ckan.tests.helpers.FunctionalTestBase) is deprecated and should no longer be used. It is replaced by various pytest fixtures.
 Common things can be done with these decorators, added to test classes or methods:
 ```
 @pytest.mark.usefixtures(u"clean_db")  # instead of calling helpers.reset_db() or model.repo.rebuild_db()
