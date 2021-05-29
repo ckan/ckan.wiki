@@ -74,7 +74,7 @@ Even before you starting the actual Python 3 update, there are often plenty of t
 
 ### Convert controllers to flask views/blueprints
 
-If your extension has any controllers (`IMapper` + `BaseController`), they need converting to blueprints (`IBlueprint`). (Controllers will still work in CKAN 2.9, but not 3.0. Blueprints are compatible from CKAN 2.7)
+If your extension has any controllers (`IMapper` + `BaseController`), they need converting to blueprints (`IBlueprint`). (Controllers will still work in CKAN 2.9 (py2), but not Python 3. Blueprints are compatible from CKAN 2.7)
 
 ### Import from core ckan using toolkit
 
