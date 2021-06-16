@@ -6,6 +6,7 @@ Past developer meeting notes: [[Dev Meeting Notes]] These meetings are open to e
 
 ## Popular pages:
 
+* [Weekly Developer Meetings](https://github.com/ckan/ckan/wiki/Weekly-Developer-Meetings)
 * [Python 3 migration guide for extensions](https://github.com/ckan/ckan/wiki/Python-3-migration-guide-for-extensions)
 
 
