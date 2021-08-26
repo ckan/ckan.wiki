@@ -139,6 +139,65 @@ Backend: Redis
 -------------
 CKAN 2.7+ requires a Redis cluster.
 
+Backend: Job workers
+-------------
+The asynchronous job workers can be hosted separately from the CKAN instance. In a HA setup, this may improve stability and responsiveness (since a heavily loaded job queue will not directly affect the web application), and allows the application and jobs to be scaled up or out independently of each other.
+
+Job workers require a copy of the CKAN config file; access to the database, Redis cluster, and Solr; and usually a management process such as Supervisord. They do not require a load balancer.
+
+On the job server:
+
+* Create a virtualenv and install CKAN source and its dependencies.
+
+* Copy the config file from your CKAN instance to the same location, eg `/etc/ckan/default/production.ini`
+
+* Install Supervisor, eg:
+
+        sudo apt-get install supervisor
+
+* Set up a config file for each type of worker you want to run, eg:
+
+        [unix_http_server]
+        file=/var/tmp/supervisor.sock
+
+        [rpcinterface:supervisor]
+        supervisor.rpcinterface_factory = supervisor.rpcinterface:make_main_rpcinterface
+
+        ; =======================================================
+        ; Supervisor configuration for CKAN background job worker
+        ; =======================================================
+
+        [program:ckan-worker]
+
+        ; Use the full paths to the virtualenv and your configuration file here.
+        command=/usr/lib/ckan/default/bin/ckan -c /etc/ckan/default/production.ini jobs worker
+
+        ; User the worker runs as.
+        user=ckan
+
+        ; Start just a single worker. Increase this number if you have many or
+        ; particularly long running background jobs.
+        numprocs=1
+        process_name=%(program_name)s-%(process_num)02d
+
+        ; Log files.
+        stdout_logfile=/var/log/ckan/ckan-worker.log
+        stderr_logfile=/var/log/ckan/ckan-worker.log
+
+        ; Make sure that the worker is started on system start and automatically
+        ; restarted if it crashes unexpectedly.
+        autostart=true
+        autorestart=true
+
+        ; Number of seconds the process has to run before it is considered to have
+        ; started successfully.
+        startsecs=10
+
+        ; Need to wait for currently executing tasks to finish at shutdown.
+        ; Increase this if you have very long running tasks.
+        stopwaitsecs = 600
+
+
 [1]: http://wiki.postgresql.org/wiki/Replication,_Clustering,_and_Connection_Pooling
 [2]: http://www.postgresql.org/docs/9.1/static/warm-standby.html
 [3]: http://www.postgresql.org/docs/8.4/static/continuous-archiving.html
