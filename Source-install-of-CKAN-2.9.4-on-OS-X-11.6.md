@@ -1,0 +1,104 @@
+# Source Install CKAN on OS X 11.6
+
+## 1. [Optional] Build out conda distribution
+
+Other flavours of python 3 probably work though at the time of writing 3.10 suffers from a [pg-config error](https://stackoverflow.com/questions/11618898/pg-config-executable-not-found)
+
+```bash
+$ conda create -n python-3-6-8
+$ conda activate python-3-6-8
+$ conda config --set channel_priority false
+$ conda install python=3.6.8
+```
+
+## 2. Make new venv
+
+```bash
+$ python -m venv ckan
+$ source ckan/bin/activate
+```
+
+## 3. Install required services (postgres, redis, solr, tomcat)
+
+```bash
+$ brew update 
+$ brew install postgresql
+$ brew install redis
+$ brew install solr
+$ brew install tomcat
+```
+
+## 4. Install project dependencies
+
+```bash
+$ pip install setuptools==44.1.0
+$ pip install --upgrade pip
+$ pip install -e 'git+https://github.com/ckan/ckan.git@ckan-2.9.4#egg=ckan[requirements]'
+$ pip install -e 'git+https://github.com/ckan/ckan.git@ckan-2.9.4#egg=ckan[dev-requirements]'
+```
+
+⚠️ During installation I found it was necessary to also install `pymagic` (as per [this solution](https://github.com/Yelp/elastalert/issues/1927#issuecomment-425040424))
+
+```
+$ pip uninstall python-magic
+$ pip install python-magic-bin==0.4.14
+```
+
+## 5. Start postgresql and initialise databases
+
+Helpful primer on using postgres helpers on osx  
+https://www.codementor.io/@engineerapart/getting-started-with-postgresql-on-mac-osx-are8jcopb
+
+
+```
+$ brew services start postgresql
+# can confirm this is working with
+$ psql postgres
+
+# list databases
+$$ \l
+$$ exit
+
+# create ckan user on postgres
+createuser -S -D -R -P ckan_default
+# write and store password
+
+# create initial db
+$ createdb -O ckan_default ckan_test -E utf-8
+```
+
+## 6. Create ckan config and update
+
+```
+$ ckan generate config /etc/ckan/default/ckan.ini
+```
+
+Update `ckan.ini` to include 
+```
+sqlalchemy.url = postgresql://ckan_default:{PASSWORD}@localhost/ckan_default
+```
+
+## 7. Start `redis` and update storage config
+
+```bash
+$ brew services start redis
+$ redis-cli ping
+# => pong
+
+Update storage settings in `ckan.ini`
+
+```bash
+$ mkdir /var/lib/ckan/default
+
+# Then update ckan.ini
+
+## Storage Settings
+ckan.storage_path = /var/lib/ckan/default
+```
+
+## 8. Setup solr and tomcat
+
+```
+$ brew services start solr
+$ brew services start tomcat
+```
