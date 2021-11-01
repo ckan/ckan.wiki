@@ -7,6 +7,8 @@ Links to wiki pages about installing different versions of CKAN on different ope
 
 [[How to Install CKAN 2.9 on OSX]]
 
+[[Source install of CKAN 2.9.4 on OS X 11.6]]
+
 ### Version 2.8
 [[How to Install CKAN 2.8.3 on Debian]]
 
