@@ -183,3 +183,16 @@ With the Ckan data created in solr, `/etc/ckan/default/ckan.ini` needs updating 
 ckan.site_id = default
 solr_url = http://127.0.0.1:8983/solr/ckan
 ```
+
+## 9. Initialise and Start ckan
+
+```
+# initialise DB
+$ ckan -c /etc/ckan/default/ckan.ini db init
+$ CKAN_INI=/etc/ckan/default/ckan.ini ckan paster db init
+
+# start CKAN
+$ ckan -c /etc/ckan/default/ckan.ini run
+```
+
+Visit http://localhost:5000/ 
