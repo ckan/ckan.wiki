@@ -93,6 +93,8 @@ sqlalchemy.url = postgresql://ckan_default:{PASSWORD}@localhost/ckan_default
 
 ## 7. Start `redis` and update storage config
 
+Primer: https://redis.io/topics/quickstart
+
 ```bash
 $ brew services start redis
 $ redis-cli ping
@@ -112,7 +114,18 @@ ckan.storage_path = /var/lib/ckan/default
 
 ## 8. Setup solr and tomcat
 
+a. start services
 ```
 $ brew services start solr
 $ brew services start tomcat
+```
+
+b. update server.xml
+
+```bash
+$ vim /usr/local/Cellar/tomcat/10.0.12/libexec/conf/server.xml
+```
+
+```xml 
+<Connector port="8983" protocol="HTTP/1.1" connectionTimeout="20000" redirectPort="8443" />
 ```
