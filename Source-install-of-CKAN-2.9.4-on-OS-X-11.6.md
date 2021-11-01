@@ -141,19 +141,24 @@ name: ckan
 instanceDir: ckan
 ```
 
+d. update schema for new ckan core:
+
 Copy `ckan/ckan/config/solr/schema.xml` to `/usr/local/var/lib/solr/ckan/schema.xml`
 
-The default schema is out of date for solr 8, so update:
+The default ckan schema is out of date for solr 8, so update:
 
 
-```
+```xml
 # change 
 <defaultSearchField>text</defaultSearchField>
 <solrQueryParser defaultOperator="AND"/>
+
 # to
 <df>text</df>
 <solrQueryParser q.op="AND"/>
 ```
+
+e. gap fill ckan solr config
 
 Copy protwords, stopwords etc to ckan core in solr:
 
@@ -169,4 +174,12 @@ core.properties protwords.txt   stopwords.txt
 currency.xml    schema.xml.bak  synonyms.txt
 ```
 
+f. update ckan.ini to reflect new ckan core
 
+With the Ckan data created in solr, `/etc/ckan/default/ckan.ini` needs updating to point at the new location
+
+```ini
+## Search Settings
+ckan.site_id = default
+solr_url = http://127.0.0.1:8983/solr/ckan
+```
