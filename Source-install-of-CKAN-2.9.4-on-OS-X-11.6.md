@@ -167,6 +167,6 @@ $ ls /usr/local/var/lib/solr/ckan
 conf            data            solrconfig.xml
 core.properties protwords.txt   stopwords.txt
 currency.xml    schema.xml.bak  synonyms.txt
-``
+```
 
 
