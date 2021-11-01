@@ -67,6 +67,19 @@ createuser -S -D -R -P ckan_default
 $ createdb -O ckan_default ckan_test -E utf-8
 ```
 
+Initialise ckan db
+
+```
+ckan -c /etc/ckan/default/ckan.ini db init
+```
+
+⚠️ I also needed to update asset ownership at this stage
+
+```
+$ sudo chown -R `whoami` /var/lib/ckan/default
+$ sudo chmod -R u+rwx /var/lib/ckan/default
+```
+
 ## 6. Create ckan config and update
 
 ```
@@ -84,6 +97,7 @@ sqlalchemy.url = postgresql://ckan_default:{PASSWORD}@localhost/ckan_default
 $ brew services start redis
 $ redis-cli ping
 # => pong
+```
 
 Update storage settings in `ckan.ini`
 
