@@ -129,3 +129,44 @@ $ vim /usr/local/Cellar/tomcat/10.0.12/libexec/conf/server.xml
 ```xml 
 <Connector port="8983" protocol="HTTP/1.1" connectionTimeout="20000" redirectPort="8443" />
 ```
+
+http://localhost:8983/ => this should now point at solr
+
+c. add CKAN Core to solr and populate solr config
+
+Add core at http://localhost:8983/solr/#/~cores
+
+```
+name: ckan
+instanceDir: ckan
+```
+
+Copy `ckan/ckan/config/solr/schema.xml` to `/usr/local/var/lib/solr/ckan/schema.xml`
+
+The default schema is out of date for solr 8, so update:
+
+
+```
+# change 
+<defaultSearchField>text</defaultSearchField>
+<solrQueryParser defaultOperator="AND"/>
+# to
+<df>text</df>
+<solrQueryParser q.op="AND"/>
+```
+
+Copy protwords, stopwords etc to ckan core in solr:
+
+https://github.com/ckan/ckan/blob/master/contrib/docker/solr/Dockerfile#L11-L19 
+
+by the end of this you should have something like:
+
+```bash 
+$ ls /usr/local/var/lib/solr/ckan
+
+conf            data            solrconfig.xml
+core.properties protwords.txt   stopwords.txt
+currency.xml    schema.xml.bak  synonyms.txt
+``
+
+
