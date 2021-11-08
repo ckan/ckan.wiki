@@ -14,7 +14,7 @@ $ conda install python=3.6.8
 ## 2. Install CKAN, make new venv
 
 ```bash
-git clone git@github.com:ckan/ckan.git
+$ git clone git@github.com:ckan/ckan.git
 $ python -m venv ckan
 $ source ckan/bin/activate
 ```
