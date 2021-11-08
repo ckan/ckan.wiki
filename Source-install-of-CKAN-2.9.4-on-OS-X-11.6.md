@@ -74,6 +74,7 @@ Create ckan folders and a config
 sudo mkdir -p /etc/ckan/default
 sudo chown -R `whoami` /etc/ckan/
 ckan generate config /etc/ckan/default/ckan.ini
+ln -s ckan/config/who.ini /etc/ckan/default/who.ini
 ```
 
 Initialise ckan db
