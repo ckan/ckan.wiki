@@ -68,6 +68,14 @@ createuser -S -D -R -P ckan_default
 $ createdb -O ckan_default ckan_test -E utf-8
 ```
 
+Create ckan folders and a config
+
+```
+sudo mkdir -p /etc/ckan/default
+sudo chown -R `whoami` /etc/ckan/
+ckan generate config /etc/ckan/default/ckan.ini
+```
+
 Initialise ckan db
 
 ```
