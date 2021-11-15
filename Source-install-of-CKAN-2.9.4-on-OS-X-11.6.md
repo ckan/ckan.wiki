@@ -16,6 +16,7 @@ $ conda install python=3.6.8
 ```bash
 $ git clone git@github.com:ckan/ckan.git
 $ python -m venv ckan
+$ cd ckan
 $ source ckan/bin/activate
 ```
 
@@ -23,9 +24,8 @@ $ source ckan/bin/activate
 
 ```bash
 $ brew update 
-$ brew install postgresql
-$ brew install redis
-$ brew install solr
+$ brew install postgresql redis solr
+# Optional:
 $ brew install tomcat
 ```
 
