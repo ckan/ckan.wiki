@@ -2,7 +2,7 @@
 
 ## 1. [Optional] Build out conda distribution
 
-Other flavours of python 3 probably work though at the time of writing 3.10 suffers from a [pg-config error](https://stackoverflow.com/questions/11618898/pg-config-executable-not-found)
+Other flavours of python 3 probably work though at the time of writing 3.10 suffers from a [pg-config error](https://stackoverflow.com/questions/11618898/pg-config-executable-not-found) and 3.9 suffers from [xml.etree.ElementTree.Element' object has no attribute 'getiterator'](https://gist.github.com/easternbloc/6258a5bcfcdf35b211488c271107dba6#file-gistfile1-txt-L169)
 
 ```bash
 $ conda create -n python-3-6-8
