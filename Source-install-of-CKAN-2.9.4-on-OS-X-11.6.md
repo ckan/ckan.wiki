@@ -65,7 +65,7 @@ createuser -S -D -R -P ckan_default
 # write and store password
 
 # create initial db
-$ createdb -O ckan_default ckan_test -E utf-8
+$ createdb -O ckan_default ckan_default -E utf-8
 ```
 
 Create ckan folders and a config
@@ -75,19 +75,6 @@ sudo mkdir -p /etc/ckan/default
 sudo chown -R `whoami` /etc/ckan/
 ckan generate config /etc/ckan/default/ckan.ini
 ln -s ckan/config/who.ini /etc/ckan/default/who.ini
-```
-
-Initialise ckan db
-
-```
-ckan -c /etc/ckan/default/ckan.ini db init
-```
-
-⚠️ I also needed to update asset ownership at this stage
-
-```
-$ sudo chown -R `whoami` /var/lib/ckan/default
-$ sudo chmod -R u+rwx /var/lib/ckan/default
 ```
 
 ## 6. Create ckan config and update
@@ -113,31 +100,26 @@ $ redis-cli ping
 
 Update storage settings in `ckan.ini`
 
-```bash
+⚠️ I also needed to update asset ownership at this stage
+
+```
+$ sudo chown -R `whoami` /var/lib/ckan
+$ sudo chmod -R u+rwx /var/lib/ckan
 $ mkdir /var/lib/ckan/default
+```
 
 # Then update ckan.ini
 
+```
 ## Storage Settings
 ckan.storage_path = /var/lib/ckan/default
 ```
 
-## 8. Setup solr and tomcat
+## 8. Setup solr
 
 a. start services
 ```
 $ brew services start solr
-$ brew services start tomcat
-```
-
-b. update server.xml
-
-```bash
-$ vim /usr/local/Cellar/tomcat/10.0.12/libexec/conf/server.xml
-```
-
-```xml 
-<Connector port="8983" protocol="HTTP/1.1" connectionTimeout="20000" redirectPort="8443" />
 ```
 
 http://localhost:8983/ => this should now point at solr
@@ -150,6 +132,9 @@ Add core at http://localhost:8983/solr/#/~cores
 name: ckan
 instanceDir: ckan
 ```
+
+⚠️ This will probably shout about missing files, which you can update below and try again
+
 
 d. update schema for new ckan core:
 
