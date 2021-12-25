@@ -55,7 +55,6 @@ yum install -y wget policycoreutils-python python3-devel libpq-dev python3-pip p
 
 ```bash
 yum install https://download.postgresql.org/pub/repos/yum/reporpms/EL-7-x86_64/pgdg-redhat-repo-latest.noarch.rpm
-```
 
 
 - Install global python packages
