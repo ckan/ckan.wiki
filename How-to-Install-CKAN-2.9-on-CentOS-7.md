@@ -67,7 +67,7 @@ pip3 install supervisor
 pip3 install PasteScript
 pip3 install PasteDeploy
 ```
-```
+
 
 ## 2. Setup and Configure a PostgreSQL
 To install the PostgreSQL server and required packages use the following command:
