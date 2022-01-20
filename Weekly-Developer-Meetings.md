@@ -1,9 +1,3 @@
----
-**We are taking a Dev Meetings winter / summer break (depending on your hemisphere) until January 11ty 2022 (we'll still be checking issues and PRs)**
-**See you in 2022!**
-
----
-
 The Tech Team meets twice a week to review incoming Pull Requests and Issues and discuss issues related around CKAN development.
 
 **These meetings are open to everyone.** :earth_asia: :earth_americas: :earth_africa: 
