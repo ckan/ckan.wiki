@@ -91,7 +91,7 @@ Create the gunicorn configuration file ``/etc/ckan/default/ckan-gunicorn.ini``
     user = 'www-data'
     group = 'www-data'  
 
-Run: ``/usr/lib/ckan/default/bin/gunicorn -i /etc/ckan/default/ckan-uwsgi.ini``    
+Run: ``/usr/lib/ckan/default/bin/gunicorn -i /etc/ckan/default/ckan-gunicorn.ini``    
 
 
 ### c. Apache
