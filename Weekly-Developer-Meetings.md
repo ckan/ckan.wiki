@@ -16,7 +16,7 @@ https://gitter.im/ckan/chat
 
 The current times for the meetings are:
 
-* **Tuesdays** 13:00 UTC ([Convert to your local time](https://www.timeanddate.com/worldclock/converter.html?p1=1440))
-* **Thursdays** 13:00 UTC ([Convert to your local time](https://www.timeanddate.com/worldclock/converter.html?p1=1440))
+* **Tuesdays** 13:00 UTC ([Convert to your local time](https://www.timeanddate.com/worldclock/converter.html?iso=20220329T130000&p1=1440))
+* **Thursdays** 13:00 UTC ([Convert to your local time](https://www.timeanddate.com/worldclock/converter.html?iso=20220329T130000&p1=1440)))
 
 Add to your calendar: [Google Calendar](https://calendar.google.com/calendar/embed?src=rgqdb41dah0j4k77nt0hg57t1c%40group.calendar.google.com&ctz=Europe%2FMadrid) | [iCal](https://calendar.google.com/calendar/ical/rgqdb41dah0j4k77nt0hg57t1c%40group.calendar.google.com/public/basic.ics)
