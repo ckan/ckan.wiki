@@ -1,3 +1,5 @@
+[![Stand With Ukraine](https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/banner2-direct.svg)](https://standwithukraine.pp.ua)
+
 Welcome to the CKAN wiki!
 
 Links to wiki pages about installing different versions of CKAN on different operating systems: [[How to Install CKAN]].
