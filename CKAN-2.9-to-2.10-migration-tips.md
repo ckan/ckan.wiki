@@ -43,7 +43,52 @@ class MyPlugin():
         # Do whatever
 ```
 
-### No builtin functions as valiadators
+### No builtin functions as validators
+
+If you are using a custom dataset schema, you might several failures similar to this one:
+
+```
+E           TypeError: str cannot be used as validator because it is not a user-defined function
+```
+
+On CKAN 2.10 you can no longer use built-in Python functions like `str()`, `bool()` or the old `unicode()` as field validators.
+The most common cause for this is using `unicode` as a validator for one or more of your fields, for instance if using ckanext-scheming:
+
+```json
+    {
+      "field_name": "my_custom_field",
+      "label": "My custom field",
+      "validators": "ignore_missing unicode",
+    }
+```
+You just need to replace it with the core validator `unicode_safe`:
+
+```json
+    {
+      "field_name": "my_custom_field",
+      "label": "My custom field",
+      "validators": "ignore_missing unicode_safe",
+    }
+```
+
+If you are not using ckanext-scheming and are extending the dataset schema directly with [`IDatasetForm`](http://docs.ckan.org/en/latest/extensions/plugin-interfaces.html#ckan.plugins.interfaces.IDatasetForm) you will have to import the validator with `toolkit.get_validator()` as usual, eg:
+
+```python
+
+class MyPlugin():
+
+   def create_package_schema(self):
+       ignore_missing = tk.get_validator("ignore_missing")                                                                                                                                                                                                                                
+       unicode_safe = tk.get_validator("unicode_safe")
+       schema = default_create_package_schema()
+       schema["my_custom_field"] = [ignore_missing unicode_safe]
+       return schema
+
+```
+
+_Note_: `unicode_safe` was introduced in CKAN 2.8. If you need to use it on a previous CKAN version you can import it from the [ckantoolkit](https://github.com/ckan/ckantoolkit) package (using at least version 0.0.7)
+
+
 
 ### mock library imports
 
