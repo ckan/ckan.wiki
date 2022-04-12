@@ -120,3 +120,40 @@ except ImportError:
 
 
 ### Bootstrap 5 data attributes
+
+
+CKAN 2.10 ships with Bootstrap 5 by default. The custom HTML data attributes used by the Bootstrap JS components (eg modal dialogs, popups, etc) are now prefixed with `data-bs-` instead of just `data-`, so you need to update those to trigger the actions:
+
+```diff
+diff --git a/ckanext/harvest/templates/source/new_source_form.html b/ckanext/harvest/templates/source/new_source_form.html
+index 6ea495a4..eda3e201 100644
+--- a/ckanext/harvest/templates/source/new_source_form.html
++++ b/ckanext/harvest/templates/source/new_source_form.html
+@@ -37,7 +37,7 @@
+         <label class="radio">
+           <input type="radio" name="source_type" value="{{ harvester['name'] }}" {{ "checked " if checked }} data-module="harvest-type-change">
+           {{ harvester['title'] }}
+-          <i class="fa fa-question-circle icon-question-sign muted" title="{{ harvester['description'] }}" data-toggle="tooltip"></i>
++          <i class="fa fa-question-circle icon-question-sign muted" title="{{ harvester['description'] }}" data-bs-toggle="tooltip"></i>
+         </label>
+       {% endfor %}
+     </div>
+```
+
+If your plugin needs to support different Bootstrap / CKAN versions you can just add both versions of the data attributes and the other one will be ignored:
+
+```diff
+diff --git a/ckanext/harvest/templates/source/new_source_form.html b/ckanext/harvest/templates/source/new_source_form.html
+index 6ea495a4..eda3e201 100644
+--- a/ckanext/harvest/templates/source/new_source_form.html
++++ b/ckanext/harvest/templates/source/new_source_form.html
+@@ -37,7 +37,7 @@
+         <label class="radio">
+           <input type="radio" name="source_type" value="{{ harvester['name'] }}" {{ "checked " if checked }} data-module="harvest-type-change">
+           {{ harvester['title'] }}
+-          <i class="fa fa-question-circle icon-question-sign muted" title="{{ harvester['description'] }}" data-toggle="tooltip"></i>
++          <i class="fa fa-question-circle icon-question-sign muted" title="{{ harvester['description'] }}" data-bs-toggle="tooltip" data-toggle="tooltip"></i>
+         </label>
+       {% endfor %}
+     </div>
+```
