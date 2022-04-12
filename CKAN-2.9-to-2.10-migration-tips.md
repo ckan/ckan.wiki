@@ -1,5 +1,9 @@
-:construction: Work in Progress :construction: 
+:construction: **Work in Progress** :construction: 
 
+This is an ongoing effort to document common issues when upgrading extensions from CKAN 2.9 to CKAN 2.10. Feel free to add new items as long as they are not too specific to your particular extension.
+
+
+## Plugins
 
 ### IPackageController hooks renamed
 
@@ -88,7 +92,7 @@ class MyPlugin():
 
 _Note_: `unicode_safe` was introduced in CKAN 2.8. If you need to use it on a previous CKAN version you can import it from the [ckantoolkit](https://github.com/ckan/ckantoolkit) package (using at least version 0.0.7)
 
-
+## Tests
 
 ### mock library imports
 
@@ -118,6 +122,7 @@ except ImportError:
     from mock import patch, Mock
 ```
 
+## Frontend
 
 ### Bootstrap 5 data attributes
 
