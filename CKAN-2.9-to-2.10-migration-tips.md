@@ -92,4 +92,31 @@ _Note_: `unicode_safe` was introduced in CKAN 2.8. If you need to use it on a pr
 
 ### mock library imports
 
+This is a Python 3.9 support issue, but is more likely to surface on recent CKAN versions:
+
+```
+Traceback:
+/usr/local/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+ckanext/scheming/tests/test_helpers.py:3: in <module>
+    from mock import patch, Mock
+E   ModuleNotFoundError: No module named 'mock'
+
+```
+You just need to update your `mock` imports to:
+
+```python
+from unittest.mock import patch, Mock
+```
+If you need to support multiple Python / CKAN versions you can use:
+
+```python
+from mock import patch, Mock
+try:
+    from unittest.mock import patch, Mock
+except ImportError:
+    from mock import patch, Mock
+```
+
+
 ### Bootstrap 5 data attributes
