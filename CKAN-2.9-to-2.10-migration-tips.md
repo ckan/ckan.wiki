@@ -115,7 +115,6 @@ from unittest.mock import patch, Mock
 If you need to support multiple Python / CKAN versions you can use:
 
 ```python
-from mock import patch, Mock
 try:
     from unittest.mock import patch, Mock
 except ImportError:
