@@ -116,6 +116,78 @@ except ImportError:
 
 ## Tests
 
+### Test classes setup methods not firing or firing in wrong order
+
+On pytest 7.x (CKAN 2.10), test classes `setup()` methods (inherited from nose) are not fired or fired before the provided fixtures (thus bypassing db cleaning, etc). It's unclear if this is a regression in pytest or expected behaviour (https://github.com/pytest-dev/pytest/discussions/10005) but in any case it's a good idea to migrate to the recommended pytest way of using fixtures for this.
+
+For instance:
+
+```python
+@pytest.mark.usefixtures("clean_db", "clean_index")
+class TestSomeSearch:
+
+    def setup(self):
+
+       factories.Dataset()
+       factories.Dataset()
+
+    def test_search():
+
+       assert call_action("package_search", q="*:*")["count"] == 2
+```
+
+Can be migrated to:
+
+```python
+@pytest.fixture
+def some_search_fixtures():
+   factories.Dataset()
+   factories.Dataset()
+
+
+@pytest.mark.usefixtures("clean_db", "clean_index", "some_search_fixtures")
+class TestSomeSearch:
+
+    def test_search():
+
+       assert call_action("package_search", q="*:*")["count"] == 2
+```
+
+Methods to be run at the end of the test (`teardown()` in nose) should be run after yielding on the fixture:
+
+```python
+@pytest.fixture
+def some_search_fixtures():
+   # Anything here will be run before running the test
+   factories.Dataset()
+   factories.Dataset()
+   yield
+   # Anything here will be run after running the test
+   helpers.clean_db()
+```
+
+If you need to share references of the created objects in a fixture across tests you can do:
+
+```python
+@pytest.fixture
+def some_search_fixtures():
+   return {
+       "dataset1": factories.Dataset(),
+       "dataset2": factories.Dataset()
+   }
+   # Or just return locals()
+
+
+@pytest.mark.usefixtures("clean_db", "clean_index")
+class TestSomeSearch:
+
+    def test_search(some_search_fixtures):
+
+       assert call_action("package_search", q="*:*")["results"][0]["title"] == some_search_fixtures["dataset1"]["title"]
+```
+
+
+
 ### mock library imports
 
 This is a Python 3.9 support issue, but is more likely to surface on recent CKAN versions:
