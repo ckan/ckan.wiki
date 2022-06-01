@@ -9,7 +9,7 @@ Past developer meeting notes: [[Dev Meeting Notes]] These meetings are open to e
 
 * [Weekly Developer Meetings](https://github.com/ckan/ckan/wiki/Weekly-Developer-Meetings)
 * [Python 3 migration guide for extensions](https://github.com/ckan/ckan/wiki/Python-3-migration-guide-for-extensions)
-
+* [CKAN 2.9 to 2.10 migration tips](https://github.com/ckan/ckan/wiki/CKAN-2.9-to-2.10-migration-tips)
 
 
 
