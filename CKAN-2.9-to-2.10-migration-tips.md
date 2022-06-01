@@ -92,6 +92,28 @@ class MyPlugin():
 
 _Note_: `unicode_safe` was introduced in CKAN 2.8. If you need to use it on a previous CKAN version you can import it from the [ckantoolkit](https://github.com/ckan/ckantoolkit) package (using at least version 0.0.7)
 
+### Activity model imports
+
+If your plugin imports the Activity model class you will get this error:
+
+    AttributeError: module 'ckan.model' has no attribute 'Activity'
+
+Activities were moved to a separate plugin in []() so you need to update the import path:
+
+```python
+from ckanext.activity.model import Activity
+```
+
+Or if you need to maintain compatibility with CKAN<=2.9:
+
+```python
+try:
+    from ckanext.activity.model import Activity
+except ImportError:
+    from ckan.model import Activity
+```
+
+
 ## Tests
 
 ### mock library imports
