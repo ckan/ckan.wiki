@@ -1,5 +1,7 @@
 This was written as part of the review process for [#6560](https://github.com/ckan/ckan/pull/6560). It might not be up to date
 
+# Process Overview
+
 ## CKAN < 2.10 (Repoze.who)
 
 ### Log in a user
@@ -50,3 +52,11 @@ This was written as part of the review process for [#6560](https://github.com/ck
         * a plugin calls `flask_login.login_user` (or sets `g.user`)
 
     2.2. If not already set, we set `g.user` and `g.userobj` for backwards compatibility
+
+# Cookies
+
+## CKAN < 2.10
+
+As mentioned in the previous section, the logged-in user identifier is stored in the `auth_tkt` cookie. We [customize](https://github.com/ckan/ckan/blob/master/ckan/lib/repoze_plugins/auth_tkt.py#L100:L104) repoze's defaults to ensure that this cookie is set with `Secure=false, HttpOnly=true, SameSite=Lax` by default and to allow to change these based on [config options](http://docs.ckan.org/en/latest/maintaining/configuration.html#repoze-who-settings).
+
+
