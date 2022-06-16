@@ -53,10 +53,39 @@ This was written as part of the review process for [#6560](https://github.com/ck
 
     2.2. If not already set, we set `g.user` and `g.userobj` for backwards compatibility
 
-# Cookies
+# Cookies and Sessions
 
 ## CKAN < 2.10
 
 As mentioned in the previous section, the logged-in user identifier is stored in the `auth_tkt` cookie. We [customize](https://github.com/ckan/ckan/blob/master/ckan/lib/repoze_plugins/auth_tkt.py#L100:L104) repoze's defaults to ensure that this cookie is set with `Secure=false, HttpOnly=true, SameSite=Lax` by default and to allow to change these based on [config options](http://docs.ckan.org/en/latest/maintaining/configuration.html#repoze-who-settings).
 
+Additionally, Flask creates its own `ckan` session cookie, but by default nothing is stored in it, as CKAN uses [Beaker](https://beaker.readthedocs.io/en/latest/sessions.html) as session backend with the local file backend enabled by default to store the session contents.
+
+## CKAN >= 2.10
+
+With Flask-login, the `auth_tkt` cookie does not exist any more, the logged-in user identifier is stored in the Flask session. Because of the default Beaker backend, this session information is stored on the server. This means that if the session data is deleted, the user will be logged out.
+
+As the default backend for Beaker is the local files one (on `/tmp`), this can happen for instance:
+
+* if the CKAN container is redeployed in a Docker / cloud setup
+* if the sessions are preiodically cleaned by an external script
+
+Here's a summary of the behaviour changes between CKAN versions:
+
+| Action | CKAN < 2.10 | CKAN >= 2.10 |
+| ------ | ----------- | ------------ |
+| Clear cookies | User logged out | User logged out (If `remember_me` cookie is deleted) |
+| Clear server sessions | User still logged in | User logged out |
+
+The way to keep the old behaviour with the Beaker backend is to store the session data in the [cookie itself](https://beaker.readthedocs.io/en/latest/sessions.html#cookie-based) (but this stores *all* session data, not just the user identifier):
+
+```
+# ckan.ini
+beaker.session.type = cookie
+beaker.session.validate_key = tT0ka0aOAWEPbvSOSog7c4ZFu
+
+# These should probably be defaults anyway
+beaker.session.httponly = True
+
+```
 
