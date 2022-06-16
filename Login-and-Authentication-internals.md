@@ -90,3 +90,4 @@ beaker.session.secure = True
 beaker.session.samesite = Lax # or Strict
 ```
 
+One thing to note is that by default Flask without the Beaker middleware would store the session information in the cookie.
