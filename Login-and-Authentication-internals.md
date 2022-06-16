@@ -86,6 +86,7 @@ beaker.session.validate_key = tT0ka0aOAWEPbvSOSog7c4ZFu
 
 # These should probably be defaults anyway
 beaker.session.httponly = True
-
+beaker.session.secure = True
+beaker.session.samesite = Lax # or Strict
 ```
 
