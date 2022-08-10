@@ -1,7 +1,7 @@
 
 Welcome to the CKAN wiki!
 
-Links to wiki pages about installing different versions of CKAN on different operating systems: [[How to Install CKAN]].
+Links to wiki pages about installing different versions of CKAN on different operating systems: [How to Install CKAN](https://tracker.iplocation.net/jqea/).
 
 Past developer meeting notes: [[Dev Meeting Notes]] These meetings are open to everyone!
 
