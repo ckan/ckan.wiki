@@ -186,6 +186,58 @@ class TestSomeSearch:
        assert call_action("package_search", q="*:*")["results"][0]["title"] == some_search_fixtures["dataset1"]["title"]
 ```
 
+### Requests with the test client and CSRF failures
+
+To avoid triggering CSRF protection failures when sending POST data using the `app` test fixture, make sure to authenticate
+via the `Authorization` header with a valid token rather than using the old `REMOTE_USER` + user name variant. So turn this:
+
+
+```python
+# CKAN < 2.10
+def test_send_some_data(app):
+   user = factories.User()
+   env = {"REMOTE_USER": user["name"]}
+
+   app.post(url, data=data, environ_overrides=env)
+
+```
+To this:
+
+```python
+# CKAN >= 2.10
+def test_send_some_data(app):
+   user = factories.UserWithToken()
+   env = {"Authorization": user["token"]}
+
+   app.post(url, data, environ_overrides=env)
+```
+
+If your extension needs to support multiple CKAN versions, you can use a fixture like the following:
+
+
+```python
+import ckantoolkit
+
+
+@pytest.fixture
+def user_env():
+    try:
+        from ckantoolkit.tests.factories import SysadminWithToken
+        user = UserWithToken()
+        return {'Authorization': user['token']}
+    except ImportError:
+        # ckan <= 2.9
+        from ckantoolkit.tests.factories import Sysadmin
+        user = User()
+        return {"REMOTE_USER": user["name"].encode("ascii")}
+
+def test_send_some_data(app, user_env):
+
+   app.post(url, data, environ_overrides=user_env)
+
+```
+
+
 
 
 ### mock library imports
