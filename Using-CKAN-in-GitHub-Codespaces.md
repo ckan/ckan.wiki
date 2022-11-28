@@ -18,8 +18,23 @@ This might interest you if you:
 
 # Setting up a GitHub Codespace
 
-Codespaces are created on your own copy of the ckan repository. You need to fork the `ckan/ckan`
 
+1. Codespaces are created on **your own copy** of the ckan repository. You need to [fork](https://github.com/ckan/ckan/fork) the `ckan/ckan` repository. If you want to test a specific CKAN release make sure to uncheck the "Copy the `master` branch only" field (Learn more about forking in the [GitHub documentation](https://docs.github.com/en/get-started/quickstart/fork-a-repo))
+2. Codespaces are created from specific branches. Select the branch that you want to create your codespace in:
+  - To run a specific released version, choose the relevant release branch,eg for CKAN 2.10 -> `dev-v2.10`, for CKAN 2.9 -> `dev-v2.9`, etc
+  - To run the latest development branch, select the default `master` branch
+3. Once in the correct branch, click the green "Code" button, and select the "Codespaces" tab. You should see another green button to create the codespace.
+
+![Screenshot from 2022-11-28 15-35-26](https://user-images.githubusercontent.com/200230/204304283-6af66dd1-82a6-4565-be28-d98e2f951c59.png)
+
+4. A new tab will open, and you'll see a small terminal showing setup commands
+
+
+https://user-images.githubusercontent.com/200230/204304480-e2ef1268-9154-428b-9cf0-b5544ec12351.mp4
+
+
+
+5. dsadas
 
 Changes that you make to the source files with the editor (you get a Visual Studio Code for the Web editor) as well as changes to the site itself (database, solr) will be persisted until you delete the codespace.
 
