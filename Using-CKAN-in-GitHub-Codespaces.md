@@ -13,8 +13,8 @@ This might interest you if you:
 |-----------------|
 | GitHub Codespaces have a free tier, currently 120 core-hours (i.e. 60h on the default 2-core VM, 30h on a 4-core VM) ad 15Gb of storage, but after that you will be charged for usage. Check the [documentation](https://github.com/features/codespaces) for more details. Check your current usage in the [Billing page](https://github.com/settings/billing) of your profile to avoid unexpected charges.  |
 
+![Screenshot of GitHub Codespaces running CKAN](https://user-images.githubusercontent.com/200230/204280300-ad7c0b53-217d-4185-8000-d08adf103480.png)
 
-![203296582-5228e7ca-d731-4a55-985f-50d434b1b66a](https://user-images.githubusercontent.com/200230/204280300-ad7c0b53-217d-4185-8000-d08adf103480.png)
 
 # Setting up a GitHub Codespace
 
@@ -25,16 +25,17 @@ This might interest you if you:
   - To run the latest development branch, select the default `master` branch
 3. Once in the correct branch, click the green "Code" button, and select the "Codespaces" tab. You should see another green button to create the codespace.
 
-![Screenshot from 2022-11-28 15-35-26](https://user-images.githubusercontent.com/200230/204304283-6af66dd1-82a6-4565-be28-d98e2f951c59.png)
+![Screenshot of the button to create codespaces](https://user-images.githubusercontent.com/200230/204304283-6af66dd1-82a6-4565-be28-d98e2f951c59.png)
 
-4. A new tab will open, and you'll see a small terminal showing setup commands
+4. A new tab will open, and you'll see a small terminal showing setup commands. Most of these involve building the underlying Docker images, the one that CKAN will run of as well as the other services required (PostgreSQL, Solr, etc). If you are going to create codespaces often from the same branch you can use [Prebuilds](https://docs.github.com/en/codespaces/prebuilding-your-codespaces) to speed up their creation but be careful as this will increase your [storage usage](https://docs.github.com/en/billing/managing-billing-for-github-codespaces/about-billing-for-github-codespaces#billing-for-storage-usage).
 
-
-https://user-images.githubusercontent.com/200230/204304480-e2ef1268-9154-428b-9cf0-b5544ec12351.mp4
-
+![Screenshot of the codespace setup page](https://user-images.githubusercontent.com/200230/204305089-d071ff55-9a2f-4bc5-9939-8959c187babb.png)
 
 
-5. dsadas
+5. After a few minutes you'll be redirecting to the codespace interface. Be patient! We are almost done but not there yet. The editor needs to be configured and some CKAN initialization tasks need to be performed (you can check them in the [`.devcontainer/setup.sh`](https://github.com/ckan/ckan/blob/325446fb2f68c0befd805f8918f151c76aa118b3/.devcontainer/setup.sh) file, which of course you can edit later to suit your needs). If you are not seeing a browser tab with the CKAN homepage to the right or a terminal below that says _"Running CKAN on http://localhost:5000"_, wait a bit. Eventually you should see the following:
+
+TODO
+
 
 Changes that you make to the source files with the editor (you get a Visual Studio Code for the Web editor) as well as changes to the site itself (database, solr) will be persisted until you delete the codespace.
 
