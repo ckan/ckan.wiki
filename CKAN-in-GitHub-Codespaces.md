@@ -12,7 +12,7 @@ This might interest you if you:
 
 | ⚠️ Important ⚠️ |
 |-----------------|
-| GitHub Codespaces have a free tier, currently 120 core-hours (i.e. 60h on the default 2-core VM, 30h on a 4-core VM) ad 15Gb of storage, but after that you will be charged for usage. Check the [documentation](https://github.com/features/codespaces) for more details. Check your current usage in the [Billing page](https://github.com/settings/billing) of your profile to avoid unexpected charges.  |
+| GitHub Codespaces have a free tier, currently 120 core-hours per month (i.e. 60h on the default 2-core VM, 30h on a 4-core VM) and 15Gb of storage, but after that you will be charged for usage. Check the [documentation](https://github.com/features/codespaces) for more details. Check your current usage in the [Billing page](https://github.com/settings/billing) of your profile to avoid unexpected charges.  |
 
 ![Screenshot of GitHub Codespaces running CKAN](https://user-images.githubusercontent.com/200230/204280300-ad7c0b53-217d-4185-8000-d08adf103480.png)
 
