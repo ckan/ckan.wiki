@@ -1,6 +1,7 @@
-WIP
+:pencil2: _If you have any feedback or suggestion about this feature let us know creating a [Discussion](https://github.com/ckan/ckan/discussions)!_
 
 [GitHub Codespaces](https://github.com/features/codespaces) provide an online development environment for repositories hosted on GitHub. You can get a fully functioning and customizable CKAN instance in minutes without having to install anything locally, and even submit code changes as pull requests from them.
+
 
 This might interest you if you:
 
@@ -32,17 +33,80 @@ This might interest you if you:
 ![Screenshot of the codespace setup page](https://user-images.githubusercontent.com/200230/204305089-d071ff55-9a2f-4bc5-9939-8959c187babb.png)
 
 
-5. After a few minutes you'll be redirecting to the codespace interface. Be patient! We are almost done but not there yet. The editor needs to be configured and some CKAN initialization tasks need to be performed (you can check them in the [`.devcontainer/setup.sh`](https://github.com/ckan/ckan/blob/325446fb2f68c0befd805f8918f151c76aa118b3/.devcontainer/setup.sh) file, which of course you can edit later to suit your needs). If you are not seeing a browser tab with the CKAN homepage to the right or a terminal below that says _"Running CKAN on http://localhost:5000"_, wait a bit. Eventually you should see the following:
+5. After a few minutes you'll be redirecting to the codespace interface. **Be patient**! We are almost done but not there yet. The editor needs to be configured and some CKAN initialization tasks need to be performed (you can check them in the [`.devcontainer/setup.sh`](https://github.com/ckan/ckan/blob/325446fb2f68c0befd805f8918f151c76aa118b3/.devcontainer/setup.sh) file, which of course you can edit later to suit your needs). If you are not seeing a browser tab with the CKAN homepage to the right or a terminal below that says _"Running CKAN on http://localhost:5000"_, wait a bit. Eventually you should see the following:
 
-TODO
+![Screenshot of a Codespace running CKAN](https://user-images.githubusercontent.com/200230/204503062-2c52f5dd-81ce-436f-94fc-add9112303ca.png)
+
+**Note:** Firefox users might see a _"Firefox Can't Open This Page"_ message in the Simple Browser tab instead. This is due to protections against embedding. Just open the page in a new tab using the icon in top right corner and refresh the inline browser, and the page should load fine.
+
+# What can you do in the Codespace
+
+What you are seeing is an instance of the [Visual Studio Code for the Web](https://code.visualstudio.com/docs/editor/vscode-web) editor. You can browse and edit all files in the CKAN repository using the tree panel to your left. Changes that you make to the source files with the editor, as well as changes to the site itself (e.g. creating organizations or datasets) will be persisted until you delete the codespace.
+
+### Explore
+
+It's your own CKAN demo site! You can log in using the `ckan_admin` sysadmin user (password `test1234`), which will give you full control of the UI. Try creating an Organization, adding some datasets, uploading data, etc
+
+* [User Guide](https://docs.ckan.org/en/latest/user-guide.html)
+* [Sysadmin Guide](https://docs.ckan.org/en/latest/sysadmin-guide.html)
 
 
-Changes that you make to the source files with the editor (you get a Visual Studio Code for the Web editor) as well as changes to the site itself (database, solr) will be persisted until you delete the codespace.
+### Customize
 
-![Screenshot from 2022-11-22 11-55-56](https://user-images.githubusercontent.com/200230/203296809-dabcf129-349c-4827-8097-b0fc2b2bc8a3.png)
+The site has been configured using the default settings that you get in a brand new CKAN instance but you can change any configuration in the `ckan.ini` file. The development server will refresh automatically as soon as you save your changes to reflect the new configuration.
 
+ * [Configuration options reference](https://docs.ckan.org/en/latest/maintaining/configuration.html#ckan-configuration-file)
+ * [Authorization overview](https://docs.ckan.org/en/latest/maintaining/authorization.html)
 
-They ain't free but they have a generous free tier (60 hours per month using the default slowest VM) so I think it could be a very interesting option for users who:
-1. Want to try out CKAN, allowing them to have full control and customize their own demo site, something that sites demo.ckan.org will never allow
-2. Want to contribute but don't want to do a full docker or source install. 
+Additionally, you can install as many extensions as you want. Check the extension README for any particular instructions but they all basically follow the same pattern:
 
+1. Open a new terminal in the bottom panel
+2. Clone the extension
+    ```
+    git clone https://github.com/ckan/ckanext-dcat.git
+    ```
+3. Install the extension
+    ```
+    cd ckanext-dcat
+    python setup.py develop --user
+    ```
+3. Install extra requirements (if any)
+    ```
+    pip install -r requirements.txt
+    ```
+4. Add the plugin(s) to the `ckan.plugins` configuration option in the `ckan.ini` file and save the file to refresh the server.
+
+### Develop
+
+You can browse the files in the CKAN source code using the tree panel on the left, open one of them and edit it. Once you save your changes, the development server will be restarted automatically.
+
+You can commit your changes to the branch where you started the codespace in using the "Source Control" icon in the left toolbar.
+
+* [Getting started with Visual Studio Code](https://code.visualstudio.com/docs/editor/codebasics)
+* [CKAN Architecture Overview](https://docs.ckan.org/en/latest/contributing/architecture.html)
+
+#### Database
+
+You can run queries against the PostgreSQL database using the "SQLTools" plugin, the database icon in the left toolbar.
+
+* [SQLTools documentation](https://vscode-sqltools.mteixeira.dev/en/home/#features)
+
+#### Tests
+
+To run the automated tests simply add a new terminal to the console below and run the `pytest` command:
+
+```
+pytest --ckan-ini=test-core.ini ckan ckanext
+```
+
+Or to run a specific test:
+
+```
+pytest --ckan-ini=test-core.ini ckan/tests/logic/action/test_create.py::TestMemberCreate::test_group_member_creation
+```
+
+# I need more!
+
+* If you are finding the codespace too slow you can change the machine type to add more cores to the VM, but note that this will count towards your free allowed quota.
+* If you don't like the editor, you can run the same codespace using your local [Visual Studio Code](https://docs.github.com/en/codespaces/developing-in-codespaces/using-github-codespaces-in-visual-studio-code) or [JetBrains IDE](https://docs.github.com/en/codespaces/developing-in-codespaces/using-github-codespaces-in-your-jetbrains-ide) instances.
+* Alternatively you can use a [Docker Compose setup](https://github.com/ckan/ckan-docker) or do a tried and tested [Source Install](https://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html) in your local computer.
