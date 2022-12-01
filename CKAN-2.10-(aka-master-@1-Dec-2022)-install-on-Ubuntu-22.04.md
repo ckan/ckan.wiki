@@ -30,3 +30,4 @@ These are just some quick notes on getting CKAN 2.10 up and running on Ubuntu 22
 
 Point /usr/bin/python3 to /usr/bin/python3.9
 
+Should be good to go to get the rest working
