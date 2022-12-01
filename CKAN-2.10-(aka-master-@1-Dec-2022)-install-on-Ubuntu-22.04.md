@@ -1,0 +1,1 @@
+These are just some quick notes on getting CKAN 2.10 (
