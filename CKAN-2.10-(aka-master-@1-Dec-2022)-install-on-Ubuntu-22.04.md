@@ -4,7 +4,7 @@
 
 These are just some quick notes on getting CKAN 2.10 up and running on Ubuntu 22.04
 
-Ubuntu 22.04 comes with Python 2.10 installed. Python 2.10 seems to be causing problems when installing CKAN so the quickest solution is to install Python 2.9 which seems to work OK
+Ubuntu 22.04 comes with Python 2.10 installed. Python 2.10 seems to be causing problems when installing CKAN (Beaker, distutils module) so the quickest solution is to install Python 2.9 which seems to work OK
 
 
 
