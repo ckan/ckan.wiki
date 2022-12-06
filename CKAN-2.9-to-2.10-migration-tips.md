@@ -113,6 +113,65 @@ except ImportError:
     from ckan.model import Activity
 ```
 
+## Frontend and templates
+
+### CSRF input field
+
+Starting from CKAN 2.10 all forms submitted from the UI need to include the CSRF token. To include them, just add the following helper call to your form templates:
+
+```jinja2
+<form class="dataset-form form-horizontal" method="post" enctype="multipart/form-data">
+     {{ h.csrf_input() }}
+
+```
+
+If your extension needs to support older CKAN versions, use the following:
+
+```jinja2
+<form class="dataset-form form-horizontal" method="post" enctype="multipart/form-data">
+     {{ h.csrf_input() if 'csrf_input' in h }}
+
+```
+
+### Bootstrap 5 data attributes
+
+
+CKAN 2.10 ships with Bootstrap 5 by default. The custom HTML data attributes used by the Bootstrap JS components (eg modal dialogs, popups, etc) are now prefixed with `data-bs-` instead of just `data-`, so you need to update those to trigger the actions:
+
+```diff
+diff --git a/ckanext/harvest/templates/source/new_source_form.html b/ckanext/harvest/templates/source/new_source_form.html
+index 6ea495a4..eda3e201 100644
+--- a/ckanext/harvest/templates/source/new_source_form.html
++++ b/ckanext/harvest/templates/source/new_source_form.html
+@@ -37,7 +37,7 @@
+         <label class="radio">
+           <input type="radio" name="source_type" value="{{ harvester['name'] }}" {{ "checked " if checked }} data-module="harvest-type-change">
+           {{ harvester['title'] }}
+-          <i class="fa fa-question-circle icon-question-sign muted" title="{{ harvester['description'] }}" data-toggle="tooltip"></i>
++          <i class="fa fa-question-circle icon-question-sign muted" title="{{ harvester['description'] }}" data-bs-toggle="tooltip"></i>
+         </label>
+       {% endfor %}
+     </div>
+```
+
+If your plugin needs to support different Bootstrap / CKAN versions you can just add both versions of the data attributes and the other one will be ignored:
+
+```diff
+diff --git a/ckanext/harvest/templates/source/new_source_form.html b/ckanext/harvest/templates/source/new_source_form.html
+index 6ea495a4..eda3e201 100644
+--- a/ckanext/harvest/templates/source/new_source_form.html
++++ b/ckanext/harvest/templates/source/new_source_form.html
+@@ -37,7 +37,7 @@
+         <label class="radio">
+           <input type="radio" name="source_type" value="{{ harvester['name'] }}" {{ "checked " if checked }} data-module="harvest-type-change">
+           {{ harvester['title'] }}
+-          <i class="fa fa-question-circle icon-question-sign muted" title="{{ harvester['description'] }}" data-toggle="tooltip"></i>
++          <i class="fa fa-question-circle icon-question-sign muted" title="{{ harvester['description'] }}" data-bs-toggle="tooltip" data-toggle="tooltip"></i>
+         </label>
+       {% endfor %}
+     </div>
+```
+
 
 ## Tests
 
@@ -267,43 +326,4 @@ except ImportError:
     from mock import patch, Mock
 ```
 
-## Frontend
 
-### Bootstrap 5 data attributes
-
-
-CKAN 2.10 ships with Bootstrap 5 by default. The custom HTML data attributes used by the Bootstrap JS components (eg modal dialogs, popups, etc) are now prefixed with `data-bs-` instead of just `data-`, so you need to update those to trigger the actions:
-
-```diff
-diff --git a/ckanext/harvest/templates/source/new_source_form.html b/ckanext/harvest/templates/source/new_source_form.html
-index 6ea495a4..eda3e201 100644
---- a/ckanext/harvest/templates/source/new_source_form.html
-+++ b/ckanext/harvest/templates/source/new_source_form.html
-@@ -37,7 +37,7 @@
-         <label class="radio">
-           <input type="radio" name="source_type" value="{{ harvester['name'] }}" {{ "checked " if checked }} data-module="harvest-type-change">
-           {{ harvester['title'] }}
--          <i class="fa fa-question-circle icon-question-sign muted" title="{{ harvester['description'] }}" data-toggle="tooltip"></i>
-+          <i class="fa fa-question-circle icon-question-sign muted" title="{{ harvester['description'] }}" data-bs-toggle="tooltip"></i>
-         </label>
-       {% endfor %}
-     </div>
-```
-
-If your plugin needs to support different Bootstrap / CKAN versions you can just add both versions of the data attributes and the other one will be ignored:
-
-```diff
-diff --git a/ckanext/harvest/templates/source/new_source_form.html b/ckanext/harvest/templates/source/new_source_form.html
-index 6ea495a4..eda3e201 100644
---- a/ckanext/harvest/templates/source/new_source_form.html
-+++ b/ckanext/harvest/templates/source/new_source_form.html
-@@ -37,7 +37,7 @@
-         <label class="radio">
-           <input type="radio" name="source_type" value="{{ harvester['name'] }}" {{ "checked " if checked }} data-module="harvest-type-change">
-           {{ harvester['title'] }}
--          <i class="fa fa-question-circle icon-question-sign muted" title="{{ harvester['description'] }}" data-toggle="tooltip"></i>
-+          <i class="fa fa-question-circle icon-question-sign muted" title="{{ harvester['description'] }}" data-bs-toggle="tooltip" data-toggle="tooltip"></i>
-         </label>
-       {% endfor %}
-     </div>
-```
