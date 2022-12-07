@@ -133,6 +133,21 @@ If your extension needs to support older CKAN versions, use the following:
 
 ```
 
+### CSRF and JavaScript
+
+Forms that are submitted via JavaScript modules also need to submit the CSRF token, here’s an example of how to append it to an existing form:
+```js
+  // Get the csrf value from the page meta tag
+  var csrf_value = $('meta[name=_csrf_token]').attr('content')
+  // Create the hidden input
+  var hidden_csrf_input = $('<input name="_csrf_token" type="hidden" value="'+csrf_value+'">')
+  // Insert the hidden input at the beginning of the form
+  hidden_csrf_input.prependTo(form)
+```
+
+API calls performed from JavaScript modules from the UI (which use cookie-based authentication) should also include the token, in this case in the `X-CSRFToken` header. CKAN Modules using the builtin [client](https://docs.ckan.org/en/2.9/contributing/frontend/index.html?#client) to perform API calls will have the header added automatically. If you are performing API calls directly from a UI module you will need to add the header yourself.
+
+
 ### Bootstrap 5 data attributes
 
 
