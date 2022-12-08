@@ -92,6 +92,27 @@ class MyPlugin():
 
 _Note_: `unicode_safe` was introduced in CKAN 2.8. If you need to use it on a previous CKAN version you can import it from the [ckantoolkit](https://github.com/ckan/ckantoolkit) package (using at least version 0.0.7)
 
+## Models
+
+### `User.py`
+
+CKAN 2.10 only allows 1 email to be registered in the system. Therefore the call `User.by_email()` now returns `.first()` instead of `.all()`. All calls expecting a list should be modified. Example:
+
+From:
+```python 
+    user = model.User.by_email('test@example.com')[0]
+```
+To:
+```python
+    user = model.User.by_email('test@example.com')
+```
+To keep compatibility for `2.9` and `2.10`:
+```python
+    user = model.User.by_email('test@example.com')
+    if isinstance(user, list):
+        user = user[0]
+```
+
 ### Activity model imports
 
 If your plugin imports the Activity model class you will get this error:
