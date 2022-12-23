@@ -109,7 +109,7 @@ To:
 To keep compatibility for `2.9` and `2.10`:
 ```python
     user = model.User.by_email('test@example.com')
-    if isinstance(user, list):
+    if user and isinstance(user, list):
         user = user[0]
 ```
 
