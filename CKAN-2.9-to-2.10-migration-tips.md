@@ -315,20 +315,20 @@ import ckantoolkit
 
 
 @pytest.fixture
-def user_env():
+def sysadmin_env():
     try:
         from ckantoolkit.tests.factories import SysadminWithToken
-        user = UserWithToken()
+        user = SysadminWithToken()
         return {'Authorization': user['token']}
     except ImportError:
         # ckan <= 2.9
         from ckantoolkit.tests.factories import Sysadmin
-        user = User()
+        user = Sysadmin()
         return {"REMOTE_USER": user["name"].encode("ascii")}
 
 def test_send_some_data(app, user_env):
 
-   app.post(url, data, environ_overrides=user_env)
+   app.post(url, data, environ_overrides=sysadmin_env)
 
 ```
 
