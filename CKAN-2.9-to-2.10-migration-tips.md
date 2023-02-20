@@ -113,6 +113,9 @@ To keep compatibility for `2.9` and `2.10`:
         user = user[0]
 ```
 
+In addition, a [database migration](https://github.com/ckan/ckan/blob/master/ckan/migration/versions/102_ff13667243ed_create_conditinal_index_on_user.py) will be run to ensure there are not 2 active users with the same email in the system. Make sure that this is the case in your database or any `ckan db init` command will fail with: `(psycopg2.errors.UniqueViolation) could not create unique index "idx_only_one_active_email"`
+
+
 ### Activity model imports
 
 If your plugin imports the Activity model class you will get this error:
