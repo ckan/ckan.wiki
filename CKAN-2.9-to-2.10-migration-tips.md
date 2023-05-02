@@ -117,7 +117,7 @@ def custom_method_handling_package_activity(sender, **kwargs):
     _custom_method_handling_package_activity(data_dict["id"])
 
 class ExampleExtension(plugins.SingletonPlugin):
-    implements(plugins.ISignal)
+    plugins.implements(plugins.ISignal)
     
        def get_signal_subscriptions(self):
         return {
