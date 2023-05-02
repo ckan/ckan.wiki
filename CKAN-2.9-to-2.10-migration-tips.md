@@ -3,7 +3,7 @@
 This is an ongoing effort to document common issues when upgrading extensions from CKAN 2.9 to CKAN 2.10. Feel free to add new items as long as they are not too specific to your particular extension.
 
 
-## Plugins
+# Plugins
 
 ### IPackageController hooks renamed
 
@@ -92,7 +92,45 @@ class MyPlugin():
 
 _Note_: `unicode_safe` was introduced in CKAN 2.8. If you need to use it on a previous CKAN version you can import it from the [ckantoolkit](https://github.com/ckan/ckantoolkit) package (using at least version 0.0.7)
 
-## Models
+
+### Activity creation trigger
+
+When migrating activities to it's own extension, we changed the trigger for when the activity is created. Starting CKAN 2.10, activities are created using signals **after** a successful execution of actions (including chaining actions).
+
+This means that a logic in CKAN 2.9 doing the following will no longer work under CKAN 2.10:
+
+```python
+@toolkit.chained_action
+def package_create(up_func, context, data_dict):
+    result = up_func(context, data_dict)
+    _custom_method_handling_package_activity(result["id"]) # This will raise Activity not found
+    return result
+```
+
+In order to access to the activity it will be necessary to refactor the logic to use `signal` as well. Also, the new plugin should be loaded **after** activity in the `ckan.plugins` option so it can be executed first.
+
+```python
+# ckan.plugins = ... activity example_extension ...
+
+def custom_method_handling_package_activity(sender, **kwargs):
+    data_dict = kwargs.get("result")
+    _custom_method_handling_package_activity(data_dict["id"])
+
+class ExampleExtension(plugins.SingletonPlugin):
+    implements(plugins.ISignal)
+    
+       def get_signal_subscriptions(self):
+        return {
+            plugins.toolkit.signals.action_succeeded: [
+                {
+                    "receiver": custom_method_handling_package_activity,
+                    "sender": "package_create",
+                }
+            ]
+        }
+``` 
+
+# Models
 
 ### `User.py`
 
@@ -137,7 +175,7 @@ except ImportError:
     from ckan.model import Activity
 ```
 
-## Frontend and templates
+# Frontend and templates
 
 ### CSRF input field
 
@@ -212,7 +250,7 @@ index 6ea495a4..eda3e201 100644
 ```
 
 
-## Tests
+# Tests
 
 ### Test classes setup methods not firing or firing in wrong order
 
@@ -334,9 +372,6 @@ def test_send_some_data(app, user_env):
    app.post(url, data, environ_overrides=sysadmin_env)
 
 ```
-
-
-
 
 ### mock library imports
 
