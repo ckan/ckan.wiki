@@ -5,7 +5,7 @@ This is an ongoing effort to document common issues when upgrading extensions fr
 
 # Plugins
 
-### IPackageController hooks renamed
+## IPackageController hooks renamed
 
 All methods from `IPackagController` and `IResourceController` were renamed to include the entity name in order to avoid clashes between the two interfaces, eg `IPackageController.before_create()` -> `IPackageController.before_dataset_create()` and `IResourceController.before_create()` -> `IResourceController.before_resource_create()` (full list of renamed hooks in [#6501](https://github.com/ckan/ckan/pull/6501)).
 
@@ -47,7 +47,7 @@ class MyPlugin():
         # Do whatever
 ```
 
-### No builtin functions as validators
+## No builtin functions as validators
 
 If you are using a custom dataset schema, you might several failures similar to this one:
 
@@ -93,7 +93,7 @@ class MyPlugin():
 _Note_: `unicode_safe` was introduced in CKAN 2.8. If you need to use it on a previous CKAN version you can import it from the [ckantoolkit](https://github.com/ckan/ckantoolkit) package (using at least version 0.0.7)
 
 
-### Activity creation trigger
+## Activity creation trigger
 
 When migrating activities to it's own extension, we changed the trigger for when the activity is created. Starting CKAN 2.10, activities are created using signals **after** a successful execution of actions (including chaining actions).
 
@@ -130,9 +130,52 @@ class ExampleExtension(plugins.SingletonPlugin):
         }
 ``` 
 
+# Authorization
+
+CKAN 2.10 introduces `flask-login` for our authorization layer. Please consider visiting the [package documentation](https://flask-login.readthedocs.io/en/latest/) to get familiar with it's objects and interface.
+
+## AnonymousUser
+
+When dealing with anonymous users CKAN 2.10 introduced the new AnonymousUser object. This will cause the content of `auth_user_obj` to change from None to AnonymousUser when checking for anonymous users.
+
+From:
+```python
+# using package_show as example
+def package_show(context, data_dict):
+    if context.get("auth_user_obj") is not None:
+        return {"success": True}
+    return {"success": False, "msg": "You must be signed in to view this page"}
+```
+To:
+```python
+def package_show(context, data_dict):
+    # from ckan.model import AnonymousUser
+    if not isinstance(context["auth_user_obj"], AnonymousUser):
+        return {"success": True}
+    return {"success": False, "msg": "You must be signed in to view this page"}
+```
+Or:
+```python
+def package_show(context, data_dict):
+    user = context["auth_user_obj"]
+    if user and not user.is_anonymous:
+        return {"success": True}
+    return {"success": False, "msg": "You must be signed in to view this page"}
+```
+Or:
+```python
+def package_show(context, data_dict):
+    user = context["auth_user_obj"]
+    if user and user.is_authenticated:
+        return {"success": True}
+    return {"success": False, "msg": "You must be signed in to view this page"}
+```
+
+See [https://flask-login.readthedocs.io/en/latest/#your-user-class](https://flask-login.readthedocs.io/en/latest/#your-user-class) for reference.
+
 # Models
 
-### `User.py`
+## `User.py`
 
 CKAN 2.10 only allows 1 email to be registered in the system. Therefore the call `User.by_email()` now returns `.first()` instead of `.all()`. All calls expecting a list should be modified. Example:
 
@@ -154,7 +197,7 @@ To keep compatibility for `2.9` and `2.10`:
 In addition, a [database migration](https://github.com/ckan/ckan/blob/master/ckan/migration/versions/102_ff13667243ed_create_conditinal_index_on_user.py) will be run to ensure there are not 2 active users with the same email in the system. Make sure that this is the case in your database or any `ckan db init` command will fail with: `(psycopg2.errors.UniqueViolation) could not create unique index "idx_only_one_active_email"`
 
 
-### Activity model imports
+## Activity model imports
 
 If your plugin imports the Activity model class you will get this error:
 
@@ -177,7 +220,7 @@ except ImportError:
 
 # Frontend and templates
 
-### CSRF input field
+## CSRF input field
 
 Starting from CKAN 2.10 all forms submitted from the UI need to include the CSRF token. To include them, just add the following helper call to your form templates:
 
@@ -195,7 +238,7 @@ If your extension needs to support older CKAN versions, use the following:
 
 ```
 
-### CSRF and JavaScript
+## CSRF and JavaScript
 
 Forms that are submitted via JavaScript modules also need to submit the CSRF token, here’s an example of how to append it to an existing form:
 ```js
@@ -210,7 +253,7 @@ Forms that are submitted via JavaScript modules also need to submit the CSRF tok
 API calls performed from JavaScript modules from the UI (which use cookie-based authentication) should also include the token, in this case in the `X-CSRFToken` header. CKAN Modules using the builtin [client](https://docs.ckan.org/en/2.9/contributing/frontend/index.html?#client) to perform API calls will have the header added automatically. If you are performing API calls directly from a UI module you will need to add the header yourself.
 
 
-### Bootstrap 5 data attributes
+## Bootstrap 5 data attributes
 
 
 CKAN 2.10 ships with Bootstrap 5 by default. The custom HTML data attributes used by the Bootstrap JS components (eg modal dialogs, popups, etc) are now prefixed with `data-bs-` instead of just `data-`, so you need to update those to trigger the actions:
@@ -252,7 +295,7 @@ index 6ea495a4..eda3e201 100644
 
 # Tests
 
-### Test classes setup methods not firing or firing in wrong order
+## Test classes setup methods not firing or firing in wrong order
 
 On pytest 7.x (CKAN 2.10), test classes `setup()` methods (inherited from nose) are not fired or fired before the provided fixtures (thus bypassing db cleaning, etc). It's unclear if this is a regression in pytest or expected behaviour (https://github.com/pytest-dev/pytest/discussions/10005) but in any case it's a good idea to migrate to the recommended pytest way of using fixtures for this.
 
@@ -322,7 +365,7 @@ class TestSomeSearch:
        assert call_action("package_search", q="*:*")["results"][0]["title"] == some_search_fixtures["dataset1"]["title"]
 ```
 
-### Requests with the test client and CSRF failures
+## Requests with the test client and CSRF failures
 
 To avoid triggering CSRF protection failures when sending POST data using the `app` test fixture, make sure to authenticate
 via the `Authorization` header with a valid token rather than using the old `REMOTE_USER` + user name variant. So turn this:
