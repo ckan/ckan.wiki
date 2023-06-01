@@ -109,6 +109,12 @@ def package_create(up_func, context, data_dict):
 
 In order to access to the activity it will be necessary to refactor the logic to use `signal` as well. Also, the new plugin should be loaded **after** activity in the `ckan.plugins` option so it can be executed first.
 
+As stated in the documentation: 
+
+> all signal handlers are executed in undefined order and do not modify any data.
+
+So any workflow that depends on an activity being created will need to take into consideration that previous workflows that depended on sequential execution like `package -> activity -> custom_code_that_depends_on_activity` will need a specific refactor according to each case. 
+
 ```python
 # ckan.plugins = ... activity example_extension ...
 
