@@ -6,7 +6,7 @@ Feel free to drop by and introduce yourself if you want to get involved with CKA
 
 The current URL to join the meeting is:
 
-https://us02web.zoom.us/j/82188246864?pwd=bkl2dUcwblZ5dk9ZTHFxWHVqMFlvdz09
+https://meet.google.com/kab-wjxu-qre
 
 If you experience problems while joining please check on the Gitter channel for updates:
 
