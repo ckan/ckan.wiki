@@ -1,3 +1,5 @@
+### Please note that these hardware requirements are for CKAN installations **not** using Docker
+
 CKAN runs on a server of _normal_ capacity, but what does that mean?
 
 For a small to medium CKAN implementation, it is recommended the frontend (Web) and backend (db and solr) run on separate machines (Physical or VM's). The following is suggested as a minimum for each machine:
