@@ -1,5 +1,3 @@
-:construction: **Work in Progress** :construction: 
-
 This is an ongoing effort to document common issues when upgrading extensions from CKAN 2.9 to CKAN 2.10. Feel free to add new items as long as they are not too specific to your particular extension.
 
 
