@@ -393,7 +393,7 @@ def test_send_some_data(app, user_env):
 
 ```
 
-### mock library imports
+## mock library imports
 
 This is a Python 3.9 support issue, but is more likely to surface on recent CKAN versions:
 
