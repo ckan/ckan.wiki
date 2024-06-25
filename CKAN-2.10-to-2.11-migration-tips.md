@@ -39,3 +39,14 @@ This form was already supported in CKAN 2.10. Extensions needing to support olde
 ```
 
 More context on this: [#7439](https://github.com/ckan/ckan/issues/7439), [#7440](https://github.com/ckan/ckan/pull/7440)
+
+## Authentication not working (403 errors)
+
+In addition to the changes above, most tests should remove the `with_request_context` fixture, as it interferes with the login logic. This fixtures should be removed and only be used when we really need a request context present (eg to generate a url with `url_for`) but we are outside a request. Basically whenever Flask / Werkzeug will complain with:
+
+    RuntimeError: Working outside of application context.
+
+or: 
+ 
+    werkzeug.routing.BuildError
+
