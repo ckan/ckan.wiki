@@ -5,7 +5,34 @@ This is an ongoing effort to document common issues when upgrading extensions fr
 
 # Plugins
 
-...
+## Table object 'xx' is not bound to an Engine or Connection.
+
+All plugins should avoid defining and creating tables directly, on startup or via CLI command, and instead:
+
+1. [Define their models using shared metadata](https://docs.ckan.org/en/2.11/extensions/best-practices.html#declare-models-using-shared-metadata), i.e. use `toolkit.BaseModel` to extend their models.
+2. [Use alembic migrations](https://docs.ckan.org/en/2.11/extensions/best-practices.html#declare-models-using-shared-metadata) and `ckan db upgrade -p {plugin_name}` to generate their db tables
+3. Use the `migrate_db_for` fixture to set up the tables in the tests:
+
+    ```python
+    @pytest.fixture
+    def clean_db(reset_db, migrate_db_for):
+        reset_db()
+        migrate_db_for("pages")
+    ```
+
+    And in your tests:
+
+    ```python
+    @pytest.mark.usefixtures("with_plugins", "clean_db")
+    @pytest.mark.ckan_config("ckan.plugins", "pages")
+    class TestPages():
+    ```
+
+The following commits show examples of this migration:
+
+* https://github.com/ckan/ckanext-pages/commit/e1c66000af928efd5a5c9c9ecdb4e2c65cd1ba66
+* https://github.com/ckan/ckanext-showcase/commit/881e9284a2feaa61004eebc7337e7f07f44fe946
+
 
 # Tests
 
