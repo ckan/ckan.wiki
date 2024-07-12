@@ -11,7 +11,7 @@ This is an ongoing effort to document common issues when upgrading extensions fr
 
 ## Plugins not loaded in certain tests
 
-[#7638](https://github.com/ckan/ckan/pull/7638) introduced changes to make sure that the loaded plugins on each test were consistent and predictable. Tests should not rely on the list of plugins defined in `ckan.plugins` in the `test.ini` file, but rather us the `with_plugins` fixture alongside @pytest.mark.ckan_config("ckan.plugins", "your_plugin_1 your_plugin_2")`, eg:
+[#7638](https://github.com/ckan/ckan/pull/7638) introduced changes to make sure that the loaded plugins on each test were consistent and predictable. Tests should not rely on the list of plugins defined in `ckan.plugins` in the `test.ini` file, but rather us the `with_plugins` fixture alongside `@pytest.mark.ckan_config("ckan.plugins", "your_plugin_1 your_plugin_2")`, eg:
 
 ```python
 @pytest.mark.usefixtures("with_plugins", "clean_db")
