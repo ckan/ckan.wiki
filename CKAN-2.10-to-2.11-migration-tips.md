@@ -9,6 +9,20 @@ This is an ongoing effort to document common issues when upgrading extensions fr
 
 # Tests
 
+## Plugins not loaded in certain tests
+
+[#7638](https://github.com/ckan/ckan/pull/7638) introduced changes to make sure that the loaded plugins on each test were consistent and predictable. Tests should not rely on the list of plugins defined in `ckan.plugins` in the `test.ini` file, but rather us the `with_plugins` fixture alongside @pytest.mark.ckan_config("ckan.plugins", "your_plugin_1 your_plugin_2")`, eg:
+
+```python
+@pytest.mark.usefixtures("with_plugins", "clean_db")
+@pytest.mark.ckan_config("ckan.plugins", "pages")
+class TestPages():
+
+    def test_create_page(self, app):
+        pass
+``` 
+
+
 ## Authentication when using the test client
 
 Functional tests that use the test client (`app` fixture) used to use `environ_overrides={'Authorization': token}` or the even older version `environ_overrides={"REMOTE_USER": user["name"]}`. Starting from 2.11, the Authorization header should be passed as a header, just as a regular request. So calls like this:
