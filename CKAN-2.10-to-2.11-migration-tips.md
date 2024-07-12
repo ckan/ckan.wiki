@@ -22,6 +22,31 @@ class TestPages():
         pass
 ``` 
 
+You generally want the `with_plugins` fixture to be the first one loaded, to make sure other fixtures that rely on plugins being loaded work as expected. For instance consider the following fixture:
+
+```python
+@pytest.fixture
+def clean_db(reset_db, migrate_db_for):
+    reset_db()
+    migrate_db_for("pages")
+```
+
+If we load the `clean_db` fixture first (`@pytest.mark.usefixtures("clean_db", "with_plugins")`) we will get an error:
+
+```
+    def _resolve_alembic_config(plugin: str):                                                                                             
+        if plugin:                                                                                                                        
+            plugin_obj = p.get_plugin(plugin)                                                                                             
+            if plugin_obj is None:                                                                                                        
+                error_shout(u"Plugin '{}' cannot be loaded.".format(plugin))                                                              
+>               raise click.Abort()                                                                                                       
+E               click.exceptions.Abort  
+```
+
+To avoid it, just load the `with_plugins` fixture first (`@pytest.mark.usefixtures("with_plugins", "clean_db")`)
+
+
+
 
 ## Authentication when using the test client
 
