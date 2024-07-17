@@ -116,3 +116,29 @@ or:
  
     werkzeug.routing.BuildError
 
+## 'MyPlugin' object has no attribute 'name'
+
+```
+>   plugin_lookup = {pf.name: pf for pf in self.extensions()}
+E   AttributeError: 'TestIPipePlugin' object has no attribute 'name'
+```
+
+If you define a plugin that inherits from `plugins.SingletonPlugin` and define an `__init__()` method make sure you call the parent method too, e.g.:
+
+```python
+    def __init__(self, *args, **kwargs):
+        self.calls = []
+```
+Update to:
+```python
+    def __init__(self, *args, **kwargs):
+        super().__init(*args, **kwargs)
+        self.calls = []
+```
+
+
+
+
+
+
+
