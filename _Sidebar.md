@@ -1,0 +1,1 @@
+https://github.com/ckan/ckan.wiki.git
