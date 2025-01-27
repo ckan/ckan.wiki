@@ -62,7 +62,7 @@ Set executable permissions on the binary:
 
 ### Verify the installation:
 
-`docker-compose --version`
+`docker compose --version`
 
 
 
@@ -77,9 +77,9 @@ I installed through WSL –root (Ubantu 22.04)
 `nano .env`
 `cd ckan-docker`
 ### [Option 1] To build CKAN in base mode (If you don't want to modify templates and other resources)
-`docker-compose up -d –build`
+`docker compose up -d –build`
 ### [Option 1] To build CKAN in developnebt mode (if you want to modify templates etc.)
-`docker-compose -f docker-compose.dev.yml up -d --build`
+`docker compose -f docker-compose.dev.yml up -d --build`
 ### Create User after installation  (set email and password of your choice)
 `docker compose exec ckan ckan user add admin email=[xxxxxx@example.com] password=[Password]`
 ### Make the created user sysadmin so that you have access to all privilege
