@@ -78,12 +78,17 @@ I installed through WSL –root (Ubantu 22.04)
 `cd ckan-docker`
 #### [Option 1] To build CKAN in base mode (If you don't want to modify templates and other resources)
 `docker compose up -d –build`
+Create User after installation  (set email and password of your choice)
+`docker compose exec ckan ckan user add admin email=[xxxxxx@example.com] password=[Password]`
+Make the created user sysadmin so that you have access to all privilege
+`docker compose exec ckan ckan sysadmin add admin`
 #### [Option 2] To build CKAN in developnebt mode (if you want to modify templates etc.)
 `docker compose -f docker-compose.dev.yml up -d --build`
-#### Create User after installation  (set email and password of your choice)
-`docker compose exec ckan ckan user add admin email=[xxxxxx@example.com] password=[Password]`
-#### Make the created user sysadmin so that you have access to all privilege
-`docker compose exec ckan ckan sysadmin add admin`
+Create User after installation  (set email and password of your choice)
+`sudo docker compose exec ckan-dev ckan user add admin email=[xxxxxx@example.com] password=[Password]`
+Make the created user sysadmin so that you have access to all privilege
+`docker compose exec ckan-dev ckan sysadmin add admin`
+
 #### Access CKAN Instance running on link below
 `https://localhost:8443/`
 #### Further go to login page login with the credentials that you have created before:
