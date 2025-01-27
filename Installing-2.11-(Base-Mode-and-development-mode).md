@@ -77,20 +77,22 @@ I installed through WSL –root (Ubantu 22.04)
 `nano .env`
 `cd ckan-docker`
 #### [Option 1] To build CKAN in base mode (If you don't want to modify templates and other resources)
-`docker compose up -d –build`
-Create User after installation  (set email and password of your choice)
-`docker compose exec ckan ckan user add admin email=[xxxxxx@example.com] password=[Password]`
-Make the created user sysadmin so that you have access to all privilege
-`docker compose exec ckan ckan sysadmin add admin`
-#### [Option 2] To build CKAN in developnebt mode (if you want to modify templates etc.)
-`docker compose -f docker-compose.dev.yml up -d --build`
-Create User after installation  (set email and password of your choice)
-`sudo docker compose exec ckan-dev ckan user add admin email=[xxxxxx@example.com] password=[Password]`
-Make the created user sysadmin so that you have access to all privilege
-`docker compose exec ckan-dev ckan sysadmin add admin`
+`docker compose up -d –build`     
+Create User after installation  (set email and password of your choice)     
+`docker compose exec ckan ckan user add admin email=[xxxxxx@example.com] password=[Password]`     
+Make the created user sysadmin so that you have access to all privilege    
+`docker compose exec ckan ckan sysadmin add admin`    
+Access CKAN Instance running on link below     
+`https://localhost:8443/`      
+#### [Option 2] To build CKAN in developnebt mode (if you want to modify templates etc.)      
+`docker compose -f docker-compose.dev.yml up -d --build`     
+Create User after installation  (set email and password of your choice)     
+`sudo docker compose exec ckan-dev ckan user add admin email=[xxxxxx@example.com] password=[Password]`     
+Make the created user sysadmin so that you have access to all privilege    
+`docker compose exec ckan-dev ckan sysadmin add admin`   
+Access CKAN Instance running on link below
+`https://localhost:5000/`
 
-#### Access CKAN Instance running on link below
-`https://localhost:8443/`
 #### Further go to login page login with the credentials that you have created before:
 `Username: [email]`
 `Password: [Password]`
@@ -102,6 +104,6 @@ To re-run the setup:
 2.      Run the commands:
 *  `docker compose build` 
 * `docker compose up`
-* `https://localhost:8443/`
+* `https://localhost:8443/` or `https://localhost:5000/`
  
 Refer to the documentation for further exploration of the CKAN functionalities[ https://docs.ckan.org/en/2.11/contents.html](https://docs.ckan.org/en/2.11/contents.html)
