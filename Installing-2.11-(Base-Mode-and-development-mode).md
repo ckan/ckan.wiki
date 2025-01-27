@@ -8,14 +8,14 @@ The complete installation guide is as fellows:
 
 First, make sure your system is up to date:
 
-`sudo apt update`
+`sudo apt update`   
 `sudo apt upgrade -y`
 
 ### Step 2: Install dependencies
 
 Install necessary packages:
 
-`sudo apt install apt-transport-https ca-certificates curl software-properties-common -y`
+`sudo apt install apt-transport-https ca-certificates curl software-properties-common -y`  
 
 ### Step 3: Add Docker's official GPG key
 
@@ -33,7 +33,7 @@ Add Docker’s stable repository to your system:
 
 Now, install Docker:
 
-`sudo apt update`
+`sudo apt update`      
 `sudo apt install docker-ce docker-ce-cli containerd.io -y`
 
 ### Step 6: Start and enable Docker service
@@ -46,7 +46,7 @@ Ensure Docker starts automatically at boot and start the service:
 
 Check if Docker is installed and running:
 
-`sudo docker --version`
+`sudo docker --version`  
 
 ### Step 8: Install Docker Compose
 
