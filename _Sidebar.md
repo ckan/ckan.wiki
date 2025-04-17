@@ -1,1 +1,1 @@
-https://github.com/ckan/ckan.wiki.git
+https://dar.vin/tommis
