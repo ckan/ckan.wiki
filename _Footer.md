@@ -1,1 +1,1 @@
-Mauritius National [Open Data Portal](https://data.govmu.org/) has been setup with CKAN.
+-
