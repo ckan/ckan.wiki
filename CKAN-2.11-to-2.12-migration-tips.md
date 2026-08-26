@@ -1,3 +1,5 @@
+This page should be read alongside the (official migration notes in the changelog)[https://docs.ckan.org/en/2.12/changelog.html#migration-notes-2-12].
+
 Check the new _experimental_ guide about [CKAN best coding practices](https://extension-modernization.readthedocs.io/en/latest/). This guide exists as a polygon for reviewing recommendations that will eventually be added to official CKAN documentation if they get support from the community.
 
 Note: this guide contains recommendations from CKAN contributors, not the rules officially approved by the tech team. Certain advice may eventually be considered non-viable: always apprise value of these recommendations for your project before applying them.
