@@ -88,13 +88,24 @@ and token table to snippets.
 
 ### Bootstrap bundling
 
-Bootstrap is no longer part of the `base/main` preload. If your JS modules require bootstrap make sure to load it explicitly:
+Bootstrap is no longer part of the `base/main` preload. If your JS modules require bootstrap make sure to load it explicitly, instead of:
+
+```
+openlayers_js:
+  extra:
+    preload:
+      - base/main
+```
+
+do
+
 ```
 openlayers_js:
   extra:
     preload:
       - base/main
       - vendor/bootstrap
+
 ```
 
 Otherwise you will get errors when trying to access bootstrap methods:
