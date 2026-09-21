@@ -83,6 +83,46 @@ were moved from `package/search.html` to `package/snippets/search_results.html`
 Like the search page, api tokens page was rewritten to HTMX, and now delegates the form
 and token table to snippets. 
 
+
+## JS
+
+### Bootstrap bundling
+
+Bootstrap is no longer part of the `base/main` preload. If your JS modules require bootstrap make sure to load it explicitly:
+```
+openlayers_js:
+  extra:
+    preload:
+      - base/main
+      - vendor/bootstrap
+```
+
+Otherwise you will get errors when trying to access bootstrap methods:
+
+```
+Uncaught TypeError: info.tooltip is not a function
+    _onReady http://localhost:5310/js/ol_preview.js:279
+    jQuery 10
+    initialize http://localhost:5310/js/ol_preview.js:92
+    createInstance http://localhost:5310/base/javascript/module.js:338
+    initializeElement http://localhost:5310/base/javascript/module.js:307
+    each jQuery
+    initializeElement http://localhost:5310/base/javascript/module.js:303
+    initialize http://localhost:5310/base/javascript/module.js:280
+    jQuery 2
+    initialize http://localhost:5310/base/javascript/module.js:279
+    initialize http://localhost:5310/base/javascript/main.js:46
+    jQuery 16
+    getLocaleData http://localhost:5310/base/javascript/client.js:82
+    initialize http://localhost:5310/base/javascript/main.js:44
+    <anonymous> http://localhost:5310/base/javascript/main.js:89
+    jQuery 13
+ ol_preview.js:279:22
+
+```
+
+
+
 ### POST forms
 
 Add CSRF token to all forms that use the POST method
